@@ -1,7 +1,7 @@
 # Assignment 1: Configurable Gomoku
 
-**姓名：** [你的姓名]
-**学号：** [你的学号]
+**姓名：** 马跃
+**学号：** 2023591020
 **日期：** 2026-10-11
 
 ## 一、 总体设计
@@ -18,7 +18,7 @@
 通过 `main.py --mode [human/ai/auto]` 启动：
 1.  **人人对战 (human)**：两名玩家交替在命令行输入坐标落子，程序判定胜负。
 2.  **人机对战 (ai)**：人类执黑，AI 执白，由游戏引擎调用 `GomokuAI` 类进行应答。
-3.  **机机对战 (auto)**：支持加载两个符合统一协议的 AI 文件，自动完成整局对弈，如 `--opponent .\random_ai.py`。
+3.  **机机对战 (auto)**：支持加载两个符合统一协议的 AI 文件，自动完成整局对弈。
 
 ### 1.3 N 与 K 的配置机制
 游戏和 AI 均未硬编码棋盘大小与连珠数。通过命令行参数 `--board N --win K` 传入，AI 在构造函数 `__init__(self, player_id, board_size, win_length)` 中接收并自适应修改评估函数窗口大小与搜索深度。
@@ -27,7 +27,7 @@
 
 ### 2.1 搜索框架与伪代码
 核心采用 **带 Alpha-Beta 剪枝的迭代加深 (Iterative Deepening) MiniMax 搜索**。
- `` text
+ ``
 function IterativeDeepening(board):
     for depth = 1 to MAX_DEPTH:
         try:
@@ -37,7 +37,7 @@ function IterativeDeepening(board):
         except Timeout:
             break
     return best_move
-    `` 
+    ```
 
 ### 2.2 评估函数设计
 评估函数以 `K` 为参数自适应，对四个方向（横、竖、两条斜线）的每一个长度为 `K` 的窗口进行打分：
