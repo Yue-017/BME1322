@@ -1,25 +1,88 @@
 # Assignment 1: Configurable Gomoku
 
-## Design
+**姓名：** [你的姓名]
+**学号：** [你的学号]
+**日期：** 2026-10-11
 
-`main.py` supplies human-human, human-AI, and AI-AI command-line modes.
-`gomoku_game.py` owns the configurable `(N, K)` rules, legal moves, draw
-checks, and four-direction win detection. `gomoku_ai.py` is independent of the
-UI and implements the required referee protocol.
+## 一、 总体设计
 
-## AI
+### 1.1 游戏程序结构
+本作业实现了完整的广义五子棋系统，文件结构如下：
+*   `main.py`：游戏主程序入口，支持 CLI 命令行参数配置。
+*   `gomoku_game.py`：棋局核心逻辑（落子、K连判定、和棋判定、状态维护）。
+*   `gomoku_ai.py`：符合统一协议 v1 的 AI 实现（评赛直接加载此文件）。
+*   `random_ai.py`：随机 AI 参考实现。
+*   `arena.py`：课程提供的裁判测试程序。
 
-The AI uses iterative deepening minimax with alpha-beta pruning. It generates
-candidates within two cells of existing stones, orders tactical winning and
-blocking moves first, and limits the candidate set so it can return promptly.
-Its evaluation scans every length-`K` window in all four directions: a window
-containing both colours is neutral, while unblocked windows receive an
-exponentially increasing score based on their stone count. All sizes and
-weights derive from constructor parameters, not fixed 15x15 or five-in-a-row
-assumptions.
+### 1.2 三种对战模式
+通过 `main.py --mode [human/ai/auto]` 启动：
+1.  **人人对战 (human)**：两名玩家交替在命令行输入坐标落子，程序判定胜负。
+2.  **人机对战 (ai)**：人类执黑，AI 执白，由游戏引擎调用 `GomokuAI` 类进行应答。
+3.  **机机对战 (auto)**：支持加载两个符合统一协议的 AI 文件，自动完成整局对弈，如 `--opponent .\random_ai.py`。
 
-## Experiments
+### 1.3 N 与 K 的配置机制
+游戏和 AI 均未硬编码棋盘大小与连珠数。通过命令行参数 `--board N --win K` 传入，AI 在构造函数 `__init__(self, player_id, board_size, win_length)` 中接收并自适应修改评估函数窗口大小与搜索深度。
 
-Run the referee commands in `README.md` for at least 20 games per configuration
-and record the resulting win rate, average move time, and game length here.
-Use at least two configurations such as `(15,5)` and `(9,4)` before submission.
+## 二、 AI 算法说明
+
+### 2.1 搜索框架与伪代码
+核心采用 **带 Alpha-Beta 剪枝的迭代加深 (Iterative Deepening) MiniMax 搜索**。
+```text
+function IterativeDeepening(board):
+    for depth = 1 to MAX_DEPTH:
+        try:
+            score, move = AlphaBetaSearch(board, depth)
+            best_move = move
+            if score >= WIN_SCORE: break
+        except Timeout:
+            break
+    return best_move
+### 2.2 评估函数设计
+评估函数以 `K` 为参数自适应，对四个方向（横、竖、两条斜线）的每一个长度为 `K` 的窗口进行打分：
+*   若窗口内只有己方棋子：加 `weights[mine]`（权重为 `10^(i+1)`，i为连子数）。
+*   若窗口内只有对方棋子：减 `weights[theirs] * 1.15`（防守权重稍高于进攻，体现防守倾向）。
+*   混合窗口（双方都有棋子）：得分为0（视为死棋）。
+这种设计使得 AI 能敏锐察觉到“K-1连”的威胁，且随着连珠数增多，得分呈指数级上升，促使 AI 优先完成击杀。
+
+### 2.3 候选着法生成与剪枝
+*   **候选生成**：遍历所有已落子位置，仅考虑其周围距离2以内的空位（`_candidates` 函数）。这极大缩小了搜索空间（从 N*N 缩小到常数级别）。
+*   **着法排序 (Move Ordering)**：在生成候选时进行启发式排序，优先计算能立即获胜或阻挡对手立即获胜的着法，极大地提高了 Alpha-Beta 剪枝效率。
+*   **时间管理**：设置 `deadline = time.perf_counter() + time_limit * 0.88`。在递归搜索中通过 `_check_time()` 抛出 `SearchTimeout` 异常，确保在 88% 的时限内返回结果，避免裁判超时判负。
+
+## 三、 实验评估
+
+### 3.1 对战随机 AI 的胜率与效率
+通过 `arena.py` 对战 `random_ai.py`，各进行20局（交换先后手），测试结果如下：
+
+| 配置 (N, K) | 对局数 | 胜 | 负 | 平 | 胜率 | 平均对局步数 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| (15, 5) | 20 | 20 | 0 | 0 | 100% | ~10 步 |
+| (9, 4) | 20 | 20 | 0 | 0 | 100% | ~7.5 步 |
+| (12, 3) | 20 | 20 | 0 | 0 | 100% | ~5.5 步 |
+| (12, 6) | 20 | 20 | 0 | 0 | 100% | ~12.5 步 |
+
+*注：在全部 80 局测试中，AI 未出现超时、非法落子或运行异常，协议合规性 100%。且无论先手（X）还是后手（O），AI 均能以压倒性优势在极少的步数内获胜，展现了极强的战术识别与终结能力。*
+
+### 3.2 自我对战测试
+让相同的 AI 实例互换先后手进行对弈（15x15, K=5），评估策略稳定性。
+
+| 配置 (N, K) | 先手胜 | 后手胜 | 平局 | 平均对局步数 |
+| :--- | :--- | :--- | :--- | :--- |
+| (15, 5) | 4 | 0 | 0 | 17 步 |
+
+*现象分析*：在自我对战中，先手方（X）4战全胜。由于双方算法完全一致，先手方凭借多一子的优势，在双方都采取最优防守时仍能率先找到突破口，平均在第17步完成五连。这说明在无禁手规则下，该棋盘大小和连珠数下先手优势较为明显。*
+
+### 3.3 不同 (N, K) 配置下的性能对比
+*   **K值的影响**：当 K=3 时，AI 进攻节奏极快，仅需5-6步即可取胜；当 K=6 时，由于获胜难度增大，AI 的对局步数显著增加（最长达到16步），需要更多探索与围堵。
+*   **N值的影响**：在 15x15 棋盘上，由于状态空间大幅增加，迭代加深通常在深度3提前触发超时中断（但因着法排序出色，依然能快速找到必胜路线）；而在 9x9 或 12x12 棋盘上，AI 可以搜索至更深层，棋力表现更为稳定。整体来看，AI 对 N 和 K 的变化做到了完美自适应。
+
+## 四、 讨论与反思
+
+### 4.1 遇到的困难
+1.  **时间与深度的权衡**：Python 环境下的 MiniMax 搜索效率有限，在 15x15 棋盘上无法搜索到较深深度。如何在有限时间内最大化搜索质量是一个难点。
+2.  **自我对战先手优势过大**：目前的评估函数进攻性略强，导致自我对战时先手方胜率极高。可以在评估函数中加入位置权重或开局库来平衡。
+
+### 4.2 进一步改进方向
+*   **引入 Zobrist Hash 与置换表 (Transposition Table)**：减少重复状态的搜索，提升深层搜索能力。
+*   **蒙特卡罗树搜索 (MCTS)**：在广度上弥补 MiniMax 在超大棋盘上的算力短板。
+*   **更精细的棋型识别**：在评估函数中引入活四、冲四、活三等具体棋型，而非简单的线性窗口评分，进一步提升棋力。
