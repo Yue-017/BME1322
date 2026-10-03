@@ -36,7 +36,8 @@ function IterativeDeepening(board):
             if score >= WIN_SCORE: break
         except Timeout:
             break
-    return best_move`` 
+    return best_move
+    `` 
 
 ### 2.2 评估函数设计
 评估函数以 `K` 为参数自适应，对四个方向（横、竖、两条斜线）的每一个长度为 `K` 的窗口进行打分：
