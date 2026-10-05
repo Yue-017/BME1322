@@ -1,16 +1,19 @@
 # Configurable Gomoku
 
-Run from this folder with Python 3.10+:
+Run the graphical version from this folder with Python 3.10+:
 
 ```powershell
-python main.py --mode ai --board 15 --win 5 --time 2
+python main.py
 ```
 
-Modes: `human` (two people), `ai` (person versus the built-in AI), and `auto`
-(two AIs).  For an external second AI in automatic mode:
+The GUI provides 双人对战、人机对战、机机对战. Configure `N`, `K`, and the
+AI time limit in the top panel, then click **新游戏**. Black moves first; click
+a grid intersection to place a human stone.
+
+The terminal interface is also retained:
 
 ```powershell
-python main.py --mode auto --opponent .\random_ai.py --board 9 --win 4
+python main_cli.py --mode auto --board 9 --win 4
 ```
 
 The submission-compatible AI is `gomoku_ai.py`. Test it with the supplied
