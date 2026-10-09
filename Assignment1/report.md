@@ -35,7 +35,7 @@
 
 ### 2.1 搜索框架与伪代码
 核心采用 **带 Alpha-Beta 剪枝的迭代加深 (Iterative Deepening) MiniMax 搜索**。
- ``
+```
 function IterativeDeepening(board):
     for depth = 1 to MAX_DEPTH:
         try:
@@ -45,7 +45,7 @@ function IterativeDeepening(board):
         except Timeout:
             break
     return best_move
-    ```
+```
 
 ### 2.2 评估函数设计
 评估函数以 `K` 为参数自适应，对四个方向（横、竖、两条斜线）的每一个长度为 `K` 的窗口进行打分：
