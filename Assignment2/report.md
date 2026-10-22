@@ -1,56 +1,156 @@
-# Assignment 2 - Handwritten Digits Classification
+# Assignment 2 — 手写数字分类实验报告
 
-## 1. Experimental setup
+## 1. 总体设计与实验设置
 
-The supplied MNIST IDX files were loaded with `mnist_loader.py`: 60,000 training images and 10,000 test images, each an 28 x 28 greyscale image with labels 0--9. The experiment was run on the complete test split using `python main.py --data-dir ..\\assignment2-data\\mnist`.
+本实验使用课程提供的 MNIST IDX 数据文件和 `mnist_loader.py` 读取数据。训练集包含 60,000 张 28×28 灰度图像，测试集包含 10,000 张 28×28 灰度图像，标签为 0–9。实验在完整测试集上运行，命令为：
 
-All model probabilities, conditional probability tables (CPTs), smoothing and predictions are implemented in this repository with NumPy. No implementation from `sklearn.naive_bayes`, `pgmpy`, `bnlearn`, or another Bayesian-network/Naive-Bayes library was used. The smoothing coefficient is `alpha=1.0` throughout.
+```bash
+python main.py --data-dir ../assignment2-data/mnist
+```
 
-## 2. Naive Bayes
+本仓库中的所有概率建模、参数估计、平滑处理和预测逻辑均使用 NumPy 从零实现。未调用 `sklearn.naive_bayes`、`pgmpy`、`bnlearn` 或其他现成朴素贝叶斯 / 贝叶斯网络库。两个模型的平滑系数均为 `alpha = 1.0`，即 Laplace smoothing。
 
-`NaiveBayesClassifier` first turns every pixel into a Bernoulli feature: a value greater than 128 is ink (1), otherwise background (0). For class `c` and pixel `j`, it estimates
+### 1.1 小型贝叶斯网络合规性声明
 
-`P(x_j=1 | y=c) = (count(x_j=1,y=c)+alpha)/(count(y=c)+2 alpha)`.
+- 使用 12 个离散特征节点 `F0..F11`，每个特征有 3 个状态：`0=low`、`1=medium`、`2=high`。对称性特征中 `2=高对称`、`0=低对称`。
+- 网络共 13 个节点：类别根节点 `Y` 加 12 个特征节点。
+- `Y` 是根节点，并且是每个特征节点的父节点。
+- 包含 11 条特征之间的有向边，满足“至少 2 条特征间边”的要求。
+- 每个特征节点的父节点总数不超过 2：`Y` 加至多一个特征父节点。
+- 不引入隐藏变量，不使用自动结构学习算法，不使用现成贝叶斯网络库。
+- 所有 CPT 均做平滑处理；预测时使用对数联合概率：
+  `log P(Y) + Σ_i log P(F_i | Parents(F_i))`。
 
-Class priors are Laplace-smoothed in the same way. The model assumes all 784 pixels are conditionally independent once the digit class is known. To avoid underflow, prediction evaluates the log score
+## 2. Naive Bayes 算法说明
 
-`log P(y=c) + sum_j [x_j log P(x_j=1|c) + (1-x_j) log P(x_j=0|c)]`
+`NaiveBayesClassifier` 首先将每个像素二值化：原始像素值大于 128 视为墨迹（1），否则为背景（0）。对于类别 `c` 和像素 `j`，估计：
 
-and selects the class with the largest score. Laplace smoothing prevents a zero likelihood for an unseen pixel/class event.
+`P(x_j = 1 | y = c) = (count(x_j = 1, y = c) + alpha) / (count(y = c) + 2 alpha)`
 
-## 3. Small Bayesian network
+类别先验同样使用 Laplace 平滑：
 
-`BayesNetClassifier` extracts twelve three-state (low/medium/high) discrete features: total ink density; top, bottom, left, right and centre densities; horizontal and vertical mirror symmetry; and the four quadrant densities (top-left, top-right, bottom-left, bottom-right). Ink means a pixel whose normalised intensity is above 0.25. Density thresholds are fixed, interpretable thresholds chosen before fitting; symmetry states use the mean absolute difference from the reflected image, where a smaller difference means greater symmetry.
+`P(y = c) = (count(y = c) + alpha) / (N + 10 alpha)`
 
-![Manually designed Bayesian-network DAG](figures/bayes_net_structure.png)
+朴素贝叶斯假设在给定数字类别后，784 个像素条件独立。为避免 784 个概率连乘下溢，预测时计算对数得分：
 
-`Y` is the root digit node and is a parent of every feature. `F0` (total ink) is also a parent of all other density features, because a globally thick or thin stroke changes their expected regional density. `F3` (left ink) is a parent of horizontal symmetry (`F6`), and `F1` (top ink) is a parent of vertical symmetry (`F7`). These are the feature-to-feature edges required by the specification; every feature has at most two parents in total: `Y` plus at most one feature parent.
+`log P(y = c) + Σ_j [ x_j log P(x_j = 1 | c) + (1 - x_j) log P(x_j = 0 | c) ]`
 
-For each node, the code counts the observed `(Y, parent-feature states, child state)` configurations and applies additive smoothing to every child state of each CPT row. Since all feature values are observed at test time, it computes the log joint probability directly:
+并选择得分最大的类别。Laplace 平滑避免未观察到的像素/类别事件导致零概率，从而使整条连乘为零。
 
-`log P(Y) + sum_i log P(F_i | parents(F_i))`.
+## 3. 小型贝叶斯网络说明
 
-This differs from Naive Bayes by retaining a small number of explicit feature dependencies, rather than making every feature independent given the class.
+### 3.1 特征提取与离散化
 
-## 4. Results
+`BayesNetClassifier` 从每张图像中提取 12 个三状态离散特征。贝叶斯网络中的“墨迹”定义为归一化像素值大于 0.25，即原始像素约大于 63.75。密度特征是相应区域内墨迹的均值；对称性特征使用图像与镜像图像的平均绝对差，差值越小表示越对称。
 
-| Model | Accuracy | Macro precision | Macro recall | Macro F1 |
+| 特征 | 含义 | 离散化方式 |
+|---|---|---|
+| F0 total | 全图墨迹密度 | low `< 0.09`；medium `[0.09, 0.19)`；high `>= 0.19` |
+| F1 top | 上 14 行墨迹密度 | low `< 0.06`；medium `[0.06, 0.18)`；high `>= 0.18` |
+| F2 bottom | 下 14 行墨迹密度 | 同 F1 |
+| F3 left | 左 14 列墨迹密度 | 同 F1 |
+| F4 right | 右 14 列墨迹密度 | 同 F1 |
+| F5 centre | 中心 14×14 区域墨迹密度 | low `< 0.10`；medium `[0.10, 0.30)`；high `>= 0.30` |
+| F6 H symmetry | 左右镜像平均绝对差 `d_h` | `d_h < 0.10` → 2；`0.10 <= d_h < 0.23` → 1；`d_h >= 0.23` → 0 |
+| F7 V symmetry | 上下镜像平均绝对差 `d_v` | 同 F6 |
+| F8 TL | 左上 14×14 象限墨迹密度 | low `< 0.05`；medium `[0.05, 0.19)`；high `>= 0.19` |
+| F9 TR | 右上 14×14 象限墨迹密度 | 同 F8 |
+| F10 BL | 左下 14×14 象限墨迹密度 | 同 F8 |
+| F11 BR | 右下 14×14 象限墨迹密度 | 同 F8 |
+
+这些阈值是在拟合前选定的固定、可解释阈值。需要注意：Naive Bayes 使用原始像素 `> 128` 做 Bernoulli 二值化，而贝叶斯网络使用归一化后 `> 0.25` 的较低墨迹阈值来估计区域密度。
+
+### 3.2 DAG 结构
+
+![手工设计的贝叶斯网络 DAG](figures/bayes_net_structure.png)
+
+网络包含类别根节点 `Y` 和 12 个特征节点。有向边如下：
+
+- `Y -> F0..F11`：数字类别决定整体笔画密度和各区域密度统计分布。
+- `F0 -> F1, F2, F3, F4, F5, F8, F9, F10, F11`：整体墨量水平会影响各区域密度；全局粗笔画或细笔画会同步改变区域密度期望。
+- `F3 -> F6`：左侧墨量水平影响左右镜像对称性。
+- `F1 -> F7`：上部墨量水平影响上下镜像对称性。
+
+这些特征间边是手工选择的，不是自动结构学习得到的。每个特征节点因此至多有两个父节点：`Y` 加至多一个特征父节点，满足作业约束。
+
+### 3.3 CPT 学习与预测
+
+对每个特征节点，代码统计观察到的 `(Y, 父特征状态, 子状态)` 配置，并对每个 CPT 行的所有子状态做加性平滑：
+
+`P(F_i = s | Pa = pa) = (count(F_i = s, Pa = pa) + alpha) / (count(Pa = pa) + 3 alpha)`
+
+类别先验同样平滑：
+
+`P(Y = c) = (count(Y = c) + alpha) / (N + 10 alpha)`
+
+测试时所有特征变量均已被观测，因此不需要复杂的近似推理。模型直接计算对数联合概率：
+
+`log P(Y) + Σ_i log P(F_i | Parents(F_i))`
+
+并选择得分最大的类别。与 Naive Bayes 相比，该模型保留了少量显式特征依赖，而不是假设给定类别后所有特征条件独立。
+
+## 4. 实验评估
+
+### 4.1 完整测试集指标
+
+| 模型 | Accuracy | Macro Precision | Macro Recall | Macro F1 |
 |---|---:|---:|---:|---:|
 | Bernoulli Naive Bayes | 0.8433 | 0.8441 | 0.8409 | 0.8416 |
-| Small Bayesian network | 0.4008 | 0.3967 | 0.3911 | 0.3780 |
+| Small Bayesian Network | 0.4008 | 0.3967 | 0.3911 | 0.3780 |
 
-![Naive Bayes confusion matrix](figures/naive_bayes_confusion_matrix.png)
+![Naive Bayes 混淆矩阵](figures/naive_bayes_confusion_matrix.png)
 
-![Small Bayesian network confusion matrix](figures/bayes_net_confusion_matrix.png)
+![小型贝叶斯网络混淆矩阵](figures/bayes_net_confusion_matrix.png)
 
-The Naive Bayes classifier most often confuses 4 with 9 (138 samples), 5 with 3 (103), and 8 with 3 (67). These pairs can share substantial stroke pixels, so the independent-pixel model sometimes favours the competing class. The Bayesian network has a much lower score because twelve coarse global features discard detailed local stroke geometry. For example, it frequently maps 4 to 9 (369), 7 to 9 (359), and 8 to 0 (260): their regional ink densities and symmetry summaries overlap.
+### 4.2 混淆分析
 
-The following figures show six actual incorrect predictions for each model, including more than the required three examples.
+Naive Bayes 最容易混淆的数字对包括：真实 4 → 预测 9（138 个），真实 5 → 预测 3（103 个），真实 8 → 预测 3（67 个）。这些数字对可能共享大量笔画像素，因此独立像素模型有时会偏向竞争类别。
 
-![Naive Bayes error examples](figures/naive_bayes_mistakes.png)
+小型贝叶斯网络的准确率明显较低，因为 12 个粗粒度全局特征丢失了局部笔画几何信息。例如，它经常将真实 4 → 预测 9（369 个），真实 7 → 预测 9（359 个），真实 8 → 预测 0（260 个）：这些数字的区域墨迹密度和对称性摘要存在较大重叠。
 
-![Bayesian-network error examples](figures/bayes_net_mistakes.png)
+### 4.3 误分类样例
 
-## 5. Discussion
+以下图片分别展示两个模型各 6 张实际误分类样例，超过作业要求的至少 3 张。
 
-Naive Bayes benefits from retaining every pixel and is therefore much more accurate, but its independence assumption is visibly unrealistic for neighbouring image pixels. The small network makes selected dependencies explicit and has interpretable CPTs, but feature engineering becomes the bottleneck: a small set of coarse statistics cannot encode loops, endpoints, or exact stroke placement. A future version could replace some density features with explicitly discretised shape features (connected-component count, hole count, or local stroke transitions) while keeping the network within the 6--12 feature limit and manually selecting its DAG.
+![Naive Bayes 误分类样例](figures/naive_bayes_mistakes.png)
+
+![小型贝叶斯网络误分类样例](figures/bayes_net_mistakes.png)
+
+## 5. 讨论与反思
+
+### 5.1 遇到的困难
+
+- 选择固定的密度和对称性阈值并不容易；一个能较好区分 1 和 8 的阈值，可能会让 4 和 9 更容易混淆。
+- 对于罕见的父节点配置，CPT 会变得稀疏，因此平滑非常关键；若不平滑，许多测试样本会得到零概率。
+- 网络结构图是单独绘制的，必须仔细保证图中的边与 CPT 的父节点集合一致。
+- 贝叶斯网络准确率明显低于 Naive Bayes，这反映的是 12 个粗粒度特征带来的信息损失，而不是实现错误。
+
+### 5.2 朴素贝叶斯的局限性
+
+Naive Bayes 保留了全部像素，因此准确率更高；但它假设给定类别后相邻像素条件独立，这对图像数据明显不现实。该模型对平移和笔画变化也较敏感，并且无法表达诸如“上半部分有环通常伴随下半部分有环”这样的依赖关系。
+
+### 5.3 贝叶斯网络结构设计的挑战
+
+主要瓶颈是特征工程：少量粗粒度统计量无法编码环、端点或精确笔画位置。每增加一个特征也会增加 CPT 行数，而 6–12 个特征的限制迫使我们在可解释性和表达能力之间权衡。
+
+### 5.4 可能的改进方向
+
+- 从训练集中划分验证集，用验证集调整密度和对称性阈值，而不是完全使用固定值。
+- 在保持 6–12 个特征和每个特征至多两个父节点的约束下，用连通区域数量、孔洞数量、局部笔画转折等形状特征替换部分冗余密度特征。
+- 在相同特征集下比较多种手工设计的 DAG。
+- 对 Naive Bayes 尝试不同的二值化阈值或多项朴素贝叶斯变体作为基线。
+
+## 6. 复现说明
+
+- 入口命令：`python main.py --data-dir ../assignment2-data/mnist`
+- 模型：`naive_bayes.NaiveBayesClassifier`、`bayes_net.BayesNetClassifier`
+- 依赖：`numpy`、`matplotlib`
+- 生成文件：`figures/bayes_net_structure.png`、`figures/naive_bayes_confusion_matrix.png`、`figures/bayes_net_confusion_matrix.png`、`figures/naive_bayes_mistakes.png`、`figures/bayes_net_mistakes.png`、`results.json`
+- 原始 MNIST 数据文件不提交到课程仓库。
+
+## 7. 参考文献
+
+- 课程讲义第 5 章：概率推理与贝叶斯准则。
+- 课程讲义第 6 章：贝叶斯网络。
+- 课程提供的 MNIST 数据集与 `mnist_loader.py`。
+- 未使用外部朴素贝叶斯或贝叶斯网络实现。
