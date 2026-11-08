@@ -1,51 +1,132 @@
-# Blood Glucose Management Agent - Assignment 3
+# 血糖调控智能体 —— Assignment 3 实验报告
 
-## Overall design
+## 一、总体设计
 
-This submission compares two tabular routes using the same 2,000 episodes of uniformly random interaction data (seed 2026). Part A learns a transition distribution and mean reward for every state-action pair, then plans with synchronous value iteration. Part B never constructs a model: it applies one tabular Q-Learning update to every supplied transition, in order. `main.py` is the reproducible experiment entry point and uses only `reset()`, `step()`, and `actions` when interacting with the environment.
+本作业使用同一份由均匀随机策略采集的 2000 条 episode 数据（seed 2026），对比两条无模型强化学习路线：
 
-Run `python assignment3/main.py` from the directory containing `assignment3/` and `glucose_env.py`. It writes `results.json` and all figures under `figures/`.
+- **Part A：基于模型的学习。** 先从经验中计数估计转移模型 \(\hat P(s'|s,a)\) 与奖励均值 \(\hat R(s,a)\)，再在学到的模型上执行同步价值迭代，提取贪心策略。这是“先学模型、再规划”的两步路线。
+- **Part B：Q-Learning。** 不建立模型，直接按给定 episode 顺序对每条转移执行表格 Q-Learning 更新。这是“绕开模型、直接学价值”的一步路线。
 
-## Part A - learn a model, then plan
+两条路线使用同一份数据预算，因此可以公平比较“学模型再规划”和“直接学 Q”的样本效率与最终性能。`main.py` 是实验入口，只通过 `reset()`、`step()` 和 `actions` 与环境交互，不读取真实转移表或奖励表。运行方式：
 
-For each observed `(s,a,s')`, the implementation increments an integer transition count. For each `(s,a)`, it separately accumulates rewards and divides by its visit count. Thus, `P-hat(s'|s,a)=N(s,a,s')/N(s,a)` and `R-hat(s,a)` is the sample reward mean. An unvisited pair receives a uniform distribution over the nine states and reward zero. This makes each model row valid for planning without inventing environment knowledge; it is explicitly unreliable for sparse actions.
+```bash
+python assignment3/main.py
+```
 
-Value iteration uses synchronous Bellman-optimality backups with gamma 0.9 until the largest value change is below `1e-4` (or 1,000 iterations). When a learned transition enters B1, its immediate reward is retained but its future-value term is set to zero because the episode terminates immediately. Exact action ties follow the supplied action order.
+运行后会生成 `results.json` 以及 `assignment3/figures/` 下的图片。报告中所有评估均使用 500 条独立种子的评估轨迹；平均回报为无折扣累计回报，即直接累加每步奖励，不乘折扣因子。
 
-![State-action visit histogram](figures/visit_counts.png)
+## 二、Part A：先学模型再规划
 
-Coverage observation: B1 pairs are very sparse (18-29 observations each) because entering B1 ends an episode; B8/B9 are also much less common than central bins. B2-B4 have roughly 1,000-1,350 observations per action, so their estimated models are more reliable.
+### 2.1 模型估计的实现
 
-### Learned policy and values
+对每个观测到的 \((s,a,s')\)，实现中增加整数转移计数 \(N(s,a,s')\)。对每个 \((s,a)\)，单独累加 reward，并除以访问次数 \(N(s,a)\)。因此：
 
-| State | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 |
+\[
+\hat P(s'|s,a)=\frac{N(s,a,s')}{N(s,a)},\qquad
+\hat R(s,a)=\frac{1}{N(s,a)}\sum r
+\]
+
+对于从未访问过的 \((s,a)\)，转移概率设为 9 个状态上的均匀分布，奖励设为 0。这样处理的原因是：规划时每个 \((s,a)\) 都需要一个合法的概率分布，均匀分布不会凭空引入环境先验，同时能保证价值迭代可运行；但这类估计对稀疏动作明显不可靠，报告中会结合访问次数讨论。模型估计只使用给定的五元组 \((s,a,r,s',done)\)，不读取模拟器内部转移表。
+
+### 2.2 价值迭代与策略提取
+
+价值迭代使用同步 Bellman 最优备份：
+
+\[
+V_{k+1}(s)=\max_a \sum_{s'}\hat P(s'|s,a)
+\left[\hat R(s,a)+\gamma V_k(s')\right]
+\]
+
+直到最大价值变化小于 `1e-4` 或达到 1000 次迭代。策略提取使用：
+
+\[
+Q(s,a)=\sum_{s'}\hat P(s'|s,a)
+\left[\hat R(s,a)+\gamma \hat V(s')\right],\qquad
+\pi(s)=\arg\max_a Q(s,a)
+\]
+
+动作平局时按课程给定动作顺序取第一个动作。
+
+实现中特别处理了终止转移：当下一状态是 B1 时，表示进入严重低血糖并终止回合，因此不再加入未来价值项；但进入 B1 的奖励仍然计入。B1 作为“当前状态”仍保留策略，因为 `reset()` 可能返回 B1，智能体仍需先选择动作；这里只处理“B1 是下一状态”的情况。
+
+### 2.3 状态-动作访问次数分布
+
+![状态-动作访问次数](figures/visit_counts.png)
+
+**观察：** B1 相关状态-动作对非常稀疏，每个只有约 18–29 次访问，因为进入 B1 会终止回合；B8、B9 的访问次数也明显少于中间血糖区间。B2–B4 每个动作大约有 1000–1350 次访问，模型估计相对可靠。具体访问次数如下表所示。
+
+| 状态-动作 | 访问次数 | 状态-动作 | 访问次数 | 状态-动作 | 访问次数 |
+|---|---:|---|---:|---|---:|
+| B1/w | 28 | B1/g | 18 | B1/i1 | 18 |
+| B1/i2 | 29 | B2/w | 1086 | B2/g | 992 |
+| B2/i1 | 1052 | B2/i2 | 1034 | B3/w | 1332 |
+| B3/g | 1289 | B3/i1 | 1233 | B3/i2 | 1348 |
+| B4/w | 1065 | B4/g | 1062 | B4/i1 | 990 |
+| B4/i2 | 1029 | B5/w | 736 | B5/g | 789 |
+| B5/i1 | 735 | B5/i2 | 723 | B6/w | 555 |
+| B6/g | 512 | B6/i1 | 548 | B6/i2 | 530 |
+| B7/w | 339 | B7/g | 376 | B7/i1 | 348 |
+| B7/i2 | 320 | B8/w | 240 | B8/g | 220 |
+| B8/i1 | 209 | B8/i2 | 242 | B9/w | 187 |
+| B9/g | 215 | B9/i1 | 201 | B9/i2 | 195 |
+
+可以看到，随机均匀策略对中间血糖区间覆盖较好，对 B1、B8、B9 覆盖明显不足。因此这些区域上的 \(\hat P\) 和 \(\hat R\) 更容易受采样噪声影响。
+
+### 2.4 学到的策略表与价值表
+
+| 状态 | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Policy | g | g | w | i1 | i2 | i2 | i2 | i2 | i2 |
-| V-hat | 1.674 | 3.967 | 4.768 | 4.388 | 3.712 | 2.225 | 0.064 | -3.601 | -9.961 |
+| 策略 \(\pi(s)\) | g | g | w | i1 | i2 | i2 | i2 | i2 | i2 |
+| \(\hat V(s)\) | 1.762 | 3.967 | 4.768 | 4.388 | 3.712 | 2.225 | 0.064 | -3.601 | -9.961 |
 
-The B1 row is only shown for interface completeness: entering B1 terminates an evaluation episode. At B4, `i1` is selected because a modest downward adjustment can move slightly high glucose toward B3 without the larger cost and overshoot risk of `i2`. At B5 and above, the stronger intervention becomes worthwhile because high-glucose costs dominate.
+B1 行仅用于接口完整性展示；进入 B1 会终止评估回合。以 B4 为例，模型选择 `i1` 而不是 `i2`：B4 只是略高于目标区间，小剂量胰岛素可以在较小动作成本和较小低血糖风险下把血糖推向 B3；大剂量胰岛素 `i2` 更容易造成过度下降，且动作成本更高。B5 及以上高血糖成本更大，因此更强干预 `i2` 更可能占优。B2 选择 `g` 而不是 `i1`，是因为 B2 已处于轻度低血糖，补糖可以更快回到目标区间 B3，而胰岛素会进一步降低血糖并带来严重低血糖风险。
 
-### Evaluation and data-budget ablation
+### 2.5 策略评估
 
-Every policy was evaluated on the same 500 independently seeded trajectories. Returns are undiscounted sums of environment rewards.
+将学到的贪心策略放入模拟器执行 500 条评估轨迹，得到：
 
-| Training episodes | Mean return | B3 time fraction | B1 termination rate |
+| 方法 | 平均回报（无折扣） | B3 时间比例 | B1 终止率 |
+|---|---:|---:|---:|
+| 基于模型 + 价值迭代 | 89.957 | 0.639 | 0.004 |
+
+平均回报按每条轨迹直接累加每步奖励，不乘折扣因子。B3 时间比例为处在目标区间 B3 的步数占全部步数的比例；B1 终止率为评估轨迹中因进入 B1 而终止的比例。
+
+### 2.6 数据量消融
+
+分别用前 500、1000、2000 条 episode 学习模型并求策略，评估结果如下：
+
+| 训练 episode 数 | 平均回报 | B3 时间比例 | B1 终止率 |
 |---:|---:|---:|---:|
 | 500 | 89.957 | 0.639 | 0.004 |
 | 1000 | 89.957 | 0.639 | 0.004 |
 | 2000 | 89.957 | 0.639 | 0.004 |
 
-![Model-based data ablation](figures/model_ablation.png)
+![基于模型的数据量消融](figures/model_ablation.png)
 
-With this fixed random dataset, 500 episodes already produced the same greedy policy as the larger prefixes, so the measured metrics coincide. The coverage plot still shows why this stability should not be assumed for B1/B8/B9: their model estimates have much higher sampling uncertainty.
+**观察：** 在当前固定随机数据上，前 500 条 episode 已经得到与 2000 条相同的贪心策略，因此三个指标完全一致。这说明中间状态的动作排序在 500 条数据后已经比较稳定。但访问次数图说明 B1、B8、B9 的模型估计仍有较大采样不确定性，不能据此认为所有状态-动作对都已充分学习。若换用不同随机种子或更小数据预算，稀疏区域可能首先出现策略变化。样本量增加的主要作用是降低 \(\hat P\) 和 \(\hat R\) 的方差，使价值迭代传播的模型误差更小。
 
-## Part B - offline Q-Learning
+## 三、Part B：离线 Q-Learning
 
-The Q table starts at zero. For every transition in the supplied order, the implementation applies `Q(s,a) <- (1-alpha) Q(s,a) + alpha [r + gamma max_a' Q(s',a')]`; when `done=True`, the future term is omitted. `learn()` does no action sampling and retains its `mode` argument only for protocol compatibility.
+### 3.1 更新式实现细节
 
-### Final Q table
+Q 表初始化为 0。对给定数据按顺序逐条更新：
 
-| State | w | g | i1 | i2 | Greedy policy |
+\[
+Q(s,a)\leftarrow (1-\alpha)Q(s,a)+\alpha
+\left[r+\gamma\max_{a'}Q(s',a')\right]
+\]
+
+当 `done=True` 时，target 中不含未来项：
+
+\[
+Q(s,a)\leftarrow (1-\alpha)Q(s,a)+\alpha r
+\]
+
+`learn()` 按给定 episode 顺序逐条调用 `update()`，不做任何动作采样；`mode` 参数仅保留接口一致性。实现中使用 `alpha=0.5`、`gamma=0.9`。这是离线批量设定，探索对比放在附加在线实验中。
+
+### 3.2 最终 Q 表与贪心策略
+
+| 状态 | w | g | i1 | i2 | 贪心策略 |
 |---|---:|---:|---:|---:|---|
 | B1 | -1.803 | 3.079 | -10.185 | -10.400 | g |
 | B2 | 2.847 | 6.317 | -8.404 | -10.329 | g |
@@ -57,27 +138,49 @@ The Q table starts at zero. For every transition in the supplied order, the impl
 | B8 | -5.983 | -18.690 | -4.666 | -3.299 | i2 |
 | B9 | -10.491 | -18.230 | -13.604 | -8.217 | i2 |
 
-### Performance comparison
+### 3.3 策略评估与两条路线对比
 
-| Method | Mean return | B3 time fraction | B1 termination rate |
+| 方法 | 平均回报（无折扣） | B3 时间比例 | B1 终止率 |
 |---|---:|---:|---:|
-| Model-based + value iteration | 89.957 | 0.639 | 0.004 |
-| Offline Q-Learning | 89.957 | 0.639 | 0.004 |
+| 基于模型 + 价值迭代 | 89.957 | 0.639 | 0.004 |
+| 离线 Q-Learning | 89.957 | 0.639 | 0.004 |
 
-The greedy policies agree in all 8 non-terminal states (100%), so these seeded evaluation figures match exactly. That does not make the estimators identical: model-based learning propagates errors through an estimated probability distribution, while Q-Learning propagates sampled temporal-difference targets. Different finite datasets can therefore reverse an action ranking, especially at sparse pairs.
+在当前 seed 下，两条路线在 8 个非终止状态上的贪心策略一致率为 **100%**，因此评估指标完全相同。但这不代表两个估计器相同：基于模型的方法通过估计的完整转移分布传播误差；Q-Learning 通过采样到的 TD target 沿轨迹传播价值。对于稀疏访问的 \((s,a)\)，有限数据可能使某个动作的价值排序发生反转。为回答“找出一个策略不一致状态”的问题，我额外使用较小数据预算和不同随机种子搜索，具体不一致状态与原因见 `analysis.md`。
 
-### Optional online exploration experiment
+### 3.4 附加在线探索实验
 
-For five seeds, I trained online for 300 episodes with fixed epsilon 0.3 or epsilon decaying from 0.3 by 0.995 per episode to a 0.05 floor. Curves plot the mean trailing-50 return across the five runs.
+对 5 个随机种子进行 300 条 episode 的在线训练，分别使用固定 \(\epsilon=0.3\) 和从 0.3 按 0.995 衰减到 0.05 的 \(\epsilon\)。图中显示 5 个种子的滑动窗口 50 平均回报。
 
-![Exploration curves](figures/exploration_curves.png)
+![在线探索曲线](figures/exploration_curves.png)
 
-Fixed exploration keeps paying a persistent regret cost by selecting random actions after useful values are learned. Decay reduces that long-run cost while retaining early coverage; decaying too quickly would instead risk committing to noisy early estimates. This is the Chapter 9 exploration-versus-regret trade-off.
+**观察：** 固定 \(\epsilon=0.3\) 在后期仍持续随机探索，因此会付出持续 regret；衰减 \(\epsilon\) 在早期保持覆盖，后期减少随机动作，长期回报通常更好。若衰减过快，则可能在早期 Q 值噪声较大时过早贪心，导致收敛到较差策略。这对应第 9 章中探索与 regret 的权衡：探索不足会陷入次优策略，探索过多则长期累积 regret。
 
-### Convergence conditions
+### 3.5 收敛三条件讨论
 
-The environment has gamma less than one and bounded rewards, satisfying two standard conditions. The random batch provides broad but unequal visitation: B1 and high-glucose actions are sparse, so sufficient visitation is weakest there. Alpha is fixed at 0.5 as specified for this finite offline exercise; a formal asymptotic guarantee would normally require a diminishing learning-rate schedule with infinitely many visits.
+第 9 章收敛条件包括充分访问、合适的学习率、\(\gamma<1\) 且奖励有界。在本任务中：
 
-## Discussion and reflection
+- **折扣与奖励有界：** \(\gamma=0.9<1\)，奖励由状态奖励和动作成本组成，范围有界，满足两个常见条件。
+- **充分访问：** 随机数据对多数中间状态访问较充分，但 B1、B8、B9 相关动作访问稀疏，因此“充分访问”条件在这些区域最弱。B1 作为终止状态尤其特殊，进入后回合结束，导致其作为当前状态的样本很少。
+- **学习率：** 离线 Q-Learning 使用固定学习率 \(\alpha=0.5\)，适合本作业的有限批量实验；若要求渐近收敛保证，通常需要学习率随访问次数递减，并保证每个 \((s,a)\) 被无限次访问。
 
-The main implementation difficulty was terminal handling: the Q-Learning target must omit its bootstrap term, while every model row must remain a valid distribution. Model learning is attractive when transition structure can be reused for planning and diagnosis, but is vulnerable when coverage is sparse. Direct Q-Learning avoids estimating every next-state probability but can propagate noisy values slowly along long paths. A natural next extension is function approximation, plus uncertainty-aware model estimates and larger repeated-seed evaluations.
+## 四、实验评估总结
+
+1. **访问次数图：** 中间血糖区间覆盖较好，B1/B8/B9 覆盖稀疏。
+2. **数据量消融：** 当前数据下 500/1000/2000 条得到相同贪心策略和相同评估指标，但稀疏区域仍有估计不确定性。
+3. **策略表与价值表：** 基于模型和 Q-Learning 在当前 seed 下策略一致，非终止状态一致率 100%。
+4. **在线探索：** 固定 epsilon 长期 regret 更大；衰减 epsilon 后期表现更好。
+5. **两条路线对比：** 基于模型可复用转移结构，但对模型估计误差敏感；Q-Learning 不需要完整转移分布，但价值传播可能更慢、对采样顺序和稀疏更新敏感。
+
+## 五、讨论与反思
+
+### 5.1 遇到的最大困难
+
+最大困难是终止转移处理：Q-Learning 中 `done=True` 时 target 不含未来项较直接；基于模型的方法则需要在价值迭代中避免对终止下一状态加入未来值，否则会把 B1 的未来价值错误地传播到其他状态。另一个困难是有限随机数据下两条路线可能给出相同策略，导致对比不够明显，因此需要结合访问次数、消融实验和不同数据预算分析，而不能只看最终指标。
+
+### 5.2 两条路线的适用边界
+
+当转移结构较稳定、希望复用模型做规划或诊断时，学模型再规划更划算；模型还能给出每个动作的下一状态分布，便于解释。当状态-动作空间大、模型估计困难、只关心策略时，直接学 Q 更稳；它不需要为每个 \((s,a)\) 估计完整分布，但价值传播依赖采样轨迹，稀疏区域可能更新不足。
+
+### 5.3 若继续改进
+
+可以考虑函数逼近处理更大状态空间，对应第 10 章预告；也可以对模型估计加入不确定性或置信区间，在稀疏 \((s,a)\) 上使用保守规划；还可以增加重复随机种子的评估，报告均值和方差，使两条路线的比较更稳健。
