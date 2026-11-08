@@ -10,7 +10,7 @@ Run `python assignment3/main.py` from the directory containing `assignment3/` an
 
 For each observed `(s,a,s')`, the implementation increments an integer transition count. For each `(s,a)`, it separately accumulates rewards and divides by its visit count. Thus, `P-hat(s'|s,a)=N(s,a,s')/N(s,a)` and `R-hat(s,a)` is the sample reward mean. An unvisited pair receives a uniform distribution over the nine states and reward zero. This makes each model row valid for planning without inventing environment knowledge; it is explicitly unreliable for sparse actions.
 
-Value iteration uses synchronous Bellman-optimality backups with gamma 0.9 until the largest value change is below `1e-4` (or 1,000 iterations). Exact action ties follow the supplied action order.
+Value iteration uses synchronous Bellman-optimality backups with gamma 0.9 until the largest value change is below `1e-4` (or 1,000 iterations). When a learned transition enters B1, its immediate reward is retained but its future-value term is set to zero because the episode terminates immediately. Exact action ties follow the supplied action order.
 
 ![State-action visit histogram](figures/visit_counts.png)
 
@@ -21,7 +21,7 @@ Coverage observation: B1 pairs are very sparse (18-29 observations each) because
 | State | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Policy | g | g | w | i1 | i2 | i2 | i2 | i2 | i2 |
-| V-hat | 1.762 | 3.967 | 4.768 | 4.388 | 3.712 | 2.225 | 0.064 | -3.601 | -9.961 |
+| V-hat | 1.674 | 3.967 | 4.768 | 4.388 | 3.712 | 2.225 | 0.064 | -3.601 | -9.961 |
 
 The B1 row is only shown for interface completeness: entering B1 terminates an evaluation episode. At B4, `i1` is selected because a modest downward adjustment can move slightly high glucose toward B3 without the larger cost and overshoot risk of `i2`. At B5 and above, the stronger intervention becomes worthwhile because high-glucose costs dominate.
 

@@ -73,8 +73,13 @@ class ModelBasedAgent:
 
     def _q_from_values(self, state, action, values):
         key = (state, action)
-        return sum(prob * (self._rewards[key] + self.gamma * values[next_state])
-                   for next_state, prob in self._transitions[key].items())
+        total = 0.0
+        for next_state, prob in self._transitions[key].items():
+            # Entering B1 ends the episode.  Its entering reward remains part
+            # of the return, but there is no next decision/value to bootstrap.
+            future_value = 0.0 if next_state == "B1" else values[next_state]
+            total += prob * (self._rewards[key] + self.gamma * future_value)
+        return total
 
     def get_transition(self, state, action):
         """Return a copy so callers cannot mutate the learned model."""
