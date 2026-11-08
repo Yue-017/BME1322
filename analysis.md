@@ -1,0 +1,5 @@
+# Assignment 3 short answers
+
+1. Under this data budget, the model-based route is more sensitive to sparse state-action pairs. A sparse pair creates a noisy transition distribution, and value iteration repeatedly propagates that model error through its Bellman backups. Q-Learning is also harmed by infrequent updates, but it does not need to estimate a complete next-state distribution for every action. The uniform fallback for unvisited model pairs is well-defined but can make planning optimistic or pessimistic for actions with no evidence.
+
+2. Run `python assignment3/main.py` and use `results.json` to identify any non-terminal disagreement for the exact seeded experiment. A plausible cause is that the model-based value estimate propagates errors from estimated transition probabilities, whereas Q-Learning propagates sampled temporal-difference targets along the observed trajectories. With finite random data, different action values can therefore reverse even when both methods have the same nominal data budget.
