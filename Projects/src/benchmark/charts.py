@@ -84,24 +84,50 @@ finish(title)
 p=Path('report.md');base=p.read_text('utf8').split('## 图表附录')[0].rstrip()
 intro='以下 16 图保留历史美国目录与旧版实验的统计口径。港新目录和本轮回归结果单列在正文。55 条候选记录中，25 条有本季明确节点，16 条仅供月日参考，14 条缺少足够证据。日期以 2026-12-22 的检索快照为准。条件摘录由模型整理并比对原文，仍需确认适用范围。首轮抽取与选定节点一致 16 条，另有 1 条命中其他轮次、8 条缺失。未标注的 30 条里还有 7 条返回了完整日期，因年份、项目或适用范围等问题未采纳。详见 [核查表](results/catalog.csv)。'
 p.write_text(base+'\n\n## 图表附录\n\n'+intro+'\n\n'+'\n\n'.join(f'![{t}]({f})' for t,f,_ in figs)+'\n','utf8')
-html="""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MSCompass · 申请顾问评测</title><style>body{background:#102943;color:#e9f5ff;font:17px/1.75 "Microsoft YaHei",sans-serif;margin:4% auto;width:92%;max-width:1060px}h1{font-size:clamp(28px,4vw,46px);line-height:1.3}a{color:#8ce4ce}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px 20px}svg{width:100%;display:block;border-radius:12px}section{margin:38px 0;overflow:auto}section a{float:right}details{padding:16px;background:#1a3955;border-radius:12px}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit} .panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}.panel div,.study{background:#183955;border-radius:16px;padding:16px 22px}.panel strong{font-size:35px;color:#86ebd7;display:block}.panel small{display:block}.study{margin:24px 0}.study h2{margin:0 0 8px;font-size:22px;color:#ffdb9a}.bar{display:flex;gap:12px;margin:10px 0;align-items:center}.bar span{width:78px}.bar i{height:12px;border-radius:6px;background:#72dcca}.bar b{font-size:15px;white-space:nowrap}article{margin-bottom:7px}h2{margin-top:36px} </style><body id="top"><b>MSCOMPASS　 /　 2027 FALL　　 美国 · 香港 · 新加坡</b>
-<h1>从官网要求到个人申请计划</h1><p>同一张申请表上，非本地申请人有两轮，本地申请人有三轮。系统怎样判断哪个日期可以写进日历？</p>
-<div class="panel"><div>目录规模<strong>272</strong><small>250 条美国记录，22 条港新记录</small></div><div>有官网线索<strong>77</strong><small>另有 195 条仅为历史授位记录</small></div><div>复核表有明确日期<strong>42</strong><small>美国 25 条，香港及新加坡 17 条</small></div></div>
-<div class="study"><h2>模型漏答后，程序能找回什么？</h2>
-<p>22 个合成片段，使用相同正文和空模型输出。横条显示预期判断通过数，包含正确留空。</p>
-<div class="bar"><span>修复前</span><i style="width:29%"></i><b>9 / 22</b></div>
-<div class="bar"><span>修复后</span><i style="width:71%"></i><b>22 / 22</b></div>
-<p>推荐信 4 → 12 项，日期 5 → 10 项。仅衡量指定缺陷的回归表现，真实网页可能无法访问或缺少明确条款。</p>
-<a href="results/field_recovery_before.csv">修复前记录</a>　<a href="results/field_recovery.csv">修复后记录</a>　<a href="report.md">完整报告</a>　<a href="#catalog">检索 77 条官网线索</a></div>
-<h2>历史模型实验 · 六个测试项目</h2><p>测试集上，Full 答对 22/24 项，其中 6 项为正确留空。RAG 找回 17/18 条已知事实，比 Full 多一条。去掉 Columbia 后，两者排名反转。</p><p>"""+intro.split('详见')[0]+'</p><nav>'
+# Use the Markdown manuscript as the single source of the abstract and full paper.
+title = base.splitlines()[0].removeprefix('# ')
+try:
+    from markdown import markdown
+except ImportError:
+    # Charts and the manuscript remain readable on standard-library-only installations.
+    paper = '<pre>' + escape(base) + '</pre>'
+else:
+    paper = markdown(base, extensions=['tables'], output_format='html5')
+    paper = re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>',paper,flags=re.S)
+    paper = paper.replace('<h1>'+escape(title)+'</h1>', '')
+html="""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSCompass · 研究报告与实验数据</title>
+<style>
+*{box-sizing:border-box}body{background:#102943;color:#e9f5ff;font:17px/1.8 "Microsoft YaHei",sans-serif;margin:4% auto;width:92%;max-width:1060px}
+h1{font-size:clamp(25px,3.4vw,40px);line-height:1.45;margin:14px 0}a{color:#8ce4ce;text-underline-offset:4px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px 20px}
+svg{width:100%;display:block;border-radius:12px}section{margin:38px 0;overflow:auto}section a{float:right}
+details{padding:16px;background:#1a3955;border-radius:12px}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}.panel div{background:#183955;border-radius:14px;padding:16px 22px}
+.panel strong{font-size:34px;color:#86ebd7;display:block}.panel small{display:block}article{margin-bottom:7px}h2{margin-top:36px}
+#paper{background:#fff;color:#152f40;padding:clamp(18px,5vw,62px);border-radius:14px;line-height:1.95}
+#paper a{color:#136581;overflow-wrap:anywhere}#paper img{max-width:100%;height:auto}#paper h2{font-size:1.38em;border-bottom:1px solid #ccdbdf;padding-bottom:5px}
+#paper h3{font-size:1.1em;color:#12665f;margin:26px 0 6px}#paper h2:first-of-type{margin-top:18px}
+#paper p{margin:12px 0}#paper p:first-child{color:#496673;font-size:15px}#paper em{color:#4c6373;font-size:15px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;border-block:2px solid #215466}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid #d1e1e8}th{color:#fff;background:#215466;white-space:nowrap}td:first-child{min-width:6em;font-weight:600}tr:nth-child(even){background:#f3f8fa}
+#jump{display:flex;gap:8px 24px;flex-wrap:wrap;margin:16px 0 26px}#jump button{font:inherit;background:none;color:#8ce4ce;border:0;padding:0;cursor:pointer}
+@media print{@page{size:A4;margin:18mm}body{width:100%;background:white;color:#122f41;font:10.5pt/1.6 serif;margin:0}body>*:not(h1):not(#paper){display:none}#paper{padding:0;line-height:1.65}h1{font-size:18pt}#paper img{max-height:12cm}.table-wrap{overflow:visible}table{font-size:9pt}th,td{padding:4px;color:#123348;background:white}tr,h2,h3,table{break-inside:avoid}h2,h3{break-after:avoid}}
+</style><body id="top"><b>MSCOMPASS　 /　 BME1322　　 研究报告与实验数据</b>
+<h1>"""+escape(title)+"""</h1>
+<div id="jump"><a href="#paper">论文正文</a><a href="#figures">实验图表</a><a href="#catalog">项目来源</a><a href="report.md">Markdown 原文</a><button onclick="window.print()">打印正文</button></div>
+<main id="paper">"""+paper+"""</main>
+<h2 id="figures">附录 · 实验图表</h2>
+<div class="panel"><div>历史对照 · 字段正确数<strong>9 → 20 → 22</strong><small>直接回答、RAG、Full，分母均为 24</small></div><div>已知事实 · 召回数<strong>17 → 16</strong><small>RAG 与 Full，分母均为 18</small></div><div>整合版 · 规则回归<strong>9 → 22</strong><small>修复前后，分母均为 22 个合成片段</small></div></div>
+<p>"""+intro.split('详见')[0]+'</p><nav>'
 html+=''.join(f'<a href="#f{i}">{i:02}　{t}</a>' for i,(t,_,_) in enumerate(figs,1))+'</nav>'
 html+=''.join(f'<section id="f{i}">{svg}<a href="#top">返回目录 ↑</a></section>' for i,(_,_,svg) in enumerate(figs,1))
-html+='<h2 id="catalog">项目核查明细 · 美国、香港及新加坡</h2><p>点击项目查看日期和条件证据。摘要为自动整理，可能有适用范围偏差。</p><input style="font:inherit;padding:10px;width:85%;margin-bottom:20px" placeholder="筛选学校、项目或日期" oninput="document.querySelectorAll(&quot;article&quot;).forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))">'
+html+='<h2 id="catalog">项目核查明细 · 美国、香港及新加坡（77 条）</h2><p>点击项目查看日期和条件证据。摘要为自动整理，可能有适用范围偏差。</p><input style="font:inherit;padding:10px;width:85%;margin-bottom:20px" placeholder="筛选学校、项目或日期" oninput="document.querySelectorAll(&quot;article&quot;).forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))">'
 for a in [row for name in ('verified','verified_hk_sg') for row in json.loads(Path('src/part_a/'+name+'.json').read_text('utf8')).values()]:
  label=a['date'] or ('常年 '+a['annual'] if a['annual'] else '缺少日期证据')
  html+=f"""<article><details><summary>{escape(label)}　{escape(a['name'])}</summary>{escape(a['note'])}　<a href="{escape(a['program'])}">项目官网</a> """
  if a['source']:html+=f"""<a href="{escape(a['source'])}">日期来源</a>"""
  for c in a['criteria']:html+=f"""<p>{escape(c['summary'])} <a href="{escape(c['url'])}">核对原文</a></p>"""
  html+='</details></article>'
-html+='<details><summary>实验方法、原始结果和局限</summary><pre>'+escape(re.sub(r'!\[.*?\]\(.*?\)','',base))+'</pre></details></body></html>'
+html+='<p><a href="#top">返回正文 ↑</a></p></body></html>'
 Path('report.html').write_text(html,'utf8')
