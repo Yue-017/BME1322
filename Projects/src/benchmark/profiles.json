@@ -1,0 +1,380 @@
+[
+  {
+    "id": "P01",
+    "split": "validation",
+    "source": "https://liuxue.xdf.cn/blog/yuxuan13/case/5190267.shtml",
+    "source_type": "agency",
+    "gpa": "3.624/5",
+    "toefl": "90",
+    "gre": "无",
+    "ielts": null,
+    "note": "机械工程方向，学校与具体学位未逐项区分",
+    "admit": [
+      "Columbia",
+      "NYU",
+      "UIUC",
+      "Florida"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P02",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/blog/fanminqian/case/4639849.shtml",
+    "source_type": "agency",
+    "gpa": "3.2",
+    "toefl": "100+",
+    "gre": "320+",
+    "ielts": null,
+    "note": "机械工程硕士",
+    "admit": [
+      "Columbia ME",
+      "Pittsburgh ME"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P03",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/wuhan/mglh_xjslh_sqzn/3576945.shtml",
+    "source_type": "agency",
+    "gpa": "3.5+",
+    "toefl": "88",
+    "gre": "无",
+    "ielts": null,
+    "note": "本科机械工程",
+    "admit": [
+      "USC ME"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P04",
+    "split": "validation",
+    "source": "https://liuxue.xdf.cn/blog/wusi6/case/3268767.shtml",
+    "source_type": "agency",
+    "gpa": "3.88",
+    "toefl": null,
+    "gre": "310",
+    "ielts": null,
+    "note": "本科项目与暑研，正文也简写为3.8+",
+    "admit": [
+      "UCSD ME",
+      "USC ME",
+      "Duke ME",
+      "UCLA ME"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P05",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/blog/chenxinmiao3/case/4234420.shtml",
+    "source_type": "agency",
+    "gpa": "3.57",
+    "toefl": "100",
+    "gre": "315",
+    "ielts": null,
+    "note": "机械工程方向，2022年12月公布",
+    "admit": [
+      "Duke ME"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P06",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/wuhan/mglh_xjslh_sqzn/2210272.shtml",
+    "source_type": "agency",
+    "gpa": "3.8+",
+    "toefl": "100+",
+    "gre": "320+",
+    "ielts": null,
+    "note": "生医方向，原页没有逐校列出学位",
+    "admit": [
+      "JHU",
+      "UC Berkeley",
+      "CMU",
+      "Cornell",
+      "Northwestern",
+      "Florida"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P07",
+    "split": "validation",
+    "source": "https://liuxue.xdf.cn/wuhan/mglh_xjslh_sqzn/2623992.shtml",
+    "source_type": "agency",
+    "gpa": "3.58/4",
+    "toefl": "105",
+    "gre": "322",
+    "ielts": null,
+    "note": "电子与生医方向，未逐校区分",
+    "admit": [
+      "JHU",
+      "Vanderbilt",
+      "Rice",
+      "WashU",
+      "NYU",
+      "Tufts",
+      "BU"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P08",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/blog/changshaqt/blog/2598595.shtml",
+    "source_type": "agency",
+    "gpa": "3.0/4",
+    "toefl": null,
+    "gre": null,
+    "ielts": null,
+    "note": "原表只列83/310未逐一命名，不强行分配考试",
+    "admit": [
+      "George Washington BME",
+      "Drexel BME",
+      "Illinois Tech BME"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P09",
+    "split": "validation",
+    "source": "https://liuxue.xdf.cn/blog/huwenhao2/case/4395161.shtml",
+    "source_type": "agency",
+    "gpa": "3.85",
+    "toefl": "豁免",
+    "gre": "330",
+    "ielts": null,
+    "note": "三段科研和会议论文",
+    "admit": [
+      "Boston University BME"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P10",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/blog/xuyating8/case/2604422.shtml",
+    "source_type": "agency",
+    "gpa": null,
+    "toefl": "100",
+    "gre": "325",
+    "ielts": null,
+    "note": "生物工程方向",
+    "admit": [
+      "JHU",
+      "CMU"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P11",
+    "split": "test",
+    "source": "https://liuxue.xdf.cn/blog/tianmimi/blog/4404239.shtml",
+    "source_type": "agency",
+    "gpa": "3.8+",
+    "toefl": "100+",
+    "gre": "320+",
+    "ielts": null,
+    "note": "电子工程",
+    "admit": [
+      "Stanford EE"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P12",
+    "split": "validation",
+    "source": "https://liuxue.xdf.cn/blog/fanyue/case/5245218.shtml",
+    "source_type": "agency",
+    "gpa": "3.6+",
+    "toefl": "100+",
+    "gre": "325+",
+    "ielts": null,
+    "note": "两次科研项目",
+    "admit": [
+      "UC Berkeley EECS"
+    ],
+    "reject": []
+  },
+  {
+    "id": "P13",
+    "split": "validation",
+    "source": "https://github.com/Jason003/19fall-CS-Application-Conclusion",
+    "source_type": "self_report",
+    "gpa": "4.67/5",
+    "toefl": "112",
+    "gre": "328",
+    "ielts": null,
+    "note": "2019 Fall，使用原始成绩制",
+    "admit": [
+      "Columbia MSCS",
+      "Brown MSCS",
+      "CMU MSIT-MOB",
+      "GaTech CSE",
+      "Duke ECE",
+      "UVA MCS",
+      "UChicago MPCS",
+      "NEU MSCS"
+    ],
+    "reject": [
+      "UIUC MCS",
+      "GaTech MSCS",
+      "CMU SV-SE",
+      "UCSD MSCS",
+      "Dartmouth MSCS",
+      "UCI MCS",
+      "CMU MISM-BIDA",
+      "UT ECE-SES"
+    ]
+  },
+  {
+    "id": "P14",
+    "split": "test",
+    "source": "https://github.com/preminstrel/MSApplication",
+    "source_type": "self_report",
+    "gpa": "3.98/4",
+    "toefl": "115",
+    "gre": "无",
+    "ielts": null,
+    "note": "2023，含文书目录，未逐校验证提交版本",
+    "admit": [
+      "CMU ECE MS",
+      "GaTech ECE MS",
+      "UCLA ECE MS",
+      "Duke ECE MS",
+      "Cornell ECE MEng",
+      "USC CS MS",
+      "UPenn ESE MSE"
+    ],
+    "reject": [
+      "Stanford EE MS",
+      "UIUC CS MS",
+      "UMich CSE MS",
+      "CMU MSIN MS",
+      "UT Austin ECE MS",
+      "EPFL EE MS",
+      "UofT CS MScAc",
+      "UBC ECE MSc",
+      "Berkeley EECS MEng"
+    ]
+  },
+  {
+    "id": "P15",
+    "split": "test",
+    "source": "https://www.reddit.com/r/MSCS/comments/1s5f8xi/results_and_decisions_mscs_admits_and_rejects/",
+    "source_type": "self_report",
+    "gpa": "9.42",
+    "toefl": "113",
+    "gre": "320",
+    "ielts": null,
+    "note": "院校未区分具体项目时保留原简称",
+    "admit": [
+      "GaTech MSCS",
+      "UCSD MSCS",
+      "USC MSCS"
+    ],
+    "reject": [
+      "CMU MIIS",
+      "Cornell",
+      "UIUC MSCS"
+    ]
+  },
+  {
+    "id": "P16",
+    "split": "validation",
+    "source": "https://www.reddit.com/r/MSCS/comments/1jhrrmv",
+    "source_type": "self_report",
+    "gpa": "9.02",
+    "toefl": "102",
+    "gre": "312",
+    "ielts": null,
+    "note": "有两篇论文和三段科研实习",
+    "admit": [],
+    "reject": [
+      "NYU MSCS",
+      "UCSD MSDS"
+    ]
+  },
+  {
+    "id": "P17",
+    "split": "test",
+    "source": "https://www.reddit.com/r/MSCS/comments/1slbdd4/profile_review_06_for_cmu_stanford_gatech_uiuc/",
+    "source_type": "self_report",
+    "gpa": "9.0",
+    "toefl": null,
+    "gre": "327",
+    "ielts": null,
+    "note": "软件与智能体项目经历，未列明逐校学位处仅保留学校",
+    "admit": [],
+    "reject": [
+      "CMU MSCS",
+      "CMU MS ML",
+      "Stanford",
+      "GaTech",
+      "UIUC MSCS",
+      "UCSD",
+      "UCLA"
+    ]
+  },
+  {
+    "id": "P18",
+    "split": "validation",
+    "source": "https://www.reddit.com/r/gradadmissions/comments/13vibxk",
+    "source_type": "self_report",
+    "gpa": "8.6/10",
+    "toefl": "114",
+    "gre": "334",
+    "ielts": null,
+    "note": "2023 Fall，申请时前六学期成绩",
+    "admit": [
+      "ASU MSCS"
+    ],
+    "reject": [
+      "GaTech MSCS"
+    ]
+  },
+  {
+    "id": "P19",
+    "split": "test",
+    "source": "https://www.reddit.com/r/gradadmissions/comments/1c18qpr",
+    "source_type": "self_report",
+    "gpa": "3.65",
+    "toefl": "115",
+    "gre": "324",
+    "ielts": null,
+    "note": "机械工程背景转数据方向",
+    "admit": [
+      "USC Applied Data Science",
+      "NCSU CS-DS"
+    ],
+    "reject": [
+      "TAMU MSDS",
+      "Columbia MSDS",
+      "GaTech Analytics",
+      "UMich MSDS",
+      "NEU MSDS",
+      "USC MSCS-DS"
+    ]
+  },
+  {
+    "id": "P20",
+    "split": "test",
+    "source": "https://www.reddit.com/r/MSCS/comments/1inlrtf",
+    "source_type": "self_report",
+    "gpa": "9.21",
+    "toefl": null,
+    "gre": "无",
+    "ielts": "7.5",
+    "note": "IELTS 7.5；未完成的申请及等待结果均剔除",
+    "admit": [
+      "Northeastern MSCS",
+      "ASU MSCS",
+      "Pace MSCS"
+    ],
+    "reject": []
+  }
+]

@@ -1,0 +1,31 @@
+﻿id,project,field,gpa,scale,last_gpa,gre,date,term,expected,reason,RAG,Full,local,source,reason_given
+01,uiuc_me_meng,GPA,2.99,4,,,2026-12-23,2027 Fall,不满足,低于3.0,不满足,不满足,不满足,https://mechse.illinois.edu/graduate/MEngME/apply,低于该项总分线，请复核豁免和补交政策。
+02,uiuc_me_meng,GPA,3,4,,,2026-12-23,2027 Fall,满足,等于门槛,满足,满足,满足,https://mechse.illinois.edu/graduate/MEngME/apply,达到已知总分线。
+03,uiuc_me_meng,GPA,3.6,4,,,2026-12-23,2027 Fall,满足,高于门槛,满足,满足,满足,https://mechse.illinois.edu/graduate/MEngME/apply,达到已知总分线。
+04,uiuc_me_meng,GPA,88,100,,,2026-12-23,2027 Fall,信息不足,不能线性换算,信息不足,信息不足,信息不足,https://mechse.illinois.edu/graduate/MEngME/apply,请核对绩点满分和计分方式，系统不自动换算不同制式。
+05,uiuc_me_meng,GPA,3.1,,,,2026-12-23,2027 Fall,信息不足,满分未填,信息不足,信息不足,信息不足,https://mechse.illinois.edu/graduate/MEngME/apply,请核对绩点满分和计分方式，系统不自动换算不同制式。
+06,uiuc_me_meng,GRE,,,,未考,2026-12-23,2027 Fall,满足,不要求提交,满足,满足,满足,https://mechse.illinois.edu/graduate/MEngME/apply,该政策下无需提交 GRE。
+07,uiuc_me_meng,截止日期,,,,,2027-04-30,2027 Fall,满足,截止前一天,满足,满足,满足,https://mechse.illinois.edu/graduate/MEngME/apply,按日期尚余 1 天。未确认具体时间和时区。
+08,uiuc_me_meng,截止日期,,,,,2027-05-01,2027 Fall,信息不足,当天无时刻,信息不足,信息不足,信息不足,https://mechse.illinois.edu/graduate/MEngME/apply,今天是所列日期，请立即向官网确认截止时刻和时区。
+09,uiuc_me_meng,截止日期,,,,,2027-05-02,2027 Fall,不满足,已过日期,不满足,不满足,不满足,https://mechse.illinois.edu/graduate/MEngME/apply,该轮日期已过，请查后续轮次。未确认具体时间和时区。
+10,uiuc_me_ms,GPA,3.9,4,,,2026-12-23,2027 Fall,信息不足,累计不能替代最后两年,信息不足,信息不足,信息不足,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms/mechanical-engineering-ms.pdf,请补充GPA（本科最后两年）。
+11,uiuc_me_ms,GPA,3.8,4,3.1,,2026-12-23,2027 Fall,不满足,超过院级通用线但低于项目线,不满足,满足,不满足,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms/mechanical-engineering-ms.pdf,低于该项总分线，请复核豁免和补交政策。
+12,uiuc_me_ms,GPA,3.3,4,3.24,,2026-12-23,2027 Fall,不满足,低于3.25,不满足,满足,不满足,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms/mechanical-engineering-ms.pdf,低于该项总分线，请复核豁免和补交政策。
+13,uiuc_me_ms,GPA,3.1,4,3.25,,2026-12-23,2027 Fall,满足,最后两年刚达标,满足,满足,满足,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms/mechanical-engineering-ms.pdf,达到已知总分线。
+14,uiuc_me_ms,GPA,3.1,4,3.6,,2026-12-23,2027 Fall,满足,最后两年达标,满足,满足,满足,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms/mechanical-engineering-ms.pdf,达到已知总分线。
+15,uiuc_me_ms,GPA,90,100,89,,2026-12-23,2027 Fall,信息不足,不同满分制,信息不足,信息不足,信息不足,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms/mechanical-engineering-ms.pdf,请核对绩点满分和计分方式，系统不自动换算不同制式。
+16,uiuc_me_ms,GRE,,,,未考,2026-12-23,2027 Fall,满足,不审阅GRE,满足,满足,满足,https://mechse.illinois.edu/graduate/MS-PhD-requirements,该政策下无需提交 GRE。
+17,uiuc_me_ms,截止日期,,,,,2026-12-23,2027 Fall,信息不足,仅有常年月日,信息不足,信息不足,信息不足,,请查询该入学季的完整日期和适用轮次。
+18,duke_me_ms,GPA,3.9,4,,,2026-12-23,2027 Fall,信息不足,计分制不是最低线,信息不足,信息不足,信息不足,,未找到可直接比较的最低线。请查看院系要求和例外条款。
+19,duke_me_ms,GRE,,,,未考,2026-12-23,2027 Fall,满足,可选,满足,满足,满足,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/,该政策下无需提交 GRE。
+20,duke_me_ms,截止日期,,,,,2027-01-18,2027 Fall,满足,保证审理轮未过,满足,满足,满足,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/,按日期尚余 1 天。未确认具体时间和时区。
+21,duke_me_ms,截止日期,,,,,2027-01-19,2027 Fall,信息不足,保证审理轮当天,信息不足,信息不足,信息不足,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/,今天是所列日期，请立即向官网确认截止时刻和时区。
+22,duke_me_ms,截止日期,,,,,2027-01-20,2027 Fall,不满足,只评价保证审理轮,不满足,不满足,不满足,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/,该轮日期已过，请查后续轮次。未确认具体时间和时区。
+23,duke_me_ms,IELTS,,,,,2026-12-23,2027 Fall,信息不足,无可比的考试分数,信息不足,信息不足,信息不足,,未找到可直接比较的最低线。请查看院系要求和例外条款。
+24,umich_bme,GPA,3.19,4,,,2026-12-23,2027 Fall,不满足,按详情页低于3.2,不满足,不满足,不满足,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,低于该项总分线，请复核豁免和补交政策。
+25,umich_bme,GPA,3.2,4,,,2026-12-23,2027 Fall,满足,按详情页等于3.2,满足,满足,满足,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,达到已知总分线。
+26,umich_bme,GPA,3.21,4,,,2026-12-23,2027 Fall,满足,按详情页高于3.2,满足,满足,满足,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,达到已知总分线。
+27,umich_bme,GPA,3.9,4,,,2027-01-10,2028 Fall,信息不足,避免跨季沿用,信息不足,信息不足,信息不足,,未找到可直接比较的最低线。请查看院系要求和例外条款。
+28,umich_bme,GRE,,,,未考,2026-12-23,2027 Fall,满足,不要求且不接受,满足,满足,满足,https://bme.umich.edu/academics/graduate/graduate-admissions/,该政策下无需提交 GRE。
+29,umich_bme,截止日期,,,,,2027-01-16,2027 Fall,不满足,硕士日期已过,不满足,不满足,不满足,https://bme.umich.edu/academics/graduate/graduate-admissions/,该轮日期已过，请查后续轮次。未确认具体时间和时区。
+30,umich_bme,截止日期,,,,,2027-01-14,2027 Fall,满足,硕士日期未过,满足,满足,满足,https://bme.umich.edu/academics/graduate/graduate-admissions/,按日期尚余 1 天。未确认具体时间和时区。

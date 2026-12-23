@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MS Compass · 官网核查计划</title><style>
+*{box-sizing:border-box}body{margin:0;color:#183c39;background:#f3f6f3;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}header{background:#143f3c;color:white}header div,main{max-width:1260px;padding:20px 4%;margin:auto}header div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:20px}header a{color:#dcf4e8}a{color:#146c5e;text-underline-offset:3px}h1{font-size:32px;margin:14px 0 5px;letter-spacing:-1px}h2{font-size:19px;margin:0 0 10px}h3{margin:2px 0;font-size:18px}p{margin:6px 0 12px}small,.sub{font-size:13px;color:#526d68}section,article,aside{background:white;border:1px solid #d8e3de;border-radius:16px;padding:20px;margin:0 0 16px}.layout{display:grid;grid-template-columns:316px minmax(0,1fr);gap:22px;margin-top:22px}input,select,button{font:inherit;color:inherit;border:1px solid #c7d8d2;border-radius:8px;padding:8px;background:white;min-width:0}input:not([type=checkbox]),select{width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#d6ece3}button:disabled{opacity:.55;cursor:wait}.main{width:100%;background:#146552;color:white;border:0;padding:12px;margin-top:12px}.main:hover{background:#104b40}label{display:block;margin:8px 0}input[type=checkbox]{accent-color:#126654;width:16px;height:16px;vertical-align:middle}.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;align-items:center;gap:7px}.choice small{margin-left:auto}.pill{display:inline-block;padding:3px 9px;background:#e5f3ec;border-radius:7px;color:#125c47;font-size:13px}.warn{background:#fff0d5;color:#764611}.info{background:#e6eeef;color:#365452}.item{padding:11px 0;border-top:1px solid #edf0eb}.note{background:#fff7e8;color:#704719;padding:10px 14px;border-radius:8px;margin:10px 0}summary{cursor:pointer;font-size:14px;color:#24564d}details{margin:9px 0}#msg{color:#9c4219}#todo .item>div{flex:1;min-width:160px}.count{width:76px}#todo input{width:62px}#todo .done{opacity:.68}#todo .done b{text-decoration:line-through}nav{display:flex;gap:15px;flex-wrap:wrap}hr{border:0;border-top:1px solid #dfe9e3;margin:18px 0}.current{background:#d4eadd}#result{overflow-wrap:anywhere}#summary{margin-bottom:14px}#summary b{font-size:18px}.muted{color:#667f79;font-size:14px}.lookup{font-size:12px;padding:3px 8px}button:focus-visible,a:focus-visible{outline:3px solid #f3af58}@media(max-width:800px){.layout{grid-template-columns:1fr}h1{font-size:25px}header div,main{padding:15px}section,article,aside{padding:15px}}
+</style>
+<header><div><b>MS Compass</b><nav><a href="/">返回工作台</a><a href="/audit">高级资格核查</a><a href="/?section=calendar">申请日历</a></nav></div></header>
+<main><section id="audit-plans"><h2>官网核查导入的材料待办</h2><div id="audit-plan-list"><p class="sub">正在读取申请计划…</p></div></section></main>
+<script>
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
+async function request(url,data){let r=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});let x=await r.json();if(!r.ok)throw Error(x.error||'无法读取数据');return x}
+async function loadAuditPlans() {
+  const list = $('audit-plan-list');
+  try {
+    const {plans} = await request('/api/audit-plans');
+    if (!plans.length) {
+      list.innerHTML = '<p class="sub">暂无导入的项目。可在 <a href="/audit">DeepSeek 官网核查</a> 完成后加入申请计划。</p>';
+      return;
+    }
+    list.innerHTML = plans.map((project, index) =>
+      '<article><div class="line"><h3>' + esc(project.title) + '</h3><small>' + esc(project.term) + '</small></div>' +
+      '<p class="sub">' + (project.due ? '下一截止或最近一轮 · ' + esc(project.due) : '截止日期待核实') + '</p>' +
+      (project.review_dates ? '<p class="note">部分日期需要核实。</p>' : '') +
+      project.dates.map(date => '<p>' + esc(date.date) + ' · ' + esc(date.label) + '　' + link(date.url,'官网依据') + '</p>').join('') +
+      project.tasks.map((task, taskIndex) => {
+        const state = task.total === null ? (task.conflict ? '数量或政策冲突' : '数量待核实') : (task.done ? '已备齐' : '待准备');
+        return '<div class="item line"><div><b>' + esc(task.name) + '</b>　' + link(task.url,'官网依据') +
+          '<br><small class="audit-task-status" aria-live="polite">' + state + '</small></div>' +
+          (task.total === null ? '' : '<label>已备 <input type="number" min="0" max="100" step="1" style="width:65px" ' +
+             'aria-label="' + esc(project.title + ' ' + task.name + ' 已准备份数') + '" value="' + task.count + '"' +
+             ' data-audit-project="' + index + '" data-audit-task="' + taskIndex + '"> / ' + task.total + '</label>') + '</div>';
+      }).join('') + '</article>'
+    ).join('');
+    for (const input of list.querySelectorAll('[data-audit-task]')) {
+      input.addEventListener('change', async () => {
+        const project = plans[Number(input.dataset.auditProject)];
+        const task = project.tasks[Number(input.dataset.auditTask)];
+        const message = input.closest('.item').querySelector('.audit-task-status');
+        if (!input.value || !input.checkValidity()) {
+          input.value = task.count;
+          return;
+        }
+        input.disabled = true;
+        try {
+          const saved = await request('/api/audit-plans/progress', {
+            plan_id: project.id, task_id: task.id, count: Number(input.value),
+          });
+          task.count = saved.count;
+          message.textContent = saved.done ? '已备齐 · 已保存' : '待准备 · 已保存';
+        } catch (error) {
+          input.value = task.count;
+          message.textContent = error.message;
+        } finally {
+          input.disabled = false;
+        }
+      });
+    }
+  } catch (error) {
+    list.textContent = '申请计划读取失败：' + error.message;
+  }
+}
+loadAuditPlans();
+</script></html>

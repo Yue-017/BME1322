@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS Compass · 项目比较与官网监测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#173c37;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#143f3c;color:white}header div,main{max-width:1230px;margin:auto;padding:18px 4%}
+header div,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#e0f5eb}a{color:#126653;text-underline-offset:3px}h1{margin:10px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}
+section{background:white;border:1px solid #d8e3de;border-radius:14px;margin-bottom:16px;padding:20px}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px}.hint{color:#4d6861;font-size:14px}
+label{display:block;margin:8px 0}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #acc2b8;background:white;border-radius:7px;padding:7px}
+input:not([type=checkbox]),select,textarea{width:100%}button{cursor:pointer;font-weight:600}button.primary{background:#146552;color:white;border-color:#146552}
+button:disabled{opacity:.6;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c8802b;outline-offset:2px}
+.choice{display:flex;gap:8px;align-items:start}.choice input{margin-top:5px}.check-item{border-top:1px solid #d8e3de;padding:10px 0}
+.table-box{overflow:auto}table{border-collapse:collapse;min-width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #d8e3de;min-width:115px}td p{margin:3px 0}summary{cursor:pointer}button{margin:2px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+</style></head>
+<body><header><div><strong>MS Compass</strong><nav><a href="/">工作台</a>　<a href="/audit">高级资格核查</a>　<a href="/audit-plan">材料待办</a></nav></div></header>
+<main>
+<h1>项目比较与官网监测</h1>
+<section id="monitor"><h2>官网变更提醒</h2><p class="hint">在高级资格核查完成后收藏项目。服务运行时约每 24 小时检查一次，证据不足时保留原记录。</p><div id="watches"></div><div id="alerts"></div></section>
+<div class="layout">
+<section>
+<h2>对比偏好</h2>
+<form id="preferences">
+<label>职业目标<input name="career" maxlength="250" placeholder="例如医疗器械研发"></label>
+<label>技术方向与兴趣<input name="interests" maxlength="250" placeholder="例如医学影像 AI"></label>
+<label>本科课程补充<textarea name="coursework" rows="2" maxlength="2500" placeholder="可留空，使用各项目核查时填写的课程"></textarea></label>
+<div class="row"><label>学费预算<input type="number" min="1" max="1000000" name="budget"></label><label>币种<select name="currency"><option value="">请选择</option><option>USD</option><option>HKD</option><option>SGD</option><option>CNY</option></select></label></div>
+<label>最长就读月数<input type="number" min="1" max="96" name="months"></label>
+<label>培养类型<select name="mode"><option value="">不限</option><option value="coursework">授课型</option><option value="research">研究型</option></select></label>
+<label>实习、就业或工程实践需求<input name="practice" maxlength="250" placeholder="例如产业实习、工程设计项目"></label>
+<h3>选择已核查项目</h3><p class="hint">最多 5 个</p>
+<div id="projects"></div><button class="primary" type="submit">生成比较并排序</button>
+<p id="status" role="status" class="hint"></p>
+</form>
+</section>
+<section><h2>多项目横向比较</h2><p class="hint">按已知偏好维度等权排序，分数是需求匹配度。硬性资格单列，资料不足的维度不计分。</p><div id="matrix" class="table-box"><p>选择项目后生成比较。</p></div></section>
+</div>
+</main><script>
+const $=id=>document.getElementById(id);
+const form=$('preferences');
+const endpoint='/api/decisions';
+const node=(tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;return el;};
+const link=(url,text)=>{const el=node('a',text);el.href=url;el.target='_blank';el.rel='noopener noreferrer';return el;};
+const fmtDate=seconds=>seconds ? new Date(seconds*1000).toLocaleString() : '尚未检查';
+let currentProjects = [];
+async function call(path,body) {
+  const response=await fetch(endpoint+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error||'操作失败。');
+  return result;
+}
+function ruleText(value,field){
+  if(!value)return '原记录未提取';
+  if(field==='materials')return ({required:'必交',optional:'可选',not_required:'无需'})[value[0]]+' · '+(value[1]??'数量不明');
+  if(Array.isArray(value)) {
+    const policy={required:'必需',preferred:'建议',optional:'可选',not_required:'无需提交',not_accepted:'不接收'}[value[0]]||'政策待确认';
+    return policy+(value[1] == null?'':' · '+value[1]+(value[2]?' / '+value[2]:''));
+  }
+  return value;
+}
+async function load() {
+  const selected = new Set([...form.querySelectorAll('[name=project]:checked')].map(x=>x.value));
+  try {
+    const data=await call('');
+    currentProjects=data.projects.sort((a,b)=>b.captured-a.captured);
+    const projects=$('projects');
+    projects.replaceChildren();
+    for(const project of currentProjects){
+      const label=node('label');label.className='choice';
+      const check=node('input');check.type='checkbox';check.name='project';check.value=project.id;check.checked=selected.has(project.id);
+      label.append(check,node('span',project.target.name+' · '+project.target.term));projects.append(label);
+    }
+    if(!currentProjects.length)projects.append(node('p','暂无结果，请先运行一次高级资格核查。'));
+    const watched=$('watches');watched.replaceChildren();
+    if(!data.watches.length)watched.append(node('p','暂无已开启监测的项目。'));
+    for(const watch of data.watches){
+      const row=node('div');row.className='check-item';
+      const title=currentProjects.find(p=>p.id===watch.id)?.target.name||watch.id;
+      row.append(node('h3',title),node('p',watch.message+' · 上次检查：'+fmtDate(watch.checked)));
+      const run=node('button','立即检查');run.disabled=watch.checking;
+      const end=node('button','关闭监测');
+      run.onclick=async()=>{run.disabled=true;const text=node('p','正在读取官网…');row.append(text);
+        try{const r=await call('/check',{id:watch.id});text.textContent=r.message||'检查已在进行。';await load();}
+        catch(error){text.textContent=error.message;run.disabled=false;}
+      };
+      end.onclick=async()=>{try{await call('/watch',{id:watch.id,enabled:false});await load();}catch(error){row.append(node('p',error.message));}};
+      row.append(run,end);watched.append(row);
+    }
+    const alerts=$('alerts');alerts.replaceChildren();
+    for(const alert of data.alerts){
+      const panel=node('details');panel.className='check-item';panel.open=!alert.seen;
+      panel.append(node('summary',(alert.seen?'已读 · ':'新变更 · ')+alert.title+' · '+fmtDate(alert.created)));
+      for(const change of alert.changes){
+        panel.append(node('h3',change.label+(change.key?' · '+change.key:'')));
+        const previous=node('p','原要求：'+ruleText(change.before?.value,change.field));
+        if(change.before?.url)previous.append('　',link(change.before.url,'旧来源'));
+        const updated=node('p','最新要求：'+ruleText(change.after.value,change.field));
+        updated.append('　',link(change.after.url,'官网依据'));
+        panel.append(previous,updated,node('p','对你的影响：'+change.impact));
+        const list=node('ul');for(const step of change.actions)list.append(node('li',step));panel.append(list);
+      }
+      if(!alert.seen){
+        const seen=node('button','标为已读');
+        seen.onclick=async()=>{try{await call('/seen',{id:alert.id});await load();}catch(error){panel.append(node('p',error.message));}};
+        panel.append(seen);
+      }
+      alerts.append(panel);
+    }
+  }catch(error){$('status').textContent=error.message;}
+}
+function renderMatrix(data) {
+  const table=node('table');const top=node('tr');top.append(node('th','比较维度'));
+  for(const row of data)top.append(node('th',row.target.name+' · '+row.target.term));
+  table.append(top);
+  const rows=[
+    ['硬性申请条件',p=>p.decision.overall],
+    ['申请截止日期',p=>p.deadlines.filter(x=>x.applicable).map(x=>x.date+' '+(x.round||x.kind)).join('；')||'待确认'],
+    ['奖学金截止日期',p=>p.scholarships.filter(x=>x.applicable).map(x=>x.date+' '+(x.round||'奖学金')).join('；')||'待确认'],
+    ['GRE',p=>p.gre.filter(x=>x.applicable).map(x=>ruleText([x.policy,x.minimum,x.scale],'gre')).join('；')||'待确认'],
+    ['推荐信',p=>p.recommendations.length ? p.recommendations.map(x=>x.count==null?'数量待确认':x.count+' 封').join('；') : '待确认'],
+    ['材料完成度',p=>p.progress==null?'暂无可计数进度':p.progress+'%（另有 '+p.unknown_tasks+' 项数量待确认）'],
+    ['总匹配度',p=>p.fit.score==null?'依据不足':p.fit.score+'/100 · '+p.fit.coverage+' 个已知维度'],
+  ];
+  for(const name of ['课程与兴趣','职业目标','本科知识储备','就业与实践','学费预算','就读时长','培养类型']){
+    rows.push([name,p=>{const dim=p.fit.dimensions[name];return (dim.score==null?'—':dim.score+'/100')+' · '+dim.reason;}]);
+  }
+  rows.push(['下一步核查',p=>p.decision.rows.filter(x=>x.question||x.status==='不满足').map(x=>x.label+'：'+(x.question||x.reason)).slice(0,4).join('；')||'暂无需立即补充的信息']);
+  for(const [label,display] of rows){
+    const line=node('tr');line.append(node('th',label));for(const p of data)line.append(node('td',display(p)));table.append(line);
+  }
+  $('matrix').replaceChildren(table);
+}
+const preferenceKey='mscompass_decision_preferences';
+try {
+  const saved=JSON.parse(localStorage.getItem(preferenceKey)||'{}');
+  for(const [name,value] of Object.entries(saved))if(form.elements[name]&&name!=='project')form.elements[name].value=value??'';
+}catch{}
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const formData=new FormData(form);
+  const ids=formData.getAll('project');
+  if(!ids.length||ids.length>5){$('status').textContent='请选择 1 至 5 个已核查项目。';return;}
+  const preferences={};
+  for(const key of ['career','interests','coursework','currency','mode','practice'])preferences[key]=formData.get(key);
+  for(const key of ['budget','months'])preferences[key]=formData.get(key)?Number(formData.get(key)):null;
+  localStorage.setItem(preferenceKey,JSON.stringify(preferences));
+  const submit=form.querySelector('button[type=submit]');submit.disabled=true;
+  try{renderMatrix((await call('/compare',{ids,preferences})).programs);$('status').textContent='比较结果已更新。';}
+  catch(error){$('status').textContent=error.message;}
+  finally{submit.disabled=false;}
+};
+load();
+window.setInterval(() => { if (!document.hidden) load(); }, 60000);
+</script></body></html>

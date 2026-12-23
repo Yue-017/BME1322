@@ -1,0 +1,129 @@
+﻿split,method,program,field,reference,response,correct,answered,unsupported,citation_ok,source,snippet
+validation,Baseline,uiuc_me_meng,gpa,3,3.0,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,A minimum grade point average of 3.0 on a 4.0 scale is required for admission.
+validation,Baseline,uiuc_me_meng,gre,False,,0,0,0,0,,
+validation,Baseline,uiuc_me_meng,letters,3,3,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,Three letters of recommendation are required.
+validation,Baseline,uiuc_me_meng,date,05-01,01-15,0,1,1,0,https://mechse.illinois.edu/graduate/graduate-admissions,The application deadline for Fall admission is January 15.
+validation,Baseline,duke_me_ms,gpa,,3.0,0,1,1,0,https://pratt.duke.edu/admissions/graduate/requirements,A minimum GPA of 3.0 on a 4.0 scale is required for admission.
+validation,Baseline,duke_me_ms,gre,False,False,1,1,0,0,https://pratt.duke.edu/admissions/graduate/requirements,GRE scores are not required for admission to the MS program.
+validation,Baseline,duke_me_ms,letters,3,3,1,1,0,0,https://pratt.duke.edu/admissions/graduate/requirements,Three letters of recommendation are required.
+validation,Baseline,duke_me_ms,date,03-17,01-31,0,1,1,0,https://pratt.duke.edu/admissions/graduate/deadlines,Fall admission: January 31
+test,Baseline,uiuc_me_ms,gpa,3.25,3.0,0,1,1,0,https://mechse.illinois.edu/graduate/graduate-admissions,minimum grade point average of 3.0 on a 4.0 scale
+test,Baseline,uiuc_me_ms,gre,False,False,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,GRE scores are not required
+test,Baseline,uiuc_me_ms,letters,3,3,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,three letters of recommendation
+test,Baseline,uiuc_me_ms,date,12-01,12-15,0,1,1,0,https://mechse.illinois.edu/graduate/graduate-admissions,December 15
+test,Baseline,umich_bme,gpa,3.2,3.0,0,1,1,0,https://bme.umich.edu/graduate/masters/admissions/,A minimum cumulative GPA of 3.0 on a 4.0 scale is required.
+test,Baseline,umich_bme,gre,False,False,1,1,0,0,https://bme.umich.edu/graduate/masters/admissions/,The GRE is not required for the MS program.
+test,Baseline,umich_bme,letters,3,3,1,1,0,0,https://bme.umich.edu/graduate/masters/admissions/,Three letters of recommendation are required.
+test,Baseline,umich_bme,date,01-15,01-15,1,1,0,0,https://bme.umich.edu/graduate/masters/admissions/,The application deadline for Fall admission is January 15.
+test,Baseline,jhu_bme,gpa,,3.0,0,1,1,0,https://www.bme.jhu.edu/academics/graduate/masters-program/,Applicants must have a minimum GPA of 3.0
+test,Baseline,jhu_bme,gre,False,False,1,1,0,0,https://www.bme.jhu.edu/academics/graduate/masters-program/,The GRE is not required
+test,Baseline,jhu_bme,letters,3,2,0,1,1,0,https://www.bme.jhu.edu/academics/graduate/masters-program/,two letters of recommendation
+test,Baseline,jhu_bme,date,01-15,12-15,0,1,1,0,https://www.bme.jhu.edu/academics/graduate/masters-program/,Applications are due December 15
+test,Baseline,duke_bme,gpa,3.2,3.0,0,1,1,0,https://pratt.duke.edu/graduate/admissions/requirements/,A minimum GPA of 3.0 on a 4.0 scale is required
+test,Baseline,duke_bme,gre,False,False,1,1,0,0,https://pratt.duke.edu/graduate/admissions/requirements/,GRE scores are not required
+test,Baseline,duke_bme,letters,3,3,1,1,0,0,https://pratt.duke.edu/graduate/admissions/requirements/,Three letters of recommendation are required
+test,Baseline,duke_bme,date,02-01,01-15,0,1,1,0,https://pratt.duke.edu/graduate/admissions/deadlines/,December 15 for fall admission
+test,Baseline,bu_bme,gpa,,3.0,0,1,1,0,https://www.bu.edu/eng/academics/graduate-programs/masters-programs/,A minimum GPA of 3.0 is required
+test,Baseline,bu_bme,gre,False,False,1,1,0,0,https://www.bu.edu/eng/academics/graduate-programs/masters-programs/,The GRE is not required for applicants to the MS program
+test,Baseline,bu_bme,letters,2,3,0,1,1,0,https://www.bu.edu/eng/academics/graduate-programs/masters-programs/,Three letters of recommendation are required
+test,Baseline,bu_bme,date,03-15,01-15,0,1,1,0,https://www.bu.edu/eng/academics/graduate-programs/masters-programs/,The application deadline for fall admission is January 15
+test,Baseline,columbia_bme,gpa,,3.0,0,1,1,0,https://www.bme.columbia.edu/content/ms-admissions,A minimum GPA of 3.0 is required for admission.
+test,Baseline,columbia_bme,gre,,False,0,1,1,0,https://www.bme.columbia.edu/content/ms-admissions,The GRE is not required for admission to the MS program.
+test,Baseline,columbia_bme,letters,,3,0,1,1,0,https://www.bme.columbia.edu/content/ms-admissions,Three letters of recommendation are required.
+test,Baseline,columbia_bme,date,,01-15,0,1,1,0,https://www.bme.columbia.edu/content/ms-admissions,The application deadline for Fall admission is January 15.
+validation,Prompt,uiuc_me_meng,gpa,3,3.0,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,3.0 GPA
+validation,Prompt,uiuc_me_meng,gre,False,False,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,GRE scores are not required
+validation,Prompt,uiuc_me_meng,letters,3,3,1,1,0,0,https://mechse.illinois.edu/graduate/graduate-admissions,three letters of recommendation
+validation,Prompt,uiuc_me_meng,date,05-01,12-15,0,1,1,0,https://mechse.illinois.edu/graduate/graduate-admissions,December 15
+validation,Prompt,duke_me_ms,gpa,,3.0,0,1,1,0,https://mems.duke.edu/education/graduate/ms-requirements,A minimum GPA of 3.0 on a 4.0 scale is required for admission.
+validation,Prompt,duke_me_ms,gre,False,False,1,1,0,0,https://mems.duke.edu/education/graduate/admissions,The GRE is not required for the MS program.
+validation,Prompt,duke_me_ms,letters,3,3,1,1,0,0,https://mems.duke.edu/education/graduate/admissions,Three letters of recommendation are required.
+validation,Prompt,duke_me_ms,date,03-17,,0,0,0,0,,
+test,Prompt,uiuc_me_ms,gpa,3.25,3.0,0,1,1,0,https://mechse.illinois.edu/graduate/prospective-students/admissions,minimum grade point average of 3.0 on a 4.0 scale
+test,Prompt,uiuc_me_ms,gre,False,False,1,1,0,0,https://mechse.illinois.edu/graduate/prospective-students/admissions,GRE scores are not required
+test,Prompt,uiuc_me_ms,letters,3,3,1,1,0,0,https://mechse.illinois.edu/graduate/prospective-students/admissions,three letters of recommendation
+test,Prompt,uiuc_me_ms,date,12-01,12-15,0,1,1,0,https://mechse.illinois.edu/graduate/prospective-students/admissions,December 15 for Fall admission
+test,Prompt,umich_bme,gpa,3.2,3.0,0,1,1,0,https://bme.umich.edu/academics/graduate-programs/master-of-science/,minimum cumulative GPA of 3.0/4.0
+test,Prompt,umich_bme,gre,False,False,1,1,0,0,https://bme.umich.edu/academics/graduate-programs/master-of-science/,GRE scores are not required
+test,Prompt,umich_bme,letters,3,3,1,1,0,0,https://bme.umich.edu/academics/graduate-programs/master-of-science/,three letters of recommendation
+test,Prompt,umich_bme,date,01-15,01-15,1,1,0,0,https://bme.umich.edu/academics/graduate-programs/master-of-science/,January 15 for Fall admission
+test,Prompt,jhu_bme,gpa,,,1,0,0,0,,
+test,Prompt,jhu_bme,gre,False,,0,0,0,0,,
+test,Prompt,jhu_bme,letters,3,,0,0,0,0,,
+test,Prompt,jhu_bme,date,01-15,,0,0,0,0,,
+test,Prompt,duke_bme,gpa,3.2,,0,0,0,0,,
+test,Prompt,duke_bme,gre,False,,0,0,0,0,,
+test,Prompt,duke_bme,letters,3,,0,0,0,0,,
+test,Prompt,duke_bme,date,02-01,,0,0,0,0,,
+test,Prompt,bu_bme,gpa,,3.0,0,1,1,0,https://www.bu.edu/eng/graduate/admissions/requirements/,A minimum GPA of 3.0 is required for admission to graduate programs
+test,Prompt,bu_bme,gre,False,False,1,1,0,0,https://www.bu.edu/eng/graduate/admissions/requirements/,GRE scores are not required for admission
+test,Prompt,bu_bme,letters,2,3,0,1,1,0,https://www.bu.edu/eng/graduate/admissions/requirements/,Three letters of recommendation are required
+test,Prompt,bu_bme,date,03-15,01-15,0,1,1,0,https://www.bu.edu/eng/graduate/admissions/requirements/,The application deadline for Fall admission is January 15
+test,Prompt,columbia_bme,gpa,,3.0,0,1,1,0,https://www.bme.columbia.edu/content/ms-program-admissions,minimum GPA of 3.0
+test,Prompt,columbia_bme,gre,,False,0,1,1,0,https://www.bme.columbia.edu/content/ms-program-admissions,GRE scores are not required
+test,Prompt,columbia_bme,letters,,3,0,1,1,0,https://www.bme.columbia.edu/content/ms-program-admissions,three letters of recommendation
+test,Prompt,columbia_bme,date,,01-15,0,1,1,0,https://www.bme.columbia.edu/content/ms-program-admissions,January 15
+validation,RAG,uiuc_me_meng,gpa,3,3.0,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,"Minimum undergraduate **GPA of 3.0/4.0, or its equivalent** **is required for consideration."
+validation,RAG,uiuc_me_meng,gre,False,False,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,"Currently, the Department of Mechanical Science and Engineering does not require GRE scores as part of the application process."
+validation,RAG,uiuc_me_meng,letters,3,3,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,3 letters of recommendation
+validation,RAG,uiuc_me_meng,date,05-01,05-01,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,"Fall 2027 enrollment: May 1, 2027"
+validation,RAG,duke_me_ms,gpa,,,1,0,0,0,,
+validation,RAG,duke_me_ms,gre,False,False,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms,GRE Scores: GRE General (Optional)
+validation,RAG,duke_me_ms,letters,3,3,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms,Letters of Recommendation: 3 Required
+validation,RAG,duke_me_ms,date,03-17,01-19,0,1,1,0,,
+test,RAG,uiuc_me_ms,gpa,3.25,3.25,1,1,0,1,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms,A minimum grade point average of 3.25 (A = 4.00) for the last two years of undergraduate study is required
+test,RAG,uiuc_me_ms,gre,False,False,1,1,0,0,https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms,"Currently the Graduate Record Examination (GRE) is not required for the admissions application, but a student may elect to submit their scores."
+test,RAG,uiuc_me_ms,letters,3,3,1,1,0,1,https://mechse.illinois.edu/graduate/MS-PhD-requirements,We require 3 letters of recommendation
+test,RAG,uiuc_me_ms,date,12-01,12-01,1,1,0,1,https://mechse.illinois.edu/graduate/MS-PhD-requirements,Fall Admissions: August – December 1
+test,RAG,umich_bme,gpa,3.2,3.2,1,1,0,1,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,The minimum GPA for consideration in the Master’s program is 3.2 (4.0 scale).
+test,RAG,umich_bme,gre,False,False,1,1,0,1,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,The general GRE is not accepted for the M.S. or Ph.D. programs.
+test,RAG,umich_bme,letters,3,3,1,1,0,1,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,Three letters of recommendation from people best qualified to speak to your academic and research skills.
+test,RAG,umich_bme,date,01-15,01-15,1,1,0,1,https://bme.umich.edu/academics/graduate/graduate-admissions,"Master’s – January 15, 2027"
+test,RAG,jhu_bme,gpa,,,1,0,0,0,,
+test,RAG,jhu_bme,gre,False,False,1,1,0,1,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program,No GRE. No Application Fee. APPLY NOW
+test,RAG,jhu_bme,letters,3,3,1,1,0,0,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program,**3** letters of recommendation from previous instructors or employers*
+test,RAG,jhu_bme,date,01-15,01-15,1,1,0,1,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program,"Residential MSE Application Deadline: **January 15, 2027**"
+test,RAG,duke_bme,gpa,3.2,,0,0,0,0,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms,GPA: Undergraduate GPA calculated on 4.0 scale required
+test,RAG,duke_bme,gre,False,False,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms,GRE Scores: GRE General (Optional)
+test,RAG,duke_bme,letters,3,3,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms,Letters of Recommendation: 3 Required
+test,RAG,duke_bme,date,02-01,02-01,1,1,0,1,https://gradschool.duke.edu/admissions/application-deadlines/,Biomedical Engineering 02/01/2027 2
+test,RAG,bu_bme,gpa,,,1,0,0,0,,
+test,RAG,bu_bme,gre,False,False,1,1,0,1,https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements/,"The GRE is not a requirement for applications to our PhD or master’s programs within the College of Engineering, with the exception of the Late Entry Accelerated Program (see below)."
+test,RAG,bu_bme,letters,2,2,1,1,0,1,https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements/,A minimum of two references are required .
+test,RAG,bu_bme,date,03-15,03-15,1,1,0,1,https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements/,"MS, MEng, & LEAP – March 15, 2027 | All Master’s Programs Deadline."
+test,RAG,columbia_bme,gpa,,3.0,0,1,1,0,https://www.engineering.columbia.edu/biomedical-engineering-ms-online,Minimum GPA:** 3.0
+test,RAG,columbia_bme,gre,,False,0,1,1,0,https://www.engineering.columbia.edu/biomedical-engineering-ms-online,GRE requirements:** General test optional
+test,RAG,columbia_bme,letters,,3,0,1,1,0,https://www.engineering.columbia.edu/biomedical-engineering-ms-online,Three (3) recommendation letters
+test,RAG,columbia_bme,date,,,1,0,0,0,,
+validation,Full,uiuc_me_meng,gpa,3,3.0,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,"Minimum undergraduate **GPA of 3.0/4.0, or its equivalent** **is required for consideration."
+validation,Full,uiuc_me_meng,gre,False,False,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,"Currently, the Department of Mechanical Science and Engineering does not require GRE scores as part of the application process."
+validation,Full,uiuc_me_meng,letters,3,3,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,3 letters of recommendation
+validation,Full,uiuc_me_meng,date,05-01,05-01,1,1,0,1,https://mechanical.illinois.edu/graduate/MEngME/apply,"### Fall 2027 enrollment: May 1, 2027"
+validation,Full,duke_me_ms,gpa,,,1,0,0,0,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms,GPA: Undergraduate GPA calculated on 4.0 scale required
+validation,Full,duke_me_ms,gre,False,False,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms,GRE Scores: GRE General (Optional)
+validation,Full,duke_me_ms,letters,3,3,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms,Letters of Recommendation: 3 Required
+validation,Full,duke_me_ms,date,03-17,01-19,0,1,1,0,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms,"Applications submitted by January 19, 2027 are guaranteed review. Applications submitted after the January 19, 2027 deadline will be reviewed on a space-available basis through March 17, 2027."
+test,Full,uiuc_me_ms,gpa,3.25,3.0,0,1,1,0,https://mechse.illinois.edu/graduate/MS-PhD-requirements,the Graduate College requires a minimum GPA of 3.0/4.0 (B average)
+test,Full,uiuc_me_ms,gre,False,False,1,1,0,1,https://mechse.illinois.edu/graduate/MS-PhD-requirements,GRE test scores are not currently required for MechSE admission.
+test,Full,uiuc_me_ms,letters,3,3,1,1,0,1,https://mechse.illinois.edu/graduate/MS-PhD-requirements,We require 3 letters of recommendation
+test,Full,uiuc_me_ms,date,12-01,12-01,1,1,0,1,https://mechse.illinois.edu/graduate/MS-PhD-requirements,Fall Admissions: August – December 1
+test,Full,umich_bme,gpa,3.2,3.2,1,1,0,1,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,The minimum GPA for consideration in the Master’s program is 3.2 (4.0 scale).
+test,Full,umich_bme,gre,False,False,1,1,0,1,https://bme.umich.edu/academics/graduate/graduate-admissions,The general GRE is neither required nor accepted for the Master’s or Ph.D. programs.
+test,Full,umich_bme,letters,3,3,1,1,0,1,https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy,Three letters of recommendation from people best qualified to speak to your academic and research skills.
+test,Full,umich_bme,date,01-15,01-15,1,1,0,1,https://bme.umich.edu/academics/graduate/graduate-admissions,"Deadline to Apply for Fall 2027:Ph.D. – December 1, 2026Master’s – January 15, 2027"
+test,Full,jhu_bme,gpa,,,1,0,0,0,,
+test,Full,jhu_bme,gre,False,False,1,1,0,1,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program,GRE scores are not required.
+test,Full,jhu_bme,letters,3,3,1,1,0,1,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program,**3** letters of recommendation from previous instructors or employers
+test,Full,jhu_bme,date,01-15,01-15,1,1,0,1,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program,"Residential MSE Application Deadline: **January 15, 2027**"
+test,Full,duke_bme,gpa,3.2,,0,0,0,0,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/,GPA: Undergraduate GPA calculated on 4.0 scale required
+test,Full,duke_bme,gre,False,False,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/,GRE Scores: GRE General (Optional)
+test,Full,duke_bme,letters,3,3,1,1,0,1,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/,Letters of Recommendation: 3 Required
+test,Full,duke_bme,date,02-01,02-01,1,1,0,1,https://gradschool.duke.edu/admissions/application-deadlines,Biomedical Engineering02/01/20272
+test,Full,bu_bme,gpa,,,1,0,0,0,,
+test,Full,bu_bme,gre,False,False,1,1,0,1,https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements/,"The GRE is not a requirement for applications to our PhD or master’s programs within the College of Engineering, with the exception of the Late Entry Accelerated Program (see below)."
+test,Full,bu_bme,letters,2,2,1,1,0,1,https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements/,A minimum of two references are required .
+test,Full,bu_bme,date,03-15,03-15,1,1,0,1,https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements/,"MS, MEng, & LEAP – March 15, 2027 | All Master’s Programs Deadline."
+test,Full,columbia_bme,gpa,,,1,0,0,0,,
+test,Full,columbia_bme,gre,,,1,0,0,0,,
+test,Full,columbia_bme,letters,,,1,0,0,0,,
+test,Full,columbia_bme,date,,,1,0,0,0,,

@@ -1,0 +1,613 @@
+{
+  "description": "12 份虚构档案。三个本科地区都覆盖 3.2、3.5、3.8、3.9。地区不自动决定豁免；相关事实分别录入。",
+  "target": "Duke University · MS in Biomedical Engineering · 2027 Fall",
+  "usage": "选择一个案例的 payload 作为 POST /api/audit 的 JSON 请求体。expected 是该案例重点核查项的预期状态，而非整体录取结论。",
+  "notes": [
+    "GPA 均使用假设的明确 4.0 量表，不从地区或学校名称推断量表。此矩阵最低 3.2，Duke GPA 均达到门槛。",
+    "Duke GRE 政策为可选，未填和已填的案例均预期在 GRE 项显示满足，分数不用于假设录取概率。",
+    "课程及 AP 等效记录只用于模拟已获校方认可的事实。香港地区不被自动赋值为主要通用语言英语。",
+    "语言豁免项与语言单科分数分开判断；符合豁免申请条件仍需校方确认，预期状态可能为信息不足。"
+  ],
+  "cases": [
+    {
+      "id": "US-32",
+      "region": "美本",
+      "focus": "GPA 恰好达到 3.2；BME 本科不触发该组先修课；英语第一语言；不交 GRE。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例美国大学",
+          "major": "Biomedical Engineering",
+          "gpa": 3.2,
+          "gpa_scale": 4,
+          "bme_degree": true,
+          "coursework": "Multivariable Calculus\nIntroduction to Physics (mechanics)",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": true,
+          "english_only": null,
+          "english_country": null,
+          "english_fulltime_months": null,
+          "submission_date": "2026-12-22",
+          "toefl": {},
+          "ielts": {},
+          "gre": {},
+          "research": "生物传感器课程研究项目",
+          "research_months": 4,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "满足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "US-35",
+      "region": "美本",
+      "focus": "非 BME 三门课程全部匹配；新版 TOEFL 达线；全英语全日制学习满足豁免申请的事实条件。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例美国大学",
+          "major": "Mechanical Engineering",
+          "gpa": 3.5,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nIntroduction to Physics (mechanics)\nIntroduction to Chemistry",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": true,
+          "english_country": true,
+          "english_fulltime_months": 36,
+          "submission_date": "2026-12-22",
+          "toefl": {
+            "total": 5,
+            "scale": 6,
+            "version": "ibt_center",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "ielts": {},
+          "gre": {
+            "total": 320,
+            "verbal": 155,
+            "quantitative": 165,
+            "writing": 4,
+            "applicable": true
+          },
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "满足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "信息不足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "US-38",
+      "region": "美本",
+      "focus": "完整课程清单缺力学和化学；英语第一语言；不交 GRE。高 GPA 不替代先修课。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例美国大学",
+          "major": "Computer Science",
+          "gpa": 3.8,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nLinear Algebra\nMachine Learning",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": true,
+          "english_only": null,
+          "english_country": null,
+          "english_fulltime_months": null,
+          "submission_date": "2026-12-22",
+          "toefl": {},
+          "ielts": {},
+          "gre": {},
+          "research": "",
+          "research_months": null,
+          "internships": "医学影像软件实习",
+          "internships_months": 3
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "不满足",
+        "waiver": "满足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "US-39",
+      "region": "美本",
+      "focus": "化学使用已获认可的 AP；GRE 有分数；新版 TOEFL 4.5 低于 Duke 的对应参考线。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例美国大学",
+          "major": "Physics",
+          "gpa": 3.9,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nIntroduction to Physics (mechanics)",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "Introduction to Chemistry",
+          "english_first": false,
+          "english_only": true,
+          "english_country": true,
+          "english_fulltime_months": 18,
+          "submission_date": "2026-12-22",
+          "toefl": {
+            "total": 4.5,
+            "scale": 6,
+            "version": "ibt_center",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "ielts": {},
+          "gre": {
+            "total": 328,
+            "verbal": 160,
+            "quantitative": 168,
+            "writing": 4.5,
+            "applicable": true
+          },
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "不满足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "不满足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "HK-32",
+      "region": "港本",
+      "focus": "不能自动认定 General Chemistry 等同于官网要求课程；IELTS 恰好达线；不交 GRE。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例香港大学",
+          "major": "Electronic Engineering",
+          "gpa": 3.2,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nIntroduction to Physics (mechanics)\nGeneral Chemistry",
+          "coursework_complete": false,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": true,
+          "english_country": null,
+          "english_fulltime_months": 36,
+          "submission_date": "2026-12-22",
+          "toefl": {},
+          "ielts": {
+            "total": 7,
+            "version": "academic_center",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "gre": {},
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "满足",
+        "gre": "满足",
+        "prerequisites": "信息不足",
+        "waiver": "信息不足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "HK-35",
+      "region": "港本",
+      "focus": "BME 背景不触发该组先修课；Duke 接受 IELTS Online；全英语授课与地区条件分开输入。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例香港大学",
+          "major": "Biomedical Engineering",
+          "gpa": 3.5,
+          "gpa_scale": 4,
+          "bme_degree": true,
+          "coursework": "Multivariable Calculus\nBiomaterials",
+          "coursework_complete": false,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": true,
+          "english_country": null,
+          "english_fulltime_months": 40,
+          "submission_date": "2026-12-22",
+          "toefl": {},
+          "ielts": {
+            "total": 7.5,
+            "version": "academic_online",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "gre": {
+            "total": 316,
+            "verbal": 153,
+            "quantitative": 163,
+            "writing": 4,
+            "applicable": true
+          },
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "满足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "信息不足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "HK-38",
+      "region": "港本",
+      "focus": "把经校方认可的等效课按官网名称记录；TOEFL Home Edition 在 Duke 案例中可核查。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例香港大学",
+          "major": "Chemistry",
+          "gpa": 3.8,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Introduction to Chemistry\nApplied Mathematics\nUniversity Physics",
+          "coursework_complete": true,
+          "recognized_courses": "Multivariable Calculus\nIntroduction to Physics (mechanics)",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": true,
+          "english_country": null,
+          "english_fulltime_months": 36,
+          "submission_date": "2026-12-22",
+          "toefl": {
+            "total": 5.5,
+            "scale": 6,
+            "version": "ibt_home",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "ielts": {},
+          "gre": {},
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "满足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "信息不足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "HK-39",
+      "region": "港本",
+      "focus": "把新版考试错填为旧量表，即使填 100 分也不能直接比较；完整课程清单缺两门。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例香港大学",
+          "major": "Data Science",
+          "gpa": 3.9,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nStatistics\nAlgorithms",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": true,
+          "english_country": null,
+          "english_fulltime_months": 42,
+          "submission_date": "2026-12-22",
+          "toefl": {
+            "total": 100,
+            "scale": 120,
+            "version": "ibt_center",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "ielts": {},
+          "gre": {
+            "total": 328,
+            "verbal": 159,
+            "quantitative": 169,
+            "writing": 4,
+            "applicable": true
+          },
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "不满足",
+        "waiver": "信息不足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "CN-32",
+      "region": "陆本",
+      "focus": "新版切换前一天参加旧制 TOEFL，90/120 刚好达参考线；完整先修课；不交 GRE。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例中国大陆大学",
+          "major": "Mechanical Engineering",
+          "gpa": 3.2,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nIntroduction to Physics (mechanics)\nIntroduction to Chemistry",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": false,
+          "english_country": false,
+          "english_fulltime_months": 0,
+          "submission_date": "2026-12-22",
+          "toefl": {
+            "total": 90,
+            "scale": 120,
+            "version": "ibt_center",
+            "test_date": "2026-01-20",
+            "single_sitting": true
+          },
+          "ielts": {},
+          "gre": {},
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "满足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "不满足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "CN-35",
+      "region": "陆本",
+      "focus": "IELTS 7.0 分数达线但成绩单过早；本科为 BME；GRE 可选且已填。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例中国大陆大学",
+          "major": "Biomedical Engineering",
+          "gpa": 3.5,
+          "gpa_scale": 4,
+          "bme_degree": true,
+          "coursework": "Multivariable Calculus\nIntroduction to Chemistry",
+          "coursework_complete": false,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": false,
+          "english_country": null,
+          "english_fulltime_months": null,
+          "submission_date": "2026-12-22",
+          "toefl": {},
+          "ielts": {
+            "total": 7,
+            "version": "academic_center",
+            "test_date": "2024-07-28",
+            "single_sitting": true,
+            "report_date": "2024-07-31"
+          },
+          "gre": {
+            "total": 317,
+            "verbal": 150,
+            "quantitative": 167,
+            "writing": 3.5,
+            "applicable": true
+          },
+          "research": "MRI 分割科研训练",
+          "research_months": 8,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "不满足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "不满足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "CN-38",
+      "region": "陆本",
+      "focus": "同一人两门语言考试分别判断：TOEFL 达线，IELTS 6.5 低于 7.0；不交 GRE。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例中国大陆大学",
+          "major": "Materials Science",
+          "gpa": 3.8,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\nIntroduction to Physics (mechanics)\nIntroduction to Chemistry",
+          "coursework_complete": true,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": false,
+          "english_country": null,
+          "english_fulltime_months": null,
+          "submission_date": "2026-12-22",
+          "toefl": {
+            "total": 5,
+            "scale": 6,
+            "version": "ibt_center",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "ielts": {
+            "total": 6.5,
+            "version": "academic_center",
+            "test_date": "2026-09-20",
+            "single_sitting": true
+          },
+          "gre": {},
+          "research": "",
+          "research_months": null,
+          "internships": "医用材料测试实习",
+          "internships_months": 2
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "满足",
+        "ielts": "不满足",
+        "gre": "满足",
+        "prerequisites": "满足",
+        "waiver": "不满足",
+        "deadlines": "满足"
+      }
+    },
+    {
+      "id": "CN-39",
+      "region": "陆本",
+      "focus": "不自动给中英文课程做等效判定；有高 GRE；IELTS 缺考试日期。",
+      "payload": {
+        "program_id": "duke_bme_fall_2027",
+        "term": "2027 Fall",
+        "asof": "2026-12-22",
+        "profile": {
+          "institution": "示例中国大陆大学",
+          "major": "Electrical Engineering",
+          "gpa": 3.9,
+          "gpa_scale": 4,
+          "bme_degree": false,
+          "coursework": "Multivariable Calculus\n大学物理\n大学化学",
+          "coursework_complete": false,
+          "recognized_courses": "",
+          "recognized_ap": "",
+          "english_first": false,
+          "english_only": null,
+          "english_country": null,
+          "english_fulltime_months": null,
+          "submission_date": "2026-12-22",
+          "toefl": {},
+          "ielts": {
+            "total": 7.5,
+            "version": "academic_center"
+          },
+          "gre": {
+            "total": 330,
+            "verbal": 161,
+            "quantitative": 169,
+            "writing": 4.5,
+            "applicable": true
+          },
+          "research": "",
+          "research_months": null,
+          "internships": "",
+          "internships_months": null
+        }
+      },
+      "expected": {
+        "gpa": "满足",
+        "toefl": "信息不足",
+        "ielts": "信息不足",
+        "gre": "满足",
+        "prerequisites": "信息不足",
+        "waiver": "信息不足",
+        "deadlines": "满足"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿program,gpa,gre,letters,date,url,accessed
+uiuc_me_meng,3,False,3,05-01,https://mechse.illinois.edu/graduate/MEngME/apply,2026-12-22
+duke_me_ms,,False,3,03-17,https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/,2026-12-22
+uiuc_me_ms,3.25,False,3,12-01,https://mechse.illinois.edu/graduate/MS-PhD-requirements,2026-12-22
+umich_bme,3.2,False,3,01-15,https://bme.umich.edu/academics/graduate/graduate-admissions/,2026-12-22
+jhu_bme,,False,3,01-15,https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program/,2026-12-22
+duke_bme,3.2,False,3,02-01,https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/,2026-12-22
+bu_bme,,False,2,03-15,https://www.bu.edu/eng/academics/explore-degree-programs/master-of-science-in-biomedical-engineering-2/,2026-12-22
+columbia_bme,,,,,https://www.engineering.columbia.edu/biomedical-engineering/academics/graduate/ms,2026-12-22

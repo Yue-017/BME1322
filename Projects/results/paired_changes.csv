@@ -1,0 +1,5 @@
+﻿program,field,reference,RAG,Full,delta_correct
+uiuc_me_ms,gpa,3.25,3.25,3.0,-1
+columbia_bme,gpa,,3.0,,1
+columbia_bme,gre,,False,,1
+columbia_bme,letters,,3,,1

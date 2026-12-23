@@ -1,0 +1,6 @@
+﻿id,split,kind,source,scope,focus,draft,criteria,accessed
+W03,test,PS,https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/EE-grad-school-personal-statement-annotated-example.pdf#page=1,EE 博士录取示例，非硕士,把研究经历与读研方向串起来,"I studied circuits, then did an internship. Your famous program is my dream.",经历衔接 / 项目匹配,2026-12-22
+W04,test,PS,https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/CS-grad-school-personal-statement-annotated-example-2.pdf#page=1,CS 博士录取示例，非硕士,区分团队工作和个人技术贡献,Our group built a vision model. We got excellent results and published the project.,本人贡献 / 评估方法,2026-12-22
+W07,test,CV,https://mitcommlab.mit.edu/eecs/commkit/cvresume/,EECS 注释简历入口,用具体动作和可核查的结果代替模糊描述,Responsible for helping with data and making a medical image project better.,动作动词 / 可核查结果,2026-12-22
+W08,test,CV,https://github.com/preminstrel/MSApplication/tree/master/CV,P14 公开目录，未验证文件内容,交代实习中本人负责的任务与可验证产出,Internship: Worked on FPGA. Helped the team make the system faster.,本人贡献 / 性能指标,2026-12-22
+W09,test,PS,https://github.com/preminstrel/MSApplication/tree/master/SoP,P14 公开目录，未验证文件内容,将研究兴趣、已有经历和未来研究计划连接,I like electronics. The lab is well known and I would enjoy graduate school.,研究计划 / 匹配证据,2026-12-22

@@ -1,0 +1,758 @@
+[
+  {
+    "id": "P01-gpa",
+    "profile": {
+      "gpa": 3.624,
+      "scale": 5.0
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P01-toefl",
+    "profile": {
+      "toefl": 90.0
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P01-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P04-gpa",
+    "profile": {
+      "gpa": 3.88
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P04-toefl",
+    "profile": {},
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P04-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P07-gpa",
+    "profile": {
+      "gpa": 3.58,
+      "scale": 4.0
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P07-toefl",
+    "profile": {
+      "toefl": 105.0
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P07-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P09-gpa",
+    "profile": {
+      "gpa": 3.85
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P09-toefl",
+    "profile": {},
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P09-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P12-gpa",
+    "profile": {},
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P12-toefl",
+    "profile": {},
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P12-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P13-gpa",
+    "profile": {
+      "gpa": 4.67,
+      "scale": 5.0
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P13-toefl",
+    "profile": {
+      "toefl": 112.0
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P13-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P16-gpa",
+    "profile": {
+      "gpa": 9.02
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P16-toefl",
+    "profile": {
+      "toefl": 102.0
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P16-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P18-gpa",
+    "profile": {
+      "gpa": 8.6,
+      "scale": 10.0
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P18-toefl",
+    "profile": {
+      "toefl": 114.0
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 100
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "P18-ielts",
+    "profile": {},
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "待核实",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-0-0",
+    "profile": {
+      "gpa": 3.2,
+      "scale": 4
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.2
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-0-1",
+    "profile": {
+      "gpa": 3.1,
+      "scale": 4
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.2
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-1-0",
+    "profile": {
+      "toefl": 95,
+      "scale": 4
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 95
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-1-1",
+    "profile": {
+      "toefl": 94,
+      "scale": 4
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 95
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-2-0",
+    "profile": {
+      "ielts": 6.5,
+      "scale": 4
+    },
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 6.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-2-1",
+    "profile": {
+      "ielts": 6.0,
+      "scale": 4
+    },
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 6.5
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-3-0",
+    "profile": {
+      "gpa": 3.3,
+      "scale": 4
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.3
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-3-1",
+    "profile": {
+      "gpa": 3.2,
+      "scale": 4
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.3
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-4-0",
+    "profile": {
+      "toefl": 96,
+      "scale": 4
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 96
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-4-1",
+    "profile": {
+      "toefl": 95,
+      "scale": 4
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 96
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-5-0",
+    "profile": {
+      "ielts": 7.0,
+      "scale": 4
+    },
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7.0
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-5-1",
+    "profile": {
+      "ielts": 6.5,
+      "scale": 4
+    },
+    "field": "ielts",
+    "report": {
+      "requirements": {
+        "min_ielts": {
+          "value": 7.0
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-6-0",
+    "profile": {
+      "gpa": 3.4,
+      "scale": 4
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.4
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-6-1",
+    "profile": {
+      "gpa": 3.3,
+      "scale": 4
+    },
+    "field": "gpa",
+    "report": {
+      "requirements": {
+        "min_gpa": {
+          "value": 3.4
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-7-0",
+    "profile": {
+      "toefl": 97,
+      "scale": 4
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 97
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "达到总分线",
+    "synthetic_policy": true
+  },
+  {
+    "id": "synthetic-validation-7-1",
+    "profile": {
+      "toefl": 96,
+      "scale": 4
+    },
+    "field": "toefl",
+    "report": {
+      "requirements": {
+        "min_toefl": {
+          "value": 97
+        },
+        "gpa_scale": {
+          "value": 4
+        }
+      }
+    },
+    "expected": "低于总分线",
+    "synthetic_policy": true
+  }
+]

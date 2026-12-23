@@ -1,0 +1,362 @@
+{
+  "polyu_bme_fall_2027": {
+    "date": "2027-02-25",
+    "annual": "",
+    "source": "https://www.polyu.edu.hk/study/pg/tpg/2027/47002-bmf-bmp",
+    "note": "2027 年 9 月；本地及非本地同列早轮与主轮。",
+    "criteria": [
+      {
+        "url": "https://www.polyu.edu.hk/study/pg/tpg/2027/47002-bmf-bmp",
+        "excerpt": "A Bachelor's degree in engineering or applied science",
+        "summary": "可接受工程、应用科学、医疗相关或等效学位。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.polyu.edu.hk/study/pg/tpg/2027/47002-bmf-bmp",
+    "name": "The Hong Kong Polytechnic University · MSc in Biomedical Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "polyu_bmi_fall_2027": {
+    "date": "2027-02-25",
+    "annual": "",
+    "source": "https://www.polyu.edu.hk/study/pg/tpg/2027/47007-bmf-bmp",
+    "note": "2027 年 9 月；本地及非本地同列早轮与主轮。",
+    "criteria": [
+      {
+        "url": "https://www.polyu.edu.hk/study/pg/tpg/2027/47007-bmf-bmp",
+        "excerpt": "the medium of instruction is not English",
+        "summary": "非英语母语且非英语授课学历者需满足大学英语要求。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.polyu.edu.hk/study/pg/tpg/2027/47007-bmf-bmp",
+    "name": "The Hong Kong Polytechnic University · MSc in Brain-Machine Interface",
+    "pages": 2,
+    "candidate": ""
+  },
+  "polyu_ece_fall_2027": {
+    "date": "2027-02-25",
+    "annual": "",
+    "source": "https://www.polyu.edu.hk/study/pg/tpg/2027/46010-ee-eet",
+    "note": "官网目录确认主轮；未录未核实的其他日期。",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://www.polyu.edu.hk/study/pg/tpg/2027/46010-ee-eet",
+    "name": "The Hong Kong Polytechnic University · MSc in Electrical Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "cuhk_bme_fall_2027": {
+    "date": "2027-03-31",
+    "annual": "",
+    "source": "https://www.bme.cuhk.edu.hk/new/msc.php",
+    "note": "滚动审理；最后公布轮后视剩余名额。",
+    "criteria": [
+      {
+        "url": "https://www.bme.cuhk.edu.hk/new/msc.php",
+        "excerpt": "Graduated with a first degree in other fields",
+        "summary": "其他专业具适当相关经验可个案审查。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.bme.cuhk.edu.hk/new/msc.php",
+    "name": "The Chinese University of Hong Kong · MSc in Biomedical Engineering",
+    "pages": 1,
+    "candidate": ""
+  },
+  "cuhk_me_fall_2027": {
+    "date": "2027-03-31",
+    "annual": "",
+    "source": "https://www.gs.cuhk.edu.hk/admissions/application-deadline",
+    "note": "滚动审理。",
+    "criteria": [
+      {
+        "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-mechanical-and-automation-engineering",
+        "excerpt": "a Bachelor's degree in engineering or a science discipline",
+        "summary": "工程或科学背景通常优先，其他专业有相关经验可考虑。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-mechanical-and-automation-engineering",
+    "name": "The Chinese University of Hong Kong · MSc in Mechanical and Automation Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "cuhk_ece_fall_2027": {
+    "date": "2027-01-18",
+    "annual": "",
+    "source": "https://www.gs.cuhk.edu.hk/admissions/application-deadline",
+    "note": "第 4 轮是已公布的最后节点，仍应核对院系。",
+    "criteria": [
+      {
+        "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-electronic-engineering",
+        "excerpt": "Electrical Engineering, Electronic Engineering, Information Engineering or Computer Engineering",
+        "summary": "相关本科专业优先，其他专业需有相关电子工程背景。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-electronic-engineering",
+    "name": "The Chinese University of Hong Kong · MSc in Electronic Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "hkust_ece_fall_2027": {
+    "date": "2027-04-01",
+    "annual": "",
+    "source": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-eleg",
+    "note": "本地及非本地均列两轮。",
+    "criteria": [
+      {
+        "url": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-eleg",
+        "excerpt": "Electrical, Electronic, Computer Engineering or a related field",
+        "summary": "要求相关领域本科或获认可的同等资格。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-eleg",
+    "name": "Hong Kong University of Science and Technology · MSc in Electronic Engineering",
+    "pages": 1,
+    "candidate": ""
+  },
+  "hkust_me_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-mech",
+    "note": "本地与非本地共用前两轮；2027-06-01 第三轮只适用本地申请人。",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-mech",
+    "name": "Hong Kong University of Science and Technology · MSc in Mechanical Engineering",
+    "pages": 1,
+    "candidate": ""
+  },
+  "hkust_ic_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-ic",
+    "note": "本地与非本地共用前两轮；2027-06-01 第三轮只适用本地申请人。",
+    "criteria": [
+      {
+        "url": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-ic",
+        "excerpt": "with second class honors or higher",
+        "summary": "校方要求相关工程或物理科学等背景、二等荣誉或同等资格。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-ic",
+    "name": "Hong Kong University of Science and Technology · MSc in Integrated Circuits",
+    "pages": 1,
+    "candidate": ""
+  },
+  "hku_me_fall_2027": {
+    "date": "2027-04-09",
+    "annual": "",
+    "source": "https://mscadmissions.engg.hku.hk/master-of-science-in-engineering-in-mechanical-engineering/",
+    "note": "主轮及清算轮均为香港时间中午。",
+    "criteria": [
+      {
+        "url": "https://mscadmissions.engg.hku.hk/master-of-science-in-engineering-in-mechanical-engineering/",
+        "excerpt": "Hold a Bachelor’s degree in Engineering or a related Science discipline",
+        "summary": "要求工程或相关科学本科学历；另需满足大学一般要求。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://mscadmissions.engg.hku.hk/master-of-science-in-engineering-in-mechanical-engineering/",
+    "name": "The University of Hong Kong · MSc(Eng) in Mechanical Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "hku_robotics_fall_2027": {
+    "date": "2027-04-09",
+    "annual": "",
+    "source": "https://mscadmissions.engg.hku.hk/master-of-science-in-engineering-in-robotics-intelligent-systems/",
+    "note": "主轮及清算轮均为香港时间中午。",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://mscadmissions.engg.hku.hk/master-of-science-in-engineering-in-robotics-intelligent-systems/",
+    "name": "The University of Hong Kong · MSc(Eng) in Robotics and Intelligent Systems",
+    "pages": 2,
+    "candidate": ""
+  },
+  "cityu_bme_fall_2027": {
+    "date": "2027-03-31",
+    "annual": "",
+    "source": "https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-biomedicine/department-of-biomedical-engineering/p69",
+    "note": "滚动审理；日期按香港当地时间。",
+    "criteria": [
+      {
+        "url": "https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-biomedicine/department-of-biomedical-engineering/p69",
+        "excerpt": "biomedical engineering/science or bioengineering related academic background",
+        "summary": "项目优先考虑生物医学工程、生物医学科学或生物工程相关背景。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-biomedicine/department-of-biomedical-engineering/p69",
+    "name": "City University of Hong Kong · MSc in Biomedical Engineering",
+    "pages": 1,
+    "candidate": ""
+  },
+  "cityu_me_fall_2027": {
+    "date": "2027-05-31",
+    "annual": "",
+    "source": "https://www.cityu.edu.hk/en/pg/programme-search",
+    "note": "日期取自 CityUHK 2027 官方项目表。",
+    "criteria": [
+      {
+        "url": "https://www.cityu.edu.hk/pg/programme/program-list/2027/college-of-engineering/department-of-mechanical-engineering/p66",
+        "excerpt": "Hold a degree in engineering or equivalent",
+        "summary": "要求工程本科学位或同等资格。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.cityu.edu.hk/pg/programme/program-list/2027/college-of-engineering/department-of-mechanical-engineering/p66",
+    "name": "City University of Hong Kong · MSc in Mechanical Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "nus_bme_fall_2027": {
+    "date": "2027-02-28",
+    "annual": "",
+    "source": "https://cde.nus.edu.sg/bme/admission/",
+    "note": "2027 年 8 月入学。",
+    "criteria": [
+      {
+        "url": "https://cde.nus.edu.sg/bme/admission/",
+        "excerpt": "at least a relevant bachelor’s degree with 2nd Class Honours or its equivalent",
+        "summary": "相关本科二等荣誉或同等学历；联合培养等情形有豁免例外。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://cde.nus.edu.sg/bme/admission/",
+    "name": "National University of Singapore · MSc in Biomedical Engineering",
+    "pages": 2,
+    "candidate": ""
+  },
+  "nus_me_fall_2027": {
+    "date": "2027-02-28",
+    "annual": "",
+    "source": "https://cde.nus.edu.sg/graduate/graduate-programmes-by-coursework/application-period/",
+    "note": "2027 年 8 月入学。",
+    "criteria": [
+      {
+        "url": "https://cde.nus.edu.sg/me/graduate/msc-me/",
+        "excerpt": "at least 2 years of working experience",
+        "summary": "两年工作经历适用于无荣誉学位等特定申请路径。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://cde.nus.edu.sg/me/graduate/msc-me/",
+    "name": "National University of Singapore · MSc in Mechanical Engineering",
+    "pages": 3,
+    "candidate": ""
+  },
+  "nus_robotics_fall_2027": {
+    "date": "2027-02-28",
+    "annual": "",
+    "source": "https://cde.nus.edu.sg/graduate/graduate-programmes-by-coursework/application-period/",
+    "note": "2027 年 8 月入学。",
+    "criteria": [
+      {
+        "url": "https://cde.nus.edu.sg/me/graduate/msc-robotics/",
+        "excerpt": "considered under “Discretionary Intake”",
+        "summary": "无荣誉学位者按酌情路径另审，涉及技术准备及工作经历。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://cde.nus.edu.sg/me/graduate/msc-robotics/",
+    "name": "National University of Singapore · MSc in Robotics",
+    "pages": 3,
+    "candidate": ""
+  },
+  "nus_ece_fall_2027": {
+    "date": "2027-02-28",
+    "annual": "",
+    "source": "https://cde.nus.edu.sg/graduate/graduate-programmes-by-coursework/application-period/",
+    "note": "2027 年 8 月入学。",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://cde.nus.edu.sg/ece/graduate/msc-electrical-engineering/overview/",
+    "name": "National University of Singapore · MSc in Electrical Engineering",
+    "pages": 3,
+    "candidate": ""
+  },
+  "ntu_bme_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-biomedical-engineering",
+    "note": "官网列 2026 年 9 月至 2027 年 3 月，未确认截止日。",
+    "criteria": [
+      {
+        "url": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-biomedical-engineering",
+        "excerpt": "New TOEFL ≥ 4.5, Old TOEFL ≥ 85, or IELTS ≥ 6.0",
+        "summary": "第一学位非英语授课时，按校方申明的对应考试达到门槛。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-biomedical-engineering",
+    "name": "Nanyang Technological University · MSc in Biomedical Engineering",
+    "pages": 1,
+    "candidate": ""
+  },
+  "ntu_robotics_fall_2027": {
+    "date": "2027-03-31",
+    "annual": "",
+    "source": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-(robotics-and-intelligent-systems)",
+    "note": "2027 年 8 月入学。",
+    "criteria": [
+      {
+        "url": "https://www.ntu.edu.sg/engineering/coe-programmes/graduate/coe-programme-detail/master-of-science-(robotics-and-intelligent-systems)",
+        "excerpt": "provide 2 letters of reference",
+        "summary": "两封学术或职业推荐信；另需目的陈述。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-(robotics-and-intelligent-systems)",
+    "name": "Nanyang Technological University · MSc in Robotics and Intelligent Systems",
+    "pages": 2,
+    "candidate": ""
+  },
+  "ntu_me_fall_2027": {
+    "date": "2027-03-31",
+    "annual": "",
+    "source": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-mechanical-engineering-2",
+    "note": "2027 年 8 月入学。",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-mechanical-engineering-2",
+    "name": "Nanyang Technological University · MSc in Mechanical Engineering",
+    "pages": 1,
+    "candidate": ""
+  },
+  "ntu_ic_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "https://www.ntu.edu.sg/mse/admissions/programmes/graduate-programmes/detail/master-of-science-in-integrated-circuits-and-microelectronics",
+    "note": "原 Electronics 项目已更名；2027 轮次未录。",
+    "criteria": [
+      {
+        "url": "https://www.ntu.edu.sg/mse/admissions/programmes/graduate-programmes/detail/master-of-science-in-integrated-circuits-and-microelectronics",
+        "excerpt": "Have a good relevant bachelor's degree",
+        "summary": "相关本科学位；申请人类别及英语要求请核对项目页。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ntu.edu.sg/mse/admissions/programmes/graduate-programmes/detail/master-of-science-in-integrated-circuits-and-microelectronics",
+    "name": "Nanyang Technological University · MSc in Integrated Circuits & Microelectronics",
+    "pages": 1,
+    "candidate": ""
+  },
+  "sutd_robotics_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "https://www.sutd.edu.sg/programme-listing/mtd-robotics-automation/",
+    "note": "官网项目入口，2027 入学季及轮次仍需核对。",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://www.sutd.edu.sg/programme-listing/mtd-robotics-automation/",
+    "name": "Singapore University of Technology and Design · MSc in Technology and Design (Robotics & Automation)",
+    "pages": 1,
+    "candidate": ""
+  }
+}

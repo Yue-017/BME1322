@@ -1,0 +1,420 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MS Compass · 申请助手</title><style>
+:root{font-family:Inter,'Microsoft YaHei',sans-serif;color:#202723;background:#faf9f6}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}.layout{display:flex;min-height:100vh}.sidebar{width:244px;background:#f0f0eb;padding:28px 16px;display:flex;flex-direction:column;gap:7px}.brand{font-weight:700;font-size:19px;padding:0 10px 30px;letter-spacing:-.4px}.brand span{color:#56826c}.nav{border:0;background:transparent;border-radius:9px;padding:12px;text-align:left;color:#526059}.nav.active,.nav:hover{background:#dde6de;color:#204a36}.spacer{flex:1}.foot{font-size:12px;color:#819087;padding:12px}.main{flex:1;padding:36px 7%;max-width:1250px}.top{display:flex;justify-content:space-between;color:#7c887f;font-size:13px}.content{max-width:940px;margin:55px auto}.eyebrow{font-size:12px;letter-spacing:.14em;color:#688c75;font-weight:700}h1{font-size:42px;letter-spacing:-1.6px;line-height:1.2;margin:18px 0}h2{font-size:27px;margin:6px 0 12px}h3{margin:0 0 8px;font-size:16px}p{line-height:1.7;color:#748078}.hero{padding:45px 0 36px;border-bottom:1px solid #e5e8e1}.hero p{max-width:600px;font-size:16px}.primary{background:#315d47;border:0;color:white;border-radius:9px;padding:12px 20px}.secondary{background:white;border:1px solid #dce2dc;color:#35463b;border-radius:9px;padding:10px 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.card{background:white;border:1px solid #e6eae4;border-radius:14px;padding:22px;text-align:left;color:inherit}.card p{font-size:13px;margin:6px 0}.icon{font-size:22px;color:#56826c;margin-bottom:20px}.section{display:none}.section.active{display:block}.panel{background:#fff;border:1px solid #e6eae4;border-radius:14px;padding:24px;margin-top:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.wide{grid-column:1/-1}label{display:block;font-size:13px;color:#4d5a51;font-weight:600}input,textarea{width:100%;border:1px solid #dce2dc;border-radius:8px;padding:11px;margin-top:7px;background:#fff;color:#202723}textarea{min-height:92px;resize:vertical}.hint{font-size:13px;color:#7f8b82}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #edf0eb}.task input{width:auto;margin:0}.task span{flex:1}.task.done span{text-decoration:line-through;color:#9aa49c}.remove{border:0;background:none;color:#a2aca4}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:68px;padding:8px;border-radius:8px;background:#f7f8f5;font-size:13px}.day.event{background:#e2eee4;color:#285c3d}.week{color:#849187;font-size:12px;text-align:center;padding:9px}.chatlog{min-height:260px;max-height:430px;overflow:auto}.bubble{padding:13px 16px;border-radius:12px;margin:10px 0;max-width:85%;white-space:pre-wrap;line-height:1.6}.assistant{background:#f2f5f0}.user{background:#e1eee4;margin-left:auto}.notice{background:#f3f6ef;padding:14px;border-radius:9px;color:#536456;font-size:13px;line-height:1.6}.profileline{padding:12px 0;border-bottom:1px solid #eff1ed;white-space:pre-wrap}.profileline b{display:inline-block;width:110px;color:#758078;font-size:13px}.empty{color:#9ba59c}.inline{display:flex;gap:10px;align-items:end}.inline input{flex:1}.inline button{white-space:nowrap}a{color:#416d51}@media(max-width:750px){.layout{display:block}.sidebar{width:auto;display:flex;flex-direction:row;overflow:auto;padding:10px}.brand{padding:10px;white-space:nowrap}.nav{white-space:nowrap}.sidebar .spacer,.foot{display:none}.main{padding:22px}.content{margin:30px auto}.grid,.fields{grid-template-columns:1fr}.wide{grid-column:auto}h1{font-size:32px}.day{min-height:45px}}
+.fields select{width:100%;margin-top:7px;padding:11px;border:1px solid #dce2dc;border-radius:8px;background:white;color:inherit;font:inherit}.material-name{overflow-wrap:anywhere}.catalog-entry{margin:8px 0;line-height:1.65}.catalog-entry button{margin-inline-start:10px;padding:4px 9px;font-size:12px}#targets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#targets button{max-width:100%;text-align:left;white-space:normal}
+.bubble{line-height:1.8;overflow-wrap:anywhere}.bubble a,#feedback a{color:inherit;text-decoration:underline}
+#feedback{white-space:pre-wrap;line-height:1.85;overflow-wrap:anywhere}#draft{width:100%;min-height:200px}
+details.panel{margin:16px 0}summary{cursor:pointer;font-weight:600}#chatlog:empty{display:none}
+#compareView table{border-collapse:collapse;width:100%}#compareView th,#compareView td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6eae4}#compareView th:first-child{min-width:7em}#compareChoices label{display:flex;align-items:flex-start;gap:8px;margin:8px 0}#compareChoices input[type=checkbox]{width:auto;margin-top:3px}
+.project-summary,.project-card{background:white;border:1px solid #dce6df;border-radius:14px;padding:16px;margin:12px 0}.project-card.active{border-color:#5b8470}.project-card .row{flex-wrap:wrap}.project-card p{margin:5px 0}.project-badge{border-radius:7px;background:#e4efe8;padding:2px 8px;white-space:nowrap}.calendar-task{font-size:11px;overflow-wrap:anywhere;border-top:1px solid #dce6df;padding-top:2px;margin-top:3px}.calendar-task b{display:block}
+.project-check{border-top:1px solid #e6eae4;padding:12px 0}.project-check p{margin:4px 0}
+.project-check .row{align-items:flex-start}.project-check .project-badge{font-size:13px}
+.project-badge[data-status="满足"],.project-badge[data-status="已完成"]{background:#dceee4;color:#1d563e}
+.project-badge[data-status="不满足"],.project-badge[data-status="待确认"]{background:#f3e9db;color:#754721}
+.project-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px}
+.project-materials{border-top:1px solid #e6eae4;padding-top:14px;margin-top:10px}
+.project-materials h4{margin:0 0 5px}.project-materials .task{padding:8px 0}
+#profilePending .transcript-course{display:flex;align-items:baseline;gap:8px;margin:8px 0}
+#profilePending .transcript-course input{width:auto;margin:0}
+.project-language-exams{margin-top:10px;padding-left:14px;border-left:2px solid #dce6df}
+.project-language-exams .project-check:last-child{padding-bottom:0}
+.exam-details{min-width:0;margin:0;padding:14px;border:1px solid #dce6df;border-radius:9px}
+.exam-details[hidden]{display:none}
+.exam-details legend{padding:0 6px;font-weight:600}
+</style></head><body><div class="layout"><aside class="sidebar"><div class="brand">◒ <span>MS</span> Compass</div><button class="nav active" data-page="home">⌂　首页</button><button class="nav" data-page="form">◉　填写信息</button><button class="nav" data-page="profile">▤　个人已知情况</button><button class="nav" data-page="materials">▣　申请材料</button><button class="nav" data-page="tasks">☑　待办事项</button><button class="nav" data-page="calendar">▦　申请日历</button><button class="nav" data-page="chat">◌　申请对话</button><button class="nav" data-page="search">⌕　项目搜索</button><button class="nav" data-page="advice">✧　我的项目</button><button class="nav" data-page="contact">✉　我的空间</button><div class="spacer"></div><div class="foot">2027 MS APPLICATION<br>你的申请，一步一步来</div></aside><main class="main"><div class="top"><span>APPLICATION WORKSPACE</span><span>本机个人空间</span></div><div class="content">
+<section id="home" class="section active"><div class="hero"><div class="eyebrow">YOUR 2027 APPLICATION JOURNEY</div><h1>让申请计划<br>从清晰开始。</h1><p>整理你的背景、追踪申请材料和截止日期，为每一步做好准备。</p><button class="primary" data-go="form">开始填写信息　→</button></div><div class="grid"><button class="card" data-go="profile"><div class="icon">▤</div><h3>个人已知情况</h3><p>集中查看和更新你的申请背景。</p></button><button class="card" data-go="materials"><div class="icon">▣</div><h3>提交材料</h3><p>上传和管理你的申请文件。</p></button><button class="card" data-go="tasks"><div class="icon">☑</div><h3>待办事项</h3><p>把需要准备的材料逐项完成。</p></button><button class="card" data-go="calendar"><div class="icon">▦</div><h3>申请日历</h3><p>记录并查看每个重要日期。</p></button><button class="card" data-go="chat"><div class="icon">◌</div><h3>申请对话</h3><p>补充你的诉求与申请问题。</p></button><button class="card" data-go="search"><div class="icon">⌕</div><h3>实时项目搜索</h3><p>按专业或学校查找项目官网。</p></button><button class="card" data-go="advice"><div class="icon">✧</div><h3>我的项目</h3><p>查看项目进度、资格与申请建议。</p></button><button class="card" data-go="contact"><div class="icon">✉</div><h3>我的空间</h3><p>查看项目团队联系方式。</p></button></div></section>
+<section id="form" class="section"><div class="eyebrow">YOUR PROFILE</div><h2>填写申请背景</h2><p>先写下你目前知道的信息，之后可以随时补充。</p><form id="profileForm" class="panel"><div class="fields"><label>姓名<input name="name" autocomplete="name"></label><label>申请时区（用于显示当地时间）<select name="timezone"></select></label><label>本科院校<input name="college"></label><label>本科专业<input name="major"></label><label>绩点<input name="gpa" placeholder="例如 3.5"></label>
+<label>绩点满分<input name="scale" type="number" min="0.01" step="any" placeholder="4.0"></label>
+<label>TOEFL 总分<input name="toefl" type="number" min="0" max="120" step="any" aria-controls="toeflDetails"></label>
+<label>IELTS 总分<input name="ielts" type="number" min="0" max="9" step="0.5" aria-controls="ieltsDetails"></label>
+<fieldset id="toeflDetails" class="exam-details wide" hidden disabled><legend>TOEFL 考试详情</legend><div id="toeflFields" class="fields">
+<label>TOEFL 量表<select name="toefl_scale"><option value="">未填写</option><option value="120">120 分制</option><option value="6">6 分制</option></select></label>
+<label>TOEFL 版本<select name="toefl_version"><option value="">未填写</option><option value="ibt_center">iBT 考点</option><option value="ibt_home">iBT Home Edition</option><option value="ibt_paper">iBT Paper Edition</option><option value="mybest">MyBest</option><option value="essentials">Essentials</option><option value="other">其他</option></select></label>
+<label>TOEFL 考试日期<input type="date" name="toefl_test_date"></label>
+<label>TOEFL 成绩单日期<input type="date" name="toefl_report_date"></label>
+</div></fieldset>
+<fieldset id="ieltsDetails" class="exam-details wide" hidden disabled><legend>IELTS 考试详情</legend><div id="ieltsFields" class="fields">
+<label>IELTS 版本<select name="ielts_version"><option value="">未填写</option><option value="academic_center">Academic 考点</option><option value="academic_online">IELTS Online</option><option value="academic_ukvi">UKVI Academic</option><option value="general">General Training</option><option value="indicator">Indicator</option><option value="one_skill_retake">One Skill Retake</option><option value="other">其他</option></select></label>
+<label>IELTS 考试日期<input type="date" name="ielts_test_date"></label>
+<label>IELTS 成绩单日期<input type="date" name="ielts_report_date"></label>
+</div></fieldset>
+<label>GRE（可选）<input name="gre" placeholder="V / Q / AW"></label><label>语言成绩<input name="language" placeholder="考试类型、分数及日期"></label><label class="wide">简历 CV<textarea name="cv" placeholder="填写简历摘要或链接"></textarea></label><label class="wide">个人陈述 PS<textarea name="ps" placeholder="填写准备进度、草稿摘要或链接"></textarea></label><label class="wide">推荐信<textarea name="recommendations" placeholder="推荐人、数量及准备进度"></textarea></label><label class="wide">科研经历<textarea name="research"></textarea></label><label class="wide">实习经历<textarea name="internships"></textarea></label><label class="wide">申请目标与诉求<textarea name="goals" placeholder="目标专业、地区、职业方向及其他需求"></textarea></label><label class="wide">感兴趣的课程方向<input name="interests" maxlength="250" placeholder="例如 集成电路、信号处理、医学影像 AI"></label></div><div class="panel"><label>本科成绩单<input type="file" id="profileTranscript" accept=".pdf,.docx,.txt,.csv"></label><button type="button" id="profileTranscriptUpload" class="secondary">上传并提取课程</button><p id="profileTranscriptStatus" role="status" class="hint">提取后确认课程，计入同一份申请档案。</p></div>
+<details><summary>豁免背景、GRE 单项、已修课程和申请偏好</summary>
+<div class="fields">
+<div id="exam-extra" class="fields wide"></div>
+<label class="wide">已修课程<textarea name="coursework" maxlength="1200" placeholder="每行一门；也可从申请材料读取成绩单"></textarea></label>
+<label class="wide">课程描述<textarea name="course_descriptions" maxlength="6000"></textarea></label>
+<label class="wide">校方已确认的等效课<textarea name="recognized_courses" maxlength="1200"></textarea></label>
+<label class="wide">校方已确认的 AP 抵免<textarea name="recognized_ap" maxlength="1200"></textarea></label>
+<label><input type="checkbox" name="coursework_complete"> 课程清单已完整填写</label>
+<label>职业目标<input name="career" maxlength="250"></label>
+
+<label>实习与实践需求<input name="practice" maxlength="250"></label>
+<label>学费预算<input name="budget" type="number" min="1" max="1000000"></label>
+<label>预算币种<select name="currency"><option value="">未填写</option><option>USD</option><option>HKD</option><option>SGD</option><option>CNY</option></select></label>
+<label>最长就读月数<input name="months" type="number" min="1" max="96"></label>
+<label>培养类型<select name="mode"><option value="">不限</option><option value="coursework">授课型</option><option value="research">研究型</option></select></label>
+</div></details><p id="profileSaveStatus" role="status" class="hint"></p><button class="primary">保存并查看个人情况</button> <button type="button" class="secondary" data-go="materials">上传申请材料</button></form></section>
+<section id="profile" class="section"><div class="row"><div><div class="eyebrow">YOUR PROFILE</div><h2>个人已知情况</h2></div><button class="secondary" data-go="form">编辑信息</button></div><p>你已提供的资料会集中展示在这里。</p><div id="profileView" class="panel"></div><div id="profilePending"></div></section>
+<section id="materials" class="section">
+<h2>申请材料</h2>
+<div class="panel"><h3>简历与个人陈述修改</h3><div class="fields"><label>文书类型<select id="kind"><option value="CV">简历 CV</option><option value="PS">个人陈述 PS / SOP</option></select></label></div>
+<p>粘贴文书原文，或从下方材料库载入。请先删去姓名、联系方式及证件号码。</p>
+<textarea id="draft" maxlength="20000" placeholder="写下你想改进的段落，至少 30 个字符"></textarea>
+<p class="hint">只在点击下方按钮后将当前正文和目标项目交给模型。建议不会修改原文件。</p>
+<button id="review" class="primary">发送正文并获取修改建议</button><div id="feedback" role="status"></div></div>
+<p>上传文件后可在本机查看、下载或删除。文件仅保存于本机。</p>
+<form id="materialForm" class="panel">
+<div class="fields">
+<label>材料类型<select name="category" required>
+<option value="cv">简历 CV</option><option value="ps">个人陈述 PS / SOP</option>
+<option value="transcript">成绩单</option><option value="recommendation">推荐信相关材料</option>
+<option value="language">语言成绩</option><option value="other">其他材料</option>
+</select></label>
+<label>选择文件<input type="file" name="file" accept=".pdf,.docx,.txt,.csv" required></label>
+</div>
+<p class="hint">支持 PDF、DOCX 和 TXT，成绩单也可上传 CSV，单个文件最多 10 MB。</p>
+<button type="submit" class="primary">保存到材料库</button>
+<p id="materialStatus" role="status" class="hint"></p>
+</form>
+<div class="panel"><h3>已上传文件</h3><div id="materialList"></div><div id="transcriptReview"></div></div>
+</section>
+<section id="tasks" class="section"><div class="eyebrow">YOUR CHECKLIST</div><h2>待办事项</h2><p>加入申请计划后，系统会列出该项目需要准备的材料。</p><div class="panel"><form id="taskForm" class="inline"><input name="text" placeholder="添加一项待办" required><button class="primary">添加</button></form><div id="taskList"></div></div></section>
+<section id="calendar" class="section"><div class="eyebrow">IMPORTANT DATES</div><h2>申请日历</h2><p>加入申请计划后，已记录的官网截止日期会自动出现在日历里。</p><div class="panel"><form id="eventForm" class="fields"><label>事项<input name="title" placeholder="例如 项目申请截止" required></label><label>日期<input name="date" type="date" required></label><label>关联学校与项目<select id="calendarProject" name="project"><option value="">个人事项</option></select></label><div class="wide"><button class="primary">添加日期</button></div></form></div><div class="panel"><div class="row"><button class="secondary" id="prev">←</button><h3 id="month"></h3><button class="secondary" id="next">→</button></div><div id="calendarGrid" class="calendar"></div><div id="eventList"></div></div></section>
+<section id="chat" class="section"><div class="eyebrow">YOUR ASSISTANT</div><h2>申请对话</h2>
+<p>可以比较全部申请，也可以点选一个项目追问。</p>
+<div id="targets"></div><button class="secondary" data-go="search">＋ 搜索候选项目</button>
+<p id="summaryStatus" role="status"></p>
+<div class="panel"><label><input type="checkbox" id="experience"> 附带科研和实习摘要</label>
+<p class="hint">核查、任务查询及状态更新使用工作台的数据。创建或调整计划前会给出确认操作。</p><button class="secondary" id="recommend" type="button">根据我的背景推荐项目</button><div id="chatlog"  class="chatlog"></div><form id="chatForm" class="inline"><input name="message" maxlength="1500" placeholder="我还缺哪些材料？" required><button class="primary">发送</button></form></div></section>
+<section id="search" class="section">
+<h2>硕士项目搜索</h2><div class="fields"><label>入学季<input id="cycle" value="2027 Fall" maxlength="40"></label></div>
+<p>收藏后核查官网并结合档案进行评估。确认加入正式计划后，才生成材料与日期。</p>
+<div class="panel">
+<h3>已收录项目与硕士方向</h3><p>先收藏候选项目，再核对官方要求。</p><p id="planStatus" class="hint" role="status"></p><p class="hint">学校官网项目与历史授位方向分别标记。历史记录可用来找方向，申请前请核实是否开放招生。</p>
+<label>按学校、专业或学位筛选<input id="catalogFilter" placeholder="例如 UIUC、Robotics 或 MEng"></label>
+<p id="catalogStatus" class="hint" role="status"></p>
+<div id="catalogResults"></div>
+</div>
+<p>按专业、学校或入学季检索。结果是候选网页，申请要求和日期请以官网为准。</p>
+<form id="programSearch" class="panel">
+<label>搜索关键词<input name="query" maxlength="300" placeholder="Biomedical Engineering MS Fall 2027 admissions" required></label>
+<p><label>学校域名（可选）<input name="domains" maxlength="300" placeholder="例如 duke.edu umich.edu"></label></p>
+<p class="hint">留空时搜索已收录的美国、香港与新加坡院校。也可填写官网域名，例如 duke.edu、hku.hk 或 nus.edu.sg。</p>
+<button type="submit" class="primary">搜索官网</button>
+</form>
+<div id="workspaceProjects" class="panel"></div><p id="searchStatus" role="status" class="hint"></p>
+<div id="searchResults"></div>
+</section>
+<section id="advice" class="section"><div class="eyebrow">APPLICATION PROJECTS</div><h2>我的项目</h2><div id="projectCards"></div><div class="panel"><div class="row"><h3>横向比较</h3><button type="button" class="secondary" data-go="form">填写课程兴趣／上传成绩单</button></div><form id="compareForm"><div id="compareChoices"></div><button class="primary">比较已核查的项目</button></form><div id="compareView" style="overflow:auto"></div></div><p>保存你和团队整理的建议，方便后续查看。</p><div class="notice">在这里记下申请策略、官网链接和需要核实的问题。</div><div class="panel"><form id="noteForm"><label>添加记录<textarea name="text" placeholder="项目名称、建议或来源链接" required></textarea></label><p><button class="primary">保存记录</button></p></form><div id="notes"></div></div></section>
+<section id="contact" class="section"><div class="eyebrow">CONTACT</div><h2>我的空间</h2><div class="panel"><p>此空间与当前浏览器绑定。共用电脑时请分别使用不同的浏览器用户配置。清除站点数据会失去本机空间的访问凭据。</p></div></section>
+</div></main></div><script>
+const key='mscompass___DEVICE_ID__';if(!localStorage.getItem(key)&&localStorage.mscompass_v1){localStorage.setItem(key,localStorage.mscompass_v1);localStorage.removeItem('mscompass_v1')}let state;try{state=JSON.parse(localStorage.getItem(key))||{}}catch(e){state={}};state.profile=state.profile||{};state.tasks=state.tasks||[];state.events=state.events||[];state.messages=state.messages||[];state.notes=state.notes||[];function save(){
+    let legacy={};
+    try{legacy=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+    localStorage.setItem(key,JSON.stringify({...legacy,messages:state.messages,notes:state.notes}));
+}const escapeText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function go(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);render();if(id==='materials')loadMaterials();if(window.Workspace)Workspace.open(id)}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));const names={timezone:'申请时区',college:'本科院校',scale:'绩点满分',toefl:'TOEFL',ielts:'IELTS',gre:'GRE',name:'姓名',major:'本科专业',gpa:'绩点',language:'语言成绩',cv:'简历 CV',ps:'个人陈述 PS',recommendations:'推荐信',research:'科研经历',internships:'实习经历',goals:'申请目标与诉求'};const form=document.querySelector('#profileForm');const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Shanghai';
+state.profile.timezone ||= localZone;
+const zones=new Set([state.profile.timezone,'Asia/Shanghai','Asia/Hong_Kong','America/Chicago','America/New_York','America/Los_Angeles','UTC',...(Intl.supportedValuesOf?.('timeZone')||[])]);
+for(const z of zones) form.elements.timezone.add(new Option(z==='Asia/Shanghai'?'北京时间 · Asia/Shanghai':z,z));
+function renderProfile(){if(window.Workspace)Workspace.renderProfile()}
+function renderTasks(){if(window.Workspace)Workspace.renderTasks()}
+let current=new Date();current.setDate(1);
+document.querySelector('#prev').onclick=()=>{current.setMonth(current.getMonth()-1);renderCalendar()};
+document.querySelector('#next').onclick=()=>{current.setMonth(current.getMonth()+1);renderCalendar()};
+function renderCalendar(){if(window.Workspace)Workspace.renderCalendar()}
+const $=id=>document.getElementById(id);
+state.goals ||= [];
+const programFor=g=>catalogPrograms.find(p=>p.program_id===g.program_id);
+function cleanAnswer(text){
+    return String(text).replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*|__|`/g,'').replace(/^\s*[-*]\s+/gm,'• ').replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'$1 $2');
+}
+function write(el,text){
+    el.replaceChildren();
+    for(const part of cleanAnswer(text).split(/(https?:\/\/[^\s<>，。；）】]+)/g)){
+        if(/^https?:\/\//.test(part)){
+            try{
+                const a=document.createElement('a');
+                a.href=new URL(part).href;a.target='_blank';a.rel='noopener noreferrer';
+                a.textContent=new URL(part).hostname;el.append(a);
+            }catch{el.append(part)}
+        }else el.append(part);
+    }
+}
+function friendly(msg){
+    return /密钥|API|Tavily|DeepSeek|JSON|start.ps1/i.test(msg)?'在线服务暂不可用，请联系本机管理员检查连接和服务额度。':msg;
+}
+async function postLocal(path,body){
+    const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.headers.get('Content-Type')?.includes('application/json')) throw new Error('连接已中断，请刷新页面。');
+    const data=await r.json();
+    if(!r.ok) throw new Error(friendly(data.error));
+    return data;
+}
+function showGoals(){if(window.Workspace)Workspace.renderChatProjects()}
+function addGoal(project,term){return Workspace.shortlist(project.program_id,term)}
+$('recommend').onclick=()=>{$('chatForm').elements.message.value='根据我的背景推荐项目';$('chatForm').requestSubmit()};
+function renderChat(){
+    const log=$('chatlog');log.replaceChildren();
+    function bubble(text,role){
+        const el=document.createElement('div');el.className='bubble '+role;el.style.whiteSpace='pre-wrap';
+        if(role==='assistant')write(el,text);else el.textContent=text;
+        log.append(el);
+    }
+    for(const m of state.messages){
+        if(typeof m==='string')bubble(m,'user');
+        else{bubble(m.program+' · '+m.question,'user');bubble(m.answer,'assistant');
+            for(const id of m.ids||[]){
+                const p=catalogPrograms.find(x=>x.program_id===id);
+                if(!p)continue;
+                const b=document.createElement('button');b.className='secondary';b.textContent='收藏 · '+p.name;
+                b.onclick=()=>addGoal(p,p.term);log.append(b);
+            }
+        }
+    }
+    log.scrollTop=log.scrollHeight;
+}
+$('review').onclick=async function(){
+    this.disabled=true;$('feedback').textContent='正在逐段阅读…';
+    try{
+        const data=await postLocal('review',{kind:$('kind').value,text:$('draft').value,targets:state.goals.map(g=>g.name)});
+        write($('feedback'),data.answer+'\n写作参考 '+data.source);
+    }catch(e){$('feedback').textContent=e.message}
+    finally{this.disabled=false}
+};
+document.querySelector('#noteForm').onsubmit=e=>{e.preventDefault();let text=e.target.elements["text"].value.trim();if(text){state.notes.push(text);save();e.target.reset();render()}};function renderNotes(){document.querySelector('#notes').innerHTML=state.notes.map((n,i)=>`<div class="task"><span style="white-space:pre-wrap">${escapeText(n)}</span><button class="remove" data-note="${i}">删除</button></div>`).join('');document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{state.notes.splice(b.dataset.note,1);save();render()})}function render(){renderProfile();renderTasks();renderCalendar();renderChat();renderNotes()}render();
+const searchForm = document.querySelector('#programSearch');
+const searchStatus = document.querySelector('#searchStatus');
+const searchResults = document.querySelector('#searchResults');
+searchForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = searchForm.querySelector('button');
+    submit.disabled = true;
+    searchStatus.textContent = '正在搜索学校官网…';
+    searchResults.replaceChildren();
+    try {
+        const response = await fetch('/api/program-search', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                query: searchForm.elements.query.value,
+                domains: searchForm.elements.domains.value,
+            }),
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error);
+        searchStatus.textContent = payload.results.length
+            ? '找到 ' + payload.results.length + ' 条待核实的网页'
+            : '没有找到候选网页。可以调整关键词或学校域名再试。';
+        for (const item of payload.results) {
+            const url = new URL(item.url);
+            if (url.protocol !== 'https:') continue;
+            const card = document.createElement('div');
+            card.className = 'panel';
+            const link = document.createElement('a');
+            link.href = url.href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = item.title || url.hostname;
+            const summary = document.createElement('p');
+            summary.textContent = item.snippet || url.hostname;
+            const collect = document.createElement('button');collect.type='button';collect.className='secondary';collect.textContent='收藏官网线索';
+            collect.onclick=()=>Workspace.shortlistUrl(item.url,item.title||url.hostname,cycle.value.trim());
+            card.append(link, summary, collect);
+            searchResults.append(card);
+        }
+    } catch (error) {
+        searchStatus.textContent = error.message;
+    } finally {
+        submit.disabled = false;
+    }
+});
+const catalogFilter = document.querySelector('#catalogFilter');
+const catalogResults = document.querySelector('#catalogResults');
+const catalogStatus = document.querySelector('#catalogStatus');
+
+
+function renderCatalog() {
+    const terms = catalogFilter.value.trim().toLowerCase().split(/\s+/);
+    const matches = catalogPrograms.filter(program => {
+        if(!program.deadline&&!terms.some(Boolean))return false;
+        const text = [program.university, program.field, program.degree, program.program_id].join(' ').toLowerCase();
+        return terms.every(term => text.includes(term));
+    });
+    catalogStatus.textContent = '当前显示 '+matches.length+' 条 · 全目录 '+catalogPrograms.length+' 条，其中 '+
+        catalogPrograms.filter(program=>program.team_review).length+' 条附官网来源或条件摘录。默认显示有本季日期的项目。';
+    catalogResults.replaceChildren();
+    const groups = new Map();
+    for (const program of matches) {
+        if (!groups.has(program.university)) groups.set(program.university, []);
+        groups.get(program.university).push(program);
+    }
+    for (const [university, programs] of groups) {
+        const details = document.createElement('details');
+        details.open = terms.some(Boolean);
+        const heading = document.createElement('summary');
+        heading.textContent = university + ' · ' + programs.length + ' 条';
+        heading.style.marginTop = '16px';
+        const entries = document.createElement('ul');
+        for (const program of programs) {
+            const entry = document.createElement('li');
+            entry.className = 'catalog-entry';
+            const link = document.createElement('a');
+            link.href = program.program_url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            const historical = program.verification === 'ipeds_completions';
+            link.textContent = (historical ? '历史硕士方向' : program.degree) + ' · ' + program.field;
+            const a=program.audit||{};
+            const status = historical?'仅有历史授位记录':(program.deadline?'2027 秋 · '+program.deadline:a.annual?'常年参考 '+a.annual:'未确认本季日期')+' '+(a.note||'');
+            entry.append(link, document.createTextNode(' · ' + status));
+            const add = document.createElement('button');
+            add.type = 'button';
+            add.className = 'secondary';
+            add.textContent = '收藏并核查';
+            if(a.source){
+                const src=document.createElement('a');src.href=a.source;src.target='_blank';src.rel='noopener';src.textContent=' 日期依据 ↗';entry.append(src);
+            }
+            if(a.criteria?.length){
+                const info=document.createElement('details'),title=document.createElement('summary');title.textContent='查看条件摘录（自动整理，请核对适用范围）';info.append(title);
+                for(const c of a.criteria){
+                    const line=document.createElement('p'),src=document.createElement('a');src.href=c.url;src.target='_blank';src.rel='noopener';src.textContent=' 原文 ↗';line.append(c.summary,src);info.append(line);
+                }
+                entry.append(info);
+            }
+            if(!historical){
+                add.onclick=()=>addGoal(program,cycle.value.trim());
+                entry.append(add);
+            }
+            entries.append(entry);
+        }
+        details.append(heading, entries);
+        catalogResults.append(details);
+    }
+}
+
+catalogFilter.addEventListener('input', renderCatalog);
+fetch('/api/program-catalog').then(response => {
+    if (!response.ok) throw new Error();
+    return response.json();
+}).then(payload => {
+    catalogPrograms = payload.programs;renderChat();
+    if(!state.migratedGoals){
+        for(const p of catalogPrograms){
+            if(p.verification==='ipeds_completions') continue;
+            const old=state.tasks.some(t=>t.key?.startsWith(p.program_id+':task:'))||state.events.some(e=>e.key?.startsWith(p.program_id+':deadline:'));
+            if(old && !state.goals.some(g=>g.program_id===p.program_id))
+                state.goals.push({program_id:p.program_id,name:p.name,url:p.program_url,term:p.term||'2027 Fall',status:'已从原有计划恢复，可更新官网资料。'});
+        }
+        state.migratedGoals=true;save();
+    }
+    if(state.target){
+        const previous=programFor(state.target);
+        if(previous && !state.goals.some(g=>g.program_id===previous.program_id) && previous.verification!=='ipeds_completions'){
+            state.goals.push({...state.target,term:state.target.term||previous.term||'2027 Fall',name:previous.name,url:previous.program_url});
+        }
+        delete state.target;save();
+    }
+    renderCatalog();
+    window.dispatchEvent(new Event('compass-catalog-ready'));
+}).catch(() => {
+    catalogStatus.textContent = '项目库加载失败，请刷新后重试。';
+});
+const materialForm = document.querySelector('#materialForm');
+const materialList = document.querySelector('#materialList');
+const materialStatus = document.querySelector('#materialStatus');
+const categoryNames = Object.fromEntries(
+    Array.from(materialForm.elements.category.options, option => [option.value, option.text])
+);
+
+async function materialRequest(url, options) {
+    const response = await fetch(url, options);
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || '操作失败。');
+    return payload;
+}
+
+async function loadMaterials() {
+    try {
+        const {materials} = await materialRequest('/api/materials');
+        materialList.replaceChildren();
+        if (!materials.length) materialList.textContent = '尚未上传材料。';
+        for (const item of materials) {
+            const row = document.createElement('div');
+            row.className = 'task';
+            const label = document.createElement('span');
+            label.className = 'material-name';
+            label.textContent = (categoryNames[item.category] || '其他材料') + ' · ' + item.filename;
+            const url = '/api/materials/' + item.id;
+            const download = document.createElement('a');
+            download.href = url;
+            download.textContent = '下载';
+            const remove = document.createElement('button');
+            remove.className = 'remove';
+            remove.textContent = '删除';
+            remove.onclick = async () => {
+                if (!window.confirm('删除「' + item.filename + '」？')) return;
+                remove.disabled = true;
+                try {
+                    await materialRequest(url, {method:'DELETE', headers:{'X-Material-Action':'delete'}});
+                    await loadMaterials();
+                } catch (error) {
+                    materialStatus.textContent = error.message;
+                    remove.disabled = false;
+                }
+            };
+            row.append(label, download);
+            if(['cv','ps'].includes(item.category)){
+                const edit=document.createElement('button');edit.className='secondary';edit.textContent='载入修改';
+                edit.onclick=async()=>{
+                    try{
+                        const data=await postLocal('read-draft',{id:item.id});
+                        $('kind').value=item.category.toUpperCase();$('draft').value=data.text;
+                        $('draft').focus();$('feedback').textContent='请核对正文并移除个人信息。';
+                    }catch(e){materialStatus.textContent=e.message}
+                };
+                row.append(edit);
+            }
+            if(item.category==='transcript'){
+                const extract=document.createElement('button');extract.type='button';extract.className='secondary';extract.textContent='提取课程';
+                extract.onclick=()=>Workspace.extractCourses(item.id);
+                row.append(extract);
+            }
+            row.append(remove);
+            materialList.append(row);
+        }
+    } catch (error) {
+        materialList.textContent = '材料列表读取失败，请重新打开此页面。';
+    }
+}
+
+materialForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const file = materialForm.elements.file.files[0];
+    if (!file || file.size === 0 || file.size > 10 * 1024 * 1024) {
+        materialStatus.textContent = '请选择大于 0 且不超过 10 MB 的文件。';
+        return;
+    }
+    const button = materialForm.querySelector('button');
+    button.disabled = true;
+    materialStatus.textContent = '正在保存…';
+    try {
+        await materialRequest('/api/materials', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/octet-stream',
+                'X-Filename': encodeURIComponent(file.name),
+                'X-Material-Type': materialForm.elements.category.value,
+            },
+            body: file,
+        });
+        materialForm.elements.file.value = '';
+        materialStatus.textContent = '材料已保存。';
+        await loadMaterials();
+    } catch (error) {
+        materialStatus.textContent = '保存失败。' + error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+</script><script src="/workspace.js"></script></body></html>

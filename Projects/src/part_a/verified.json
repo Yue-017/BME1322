@@ -1,0 +1,1740 @@
+{
+  "stanford_ee_ms_fall_2027": {
+    "date": "2026-12-01",
+    "annual": "",
+    "source": "https://ee.stanford.edu/admissions/ms",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://ee.stanford.edu/admissions/ms/faq",
+        "excerpt": "Applicants do not need to meet any minimum grade point average (GPA) to secure admission",
+        "summary": "无最低GPA要求；作为参考，成功申请者本科累计GPA通常位于班级前列，且录取综合评估"
+      },
+      {
+        "url": "https://ee.stanford.edu/admissions/ms/faq",
+        "excerpt": "applicants who meet the minimum degree requirements with a strong technical background in engineering, physical sciences, or mathematics are welcome to apply",
+        "summary": "需满足最低学位要求，并具备工程、物理科学或数学方面的扎实技术背景；不强制要求电气工程本科学位"
+      },
+      {
+        "url": "https://ee.stanford.edu/admissions/ms/faq",
+        "excerpt": "Are specific prerequisite courses required for admission?** No;",
+        "summary": "无特定先修课程要求；建议查阅EE研究生手册和课程目录以评估目标课程所需先修知识"
+      },
+      {
+        "url": "https://ee.stanford.edu/admissions/ms/faq",
+        "excerpt": "All applicants to the MS program must follow the same application procedure as new applicants.",
+        "summary": "所有MS申请者须按新申请者相同流程申请；其他院校学分不可转入斯坦福MS学位"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://ee.stanford.edu/admissions/ms",
+    "name": "Stanford University · MS in Electrical Engineering",
+    "pages": 5,
+    "candidate": "2026-12-01"
+  },
+  "stanford_me_ms_fall_2027": {
+    "date": "2026-12-01",
+    "annual": "",
+    "source": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program/masters-admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program/masters-admissions",
+        "excerpt": "Have earned, or be in the process of earning, a Bachelor of Science degree in engineering, physics, or a comparable science program.",
+        "summary": "须已取得或正在取得工程、物理或同等理科方向的学士学位；已有机械工程或密切相关领域硕士或同等国际学位者不可申请MSME。"
+      },
+      {
+        "url": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program/masters-admissions",
+        "excerpt": "Have earned, or be in the process of earning, a Bachelor of Science degree in engineering, physics, or a comparable science program.",
+        "summary": "申请人须已取得或正在取得工程、物理或同等科学专业的理学学士学位（B.S.）。"
+      },
+      {
+        "url": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program/masters-admissions",
+        "excerpt": "Official English Proficiency Test results (if applicable)",
+        "summary": "如适用，须提交官方英语能力测试成绩；TOEFL考试须在申请截止日期前18个月内参加。"
+      },
+      {
+        "url": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program/masters-admissions",
+        "excerpt": "The GRE will not be accepted for applications received through January 2027.",
+        "summary": "截至2027年1月收到的申请不接受GRE成绩；请勿提交或在申请中提及GRE分数。"
+      },
+      {
+        "url": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program/masters-admissions",
+        "excerpt": "Three letters of recommendation are required — one letter must come from an academic source, although we prefer at least two.",
+        "summary": "须提交3封推荐信，其中至少1封须来自学术来源（最好至少2封学术推荐）。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://me.stanford.edu/academics-admissions/graduate-programs/masters-program",
+    "name": "Stanford University · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "2026-12-01"
+  },
+  "berkeley_eecs_meng_fall_2027": {
+    "date": "2027-01-06",
+    "annual": "",
+    "source": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+        "excerpt": "GPA: 3.0 min requirement. Avg admittee: 3.7",
+        "summary": "最低GPA 3.0，录取者平均GPA为3.7。"
+      },
+      {
+        "url": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+        "excerpt": "TOEFL: See the Graduate Division’s Admissions Requirements for more details on Evidence of English Language Proficiency .",
+        "summary": "需满足研究生院英语能力证明要求，TOEFL等考试按研究生院规定。"
+      },
+      {
+        "url": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+        "excerpt": "Strong technical background equivalent to a computer science bachelor’s degree, including experience in programming, algorithms, data structures, computer systems, artificial intelligence, and theory at or above the undergraduate level.",
+        "summary": "需具备相当于计算机科学学士的强技术背景，涵盖编程、算法、数据结构、计算机系统、人工智能和理论等本科及以上水平经验。"
+      },
+      {
+        "url": "https://grad.berkeley.edu/program/electrical-engineering-computer-sciences-meng",
+        "excerpt": "GRE Requirements No",
+        "summary": "GRE不作为申请要求。"
+      },
+      {
+        "url": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+        "excerpt": "Interested applicants must submit an official application through the UC Berkeley Graduate Division website .",
+        "summary": "需通过UC Berkeley研究生院官网提交正式申请。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://eecs.berkeley.edu/academics/graduate/industry-programs/meng/",
+    "name": "University of California, Berkeley · MEng in Electrical Engineering and Computer Sciences",
+    "pages": 6,
+    "candidate": "2027-01-06"
+  },
+  "berkeley_me_meng_fall_2027": {
+    "date": "2027-01-06",
+    "annual": "",
+    "source": "https://me.berkeley.edu/3908",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://me.berkeley.edu/graduate/meng/",
+        "excerpt": "Strong technical background equivalent to an engineering bachelor’s degree.",
+        "summary": "需具备相当于工程学士学位的强技术背景。"
+      },
+      {
+        "url": "https://me.berkeley.edu/3908",
+        "excerpt": "GRE scores are not required for Fall 2027 admissions.",
+        "summary": "2027秋季入学不要求GRE成绩。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://me.berkeley.edu/graduate/meng/",
+    "name": "University of California, Berkeley · MEng in Mechanical Engineering",
+    "pages": 5,
+    "candidate": "2027-01-06"
+  },
+  "gatech_robotics_ms_fall_2027": {
+    "date": "2027-02-01",
+    "annual": "",
+    "source": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=5171155d-9683-f390-46cc-79b84dfcf333",
+    "note": "仅 ECE 主院系",
+    "criteria": [
+      {
+        "url": "https://robotics.gatech.edu/roboticsMS",
+        "excerpt": "the program generally requires a minimum GPA of 3.3",
+        "summary": "申请一般要求最低GPA 3.3，各参与学院可能有自己的录取标准。"
+      },
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=5171155d-9683-f390-46cc-79b84dfcf333",
+        "excerpt": "Three letters of recommendation.",
+        "summary": "需提交三封推荐信。"
+      },
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=5171155d-9683-f390-46cc-79b84dfcf333",
+        "excerpt": "Statement of purpose (1,000 word maximum).",
+        "summary": "需提交个人陈述，最多1,000词。"
+      },
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=5171155d-9683-f390-46cc-79b84dfcf333",
+        "excerpt": "Transcript (unofficial or official) for eligible degrees.",
+        "summary": "需提交符合条件学位的成绩单，可先交非官方成绩单，录取后需官方成绩单。"
+      },
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=5171155d-9683-f390-46cc-79b84dfcf333",
+        "excerpt": "GRE General Test GMATNot Required",
+        "summary": "GRE General Test和GMAT不要求提交。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://catalog.gatech.edu/programs/robotics-ms/",
+    "name": "Georgia Institute of Technology · MS in Robotics",
+    "pages": 6,
+    "candidate": "2027-02-01"
+  },
+  "gatech_ece_ms_fall_2027": {
+    "date": "2026-12-16",
+    "annual": "",
+    "source": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=b9c471fc-5084-0e9d-491a-07ba52522650",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=b9c471fc-5084-0e9d-491a-07ba52522650",
+        "excerpt": "Three letters of recommendation.",
+        "summary": "需提交三封推荐信。"
+      },
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=b9c471fc-5084-0e9d-491a-07ba52522650",
+        "excerpt": "Statement of purpose (1,000 word maximum).",
+        "summary": "需提交目的陈述，最多1000词。"
+      },
+      {
+        "url": "https://gradapp.gatech.edu/portal/program-info?cmd=view-program&program=b9c471fc-5084-0e9d-491a-07ba52522650",
+        "excerpt": "Transcript (unofficial or official) for eligible degrees.",
+        "summary": "需提交符合资格学位的成绩单，可非官方；官方成绩单仅录取后要求。"
+      },
+      {
+        "url": "https://www.ece.gatech.edu/future-students/graduate",
+        "excerpt": "GRE scores are no longer required. GRE scores will be considered if submitted, but are not necessary.",
+        "summary": "GRE不要求，提交则会考虑但非必需。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://ece.gatech.edu/graduate/masters-degrees",
+    "name": "Georgia Institute of Technology · MS in Electrical and Computer Engineering",
+    "pages": 5,
+    "candidate": "2026-12-16"
+  },
+  "gatech_me_msme_fall_2027": {
+    "date": "",
+    "annual": "03-02",
+    "source": "https://pe.gatech.edu/degrees/mechanical-engineering",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://pe.gatech.edu/degrees/mechanical-engineering",
+        "excerpt": "English Proficiency (International Students Only).",
+        "summary": "国际申请者须提交英语能力证明（通常为TOEFL成绩，最低分数见国际学生页面）。"
+      },
+      {
+        "url": "https://pe.gatech.edu/degrees/mechanical-engineering",
+        "excerpt": "References. You will initiate the process through the online application by entering the name and email addresses of three references.",
+        "summary": "需提交三封推荐信，申请时填写三位推荐人的姓名和邮箱。"
+      },
+      {
+        "url": "https://pe.gatech.edu/degrees/mechanical-engineering",
+        "excerpt": "Applicants must complete the GRE and provide official scores to Georgia Tech.",
+        "summary": "申请者须完成GRE并向Georgia Tech提交官方成绩。"
+      },
+      {
+        "url": "https://pe.gatech.edu/degrees/mechanical-engineering",
+        "excerpt": "Personal Statements. Describe your specific career goals and objectives, the decision to pursue an advanced degree, and other information that may be useful to the admissions committee.",
+        "summary": "需提交个人陈述，说明职业目标、攻读高级学位的决定及对招生委员会有用的其他信息。"
+      },
+      {
+        "url": "https://pe.gatech.edu/degrees/mechanical-engineering",
+        "excerpt": "Official transcripts from each institution attended.",
+        "summary": "需提交所就读每所院校的官方成绩单；非英文成绩单须附认证翻译。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://catalog.gatech.edu/programs/mechanical-engineering-ms/",
+    "name": "Georgia Institute of Technology · MSME in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "03-02"
+  },
+  "purdue_ece_msece_fall_2027": {
+    "date": "",
+    "annual": "04-01",
+    "source": "https://www.opp.purdue.edu/ECE/Academics/Graduates/Admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.opp.purdue.edu/ECE/Academics/Graduates/Admissions",
+        "excerpt": "The GRE is optional for all applicants.",
+        "summary": "GRE：所有申请者可选提交；低GPA或院校背景陌生者建议提交。"
+      },
+      {
+        "url": "https://www.opp.purdue.edu/ECE/Academics/Graduates/Admissions",
+        "excerpt": "ECE requires one of the following writing scores for admission: - TOEFL: 22 or higher for tests taken prior January 21, 2026 OR 4.5 or higher for tests taken on or after January 21, 2026. - IELTS: 6 or higher",
+        "summary": "语言：国际申请者需TOEFL或IELTS并满足ECE写作分数要求。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://engineering.purdue.edu/ECE/Academics/Graduates/Admissions/MASTERS",
+    "name": "Purdue University · MSECE in Electrical and Computer Engineering",
+    "pages": 6,
+    "candidate": "MM-DD"
+  },
+  "purdue_me_msme_fall_2027": {
+    "date": "",
+    "annual": "12-01 科研 / 03-30 授课",
+    "source": "https://engineering.purdue.edu/ME/Graduate/Prospective/ApplicationRequirementsOnCampus",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://engineering.purdue.edu/ME/Graduate/Prospective/ApplicationRequirementsOnCampus",
+        "excerpt": "The minimum recommended GPA to apply is 3.2 out of 4.0.",
+        "summary": "建议申请最低GPA为4.0制3.2。"
+      },
+      {
+        "url": "https://engineering.purdue.edu/ME/Graduate/Prospective/ApplicationRequirementsOnCampus",
+        "excerpt": "**GRE General Test Scores** (optional)",
+        "summary": "GRE普通考试成绩为可选；不熟知的院校申请者建议提交。"
+      },
+      {
+        "url": "https://engineering.purdue.edu/ME/Graduate/Prospective/ApplicationRequirementsOnCampus",
+        "excerpt": "Cannot be more than two years old. Must meet with each sectional and overall minimum requirements. My Best Scores are not accepted.",
+        "summary": "非英语国家国际申请者需提交两年内有效的TOEFL/IELTS/Duolingo成绩，达到各部分及总分最低要求，不接受My Best Scores。"
+      },
+      {
+        "url": "https://engineering.purdue.edu/ME/Graduate/Prospective/ApplicationRequirementsOnCampus",
+        "excerpt": "You are expected to complete Calculus 1, 2, 3, Differential Equations, Linear Algebra, Physics 1 and 2.",
+        "summary": "需具备工程或科学本科学位，并完成微积分1-3、微分方程、线性代数和物理1-2。"
+      },
+      {
+        "url": "https://engineering.purdue.edu/ME/Graduate/Prospective/ApplicationRequirementsOnCampus",
+        "excerpt": "Academic Statement of Purpose",
+        "summary": "申请需提交学术目的陈述、成绩单、简历和三封推荐信等材料。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://engineering.purdue.edu/ME/graduate/prospective/degreesoffered",
+    "name": "Purdue University · MSME in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "12-01"
+  },
+  "uiuc_ece_ms_fall_2027": {
+    "date": "",
+    "annual": "01-15",
+    "source": "https://ece.illinois.edu/admissions/graduate/ms-degree-information",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://catalog.illinois.edu/graduate/engineering/electrical-computer-engineering-ms",
+        "excerpt": "A minimum grade point average of 3.00 (A = 4.00) for the last two years of undergraduate study is required.",
+        "summary": "本科最后两年最低GPA 3.00（A=4.00）；通常低于3.50较少录取"
+      },
+      {
+        "url": "https://ece.illinois.edu/admissions/graduate/admissions-requirements-and-process",
+        "excerpt": "minimum TOEFL score of 96 (iBT) 5.0 (for scores dated after 1/20/2026) ; or minimum International English Language Testing System (IELTS) academic exam scores of 6.5 overall and 6.0 in all subsections.",
+        "summary": "非英语母语者需TOEFL iBT 96或IELTS 6.5且各单项6.0；在英语国家大学学习至少两年可申请豁免"
+      },
+      {
+        "url": "https://catalog.illinois.edu/graduate/engineering/electrical-computer-engineering-ms",
+        "excerpt": "Applicants must have completed an electrical engineering curriculum or a computer engineering curriculum substantially equivalent to those of the University of Illinois at Urbana-Champaign.",
+        "summary": "须完成与UIUC实质等同的电气或计算机工程本科课程；物理、数学、计算机科学等背景可按必要背景评估"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://ece.illinois.edu/admissions/graduate/ms-degree-information",
+    "name": "University of Illinois Urbana-Champaign · MS in Electrical and Computer Engineering",
+    "pages": 6,
+    "candidate": "01-15"
+  },
+  "uiuc_ece_meng_fall_2027": {
+    "date": "2027-05-01",
+    "annual": "",
+    "source": "https://ece.illinois.edu/admissions/graduate/meng-degree",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://ece.illinois.edu/admissions/graduate/meng-degree",
+        "excerpt": "Minimum 3.0 GPA (4.0 scale) from an accredited institution.",
+        "summary": "需获得认证机构至少3.0 GPA（4.0制）。"
+      },
+      {
+        "url": "https://ece.illinois.edu/admissions/graduate/meng-degree",
+        "excerpt": "GRE scores are not required, but preferred. Submit if available.",
+        "summary": "GRE成绩非必需但建议提交（如有）。"
+      },
+      {
+        "url": "https://ece.illinois.edu/admissions/graduate/meng-degree",
+        "excerpt": "TOEFL/IELTS scores (international students only)",
+        "summary": "国际学生需提交托福或雅思成绩。"
+      },
+      {
+        "url": "https://catalog.illinois.edu/graduate/engineering/electrical-computer-engineering-meng",
+        "excerpt": "Applicants must have completed an electrical engineering curriculum or a computer engineering curriculum substantially equivalent to those of the University of Illinois at Urbana-Champaign.",
+        "summary": "需完成与UIUC相当的电气或计算机工程课程；物理、数学、计算机科学背景者需具备必要基础。"
+      },
+      {
+        "url": "https://ece.illinois.edu/admissions/graduate/meng-degree",
+        "excerpt": "Official transcripts from all colleges/universities attended.",
+        "summary": "需提交所有就读院校的官方成绩单、3封推荐信、1-2页目的陈述、简历/履历。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://ece.illinois.edu/admissions/graduate/meng-degree",
+    "name": "University of Illinois Urbana-Champaign · MEng in Electrical and Computer Engineering (on-campus)",
+    "pages": 5,
+    "candidate": "2027-05-01"
+  },
+  "uiuc_robotics_meng_fall_2027": {
+    "date": "",
+    "annual": "05-01",
+    "source": "https://autonomy.illinois.edu/meng/admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://autonomy.illinois.edu/meng/admissions",
+        "excerpt": "applicants must have at least a 3.0 or higher GPA in their last two years of undergraduate study.",
+        "summary": "本科最后两年GPA不低于3.0"
+      },
+      {
+        "url": "https://autonomy.illinois.edu/meng/admissions",
+        "excerpt": "The GRE is optional.",
+        "summary": "GRE可选，非必需"
+      },
+      {
+        "url": "https://autonomy.illinois.edu/meng/admissions",
+        "excerpt": "International students whose native language is not English must submit TOEFL or IELTS Exam Scores.",
+        "summary": "母语非英语的国际申请人须提交TOEFL或IELTS成绩；成绩须晚于入学首日两年内"
+      },
+      {
+        "url": "https://autonomy.illinois.edu/meng/admissions",
+        "excerpt": "Applicants must hold either a bachelor’s or master’s degree in natural sciences or engineering.",
+        "summary": "须持有自然科学或工程领域的学士或硕士学位"
+      },
+      {
+        "url": "https://autonomy.illinois.edu/meng/admissions",
+        "excerpt": "Submit of 3 Letters of Recommendation.",
+        "summary": "提交3封推荐信"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://catalog.illinois.edu/graduate/engineering/engineering-meng/autonomy-robotics/",
+    "name": "University of Illinois Urbana-Champaign · MEng in Engineering — Autonomy and Robotics",
+    "pages": 4,
+    "candidate": "2027-05-01"
+  },
+  "uiuc_me_ms_fall_2027": {
+    "date": "",
+    "annual": "12-01",
+    "source": "https://mechse.illinois.edu/graduate/MS-PhD-requirements",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms",
+        "excerpt": "A minimum grade point average of 3.25 (A = 4.00) for the last two years of undergraduate study is required, and a minimum grade point average of 3.50 (A = 4.00) is required for any previous graduate work completed.",
+        "summary": "本科最后两年最低GPA 3.25/4.0；如有研究生学习经历，最低GPA 3.50/4.0。"
+      },
+      {
+        "url": "https://catalog.illinois.edu/graduate/engineering/mechanical-engineering-ms",
+        "excerpt": "Be a graduate of an institution awarding a baccalaureate degree equivalent to that granted by the University of Illinois at Urbana-Champaign;",
+        "summary": "须毕业于授予相当于UIUC学士学位的院校。"
+      },
+      {
+        "url": "https://mechse.illinois.edu/graduate/MS-PhD-requirements",
+        "excerpt": "Online application with $90 non-refundable application fee Transcripts: If transcripts are not in English, a copy in English and native language should be submitted.",
+        "summary": "提交在线申请及90美元不可退申请费；非英语成绩单须同时提交英语和母语版本。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://mechse.illinois.edu/graduate/MS-PhD-requirements",
+    "name": "University of Illinois Urbana-Champaign · MS in Mechanical Engineering",
+    "pages": 5,
+    "candidate": "12-01"
+  },
+  "uiuc_me_meng_fall_2027": {
+    "date": "2027-05-01",
+    "annual": "",
+    "source": "https://mechse.illinois.edu/graduate/MEngME/apply",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://mechse.illinois.edu/graduate/MEngME/apply",
+        "excerpt": "Minimum undergraduate GPA of 3.0/4.0, or its equivalent is required for consideration.",
+        "summary": "本科最低GPA须达到3.0/4.0或同等水平。"
+      },
+      {
+        "url": "https://mechse.illinois.edu/graduate/MEngME/apply",
+        "excerpt": "Currently, the Department of Mechanical Science and Engineering does not require GRE scores as part of the application process.",
+        "summary": "目前不要求GRE成绩。"
+      },
+      {
+        "url": "https://mechse.illinois.edu/graduate/MEngME/apply",
+        "excerpt": "TOEFL, IELTS or Duolingo scores taken within two years of the proposed first term of graduate study are required of all applicants whose native language is not English.",
+        "summary": "母语非英语者须提交两年内有效的TOEFL、IELTS或Duolingo成绩。"
+      },
+      {
+        "url": "https://mechse.illinois.edu/graduate/MEngME/apply",
+        "excerpt": "Undergraduate degree in Mechanical Engineering, other engineering field, or closely related field.",
+        "summary": "须具有机械工程、其他工程领域或密切相关领域的本科学位。"
+      },
+      {
+        "url": "https://mechse.illinois.edu/graduate/MEngME/apply",
+        "excerpt": "3 letters of recommendation",
+        "summary": "需提交3封推荐信。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://mechse.illinois.edu/graduate/MEngME/apply",
+    "name": "University of Illinois Urbana-Champaign · MEng in Mechanical Engineering",
+    "pages": 5,
+    "candidate": "2027-05-01"
+  },
+  "ucsd_ece_ms_fall_2027": {
+    "date": "2027-01-06",
+    "annual": "",
+    "source": "https://ece.ucsd.edu/node/163",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://ece.ucsd.edu/node/163",
+        "excerpt": "Minimum cumulative GPA of 3.0 (on a 4.0 scale or its equivalent)",
+        "summary": "本科或硕士累计GPA至少3.0（4.0制或同等）"
+      },
+      {
+        "url": "https://ece.ucsd.edu/node/163",
+        "excerpt": "A B.S. and/or M.S. degree in engineering, physical sciences, or mathematics",
+        "summary": "需工程、物理科学或数学领域的学士和/或硕士学位"
+      },
+      {
+        "url": "https://ece.ucsd.edu/node/163",
+        "excerpt": "Three Letters of Recommendation",
+        "summary": "提交三封推荐信"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ece.ucsd.edu/graduate/ms-degree-requirements",
+    "name": "University of California San Diego · MS in Electrical and Computer Engineering",
+    "pages": 6,
+    "candidate": "2027-01-06"
+  },
+  "ucsd_me_ms_fall_2027": {
+    "date": "2027-01-13",
+    "annual": "",
+    "source": "https://www.mae.ucsd.edu/grad/graduate-admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.mae.ucsd.edu/grad/graduate-admissions",
+        "excerpt": "GRE - NOT REQUIRED",
+        "summary": "GRE不要求；可自愿提交，未提交不会被视为不利。"
+      },
+      {
+        "url": "https://www.mae.ucsd.edu/grad/graduate-admissions",
+        "excerpt": "TOEFL internet-based test (iBT) - 4.5 (new) or 85 (previous)",
+        "summary": "非英语母语国际申请者需提交英语成绩：TOEFL iBT新版4.5或旧版85、TOEFL纸笔64、IELTS 7、DET 120或PTE 65；符合豁免条件者可免。"
+      },
+      {
+        "url": "https://www.mae.ucsd.edu/grad/graduate-admissions",
+        "excerpt": "Three Letters of Recommendation from individuals who can attest to the academic or professional competence and depth of the applicant's interest in pursuing graduate study.",
+        "summary": "需提交三封在线推荐信，证明学术或专业能力及攻读研究生的兴趣深度。"
+      },
+      {
+        "url": "https://www.mae.ucsd.edu/grad/graduate-admissions",
+        "excerpt": "A Curriculum Vitae",
+        "summary": "申请材料包括所有高等教育阶段以来的学术记录、Statement of Purpose和CV；材料需在线提交。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://maeweb.ucsd.edu/grad/mae-master-science-program",
+    "name": "University of California San Diego · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "2027-01-13"
+  },
+  "cmu_robotics_ms_fall_2027": {
+    "date": "2026-12-09",
+    "annual": "",
+    "source": "https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply",
+        "excerpt": "GRE scores are optional for the MSR program, but will be reviewed if you choose to include them.",
+        "summary": "GRE 为可选，提交则会被审核。"
+      },
+      {
+        "url": "https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply",
+        "excerpt": "Mathematics: calculus, linear algebra, numerical analysis, probability and statistics",
+        "summary": "需具备微积分、线性代数、数值分析、概率统计等数学基础。"
+      },
+      {
+        "url": "https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply",
+        "excerpt": "Computer Science: programming, data structures, algorithms",
+        "summary": "需具备编程、数据结构、算法等计算机科学基础。"
+      },
+      {
+        "url": "https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply",
+        "excerpt": "Physics and Engineering: mechanics, dynamics, electricity and magnetism, optics",
+        "summary": "需具备力学、动力学、电磁学、光学等物理与工程基础。"
+      },
+      {
+        "url": "https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/how-to-apply",
+        "excerpt": "Only those applications received with the fee will be processed.",
+        "summary": "申请须缴纳申请费，否则不予处理且视为不完整。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ri.cmu.edu/education/graduate/msr/",
+    "name": "Carnegie Mellon University · MS in Robotics",
+    "pages": 5,
+    "candidate": "2026-12-09"
+  },
+  "cmu_me_ms_fall_2027": {
+    "date": "",
+    "annual": "01-05",
+    "source": "https://www.meche.engineering.cmu.edu/education/graduate-programs/admission/index.html",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.meche.engineering.cmu.edu/education/graduate-programs/admission/faq.html",
+        "excerpt": "The minimum required DuoLingo English test score is 105 total.",
+        "summary": "英语语言要求：Duolingo 总分至少 105，并满足各项最低分建议（Literacy 105、Comprehension 115、Production 70、Conversation 95）；托福或雅思也可替代。"
+      },
+      {
+        "url": "https://www.meche.engineering.cmu.edu/education/graduate-programs/admission/faq.html",
+        "excerpt": "You are required to submit your GPA based on the scale used by your university and also on a 4.0 scale.",
+        "summary": "GPA：须同时提交按本校评分体系和 4.0 制换算的 GPA；如本校不按 GPA 计分，可使用 WES iGPA 计算器。"
+      },
+      {
+        "url": "https://www.meche.engineering.cmu.edu/education/graduate-programs/admission/index.html",
+        "excerpt": "All applications must be submitted through our online application system by the application deadline.",
+        "summary": "申请材料：所有申请须在截止日期前通过在线申请系统提交；官方考试成绩和推荐信等补充材料可在截止日期后收到。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://meche.engineering.cmu.edu/education/graduate-programs/masters/masters-meche.html",
+    "name": "Carnegie Mellon University · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "2027-01-05"
+  },
+  "cornell_ece_meng_fall_2027": {
+    "date": "",
+    "annual": "01-17",
+    "source": "https://www.engineering.cornell.edu/ece/meng-electrical-computer-engineering-ithaca/admission-requirements-ithaca-campus",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.engineering.cornell.edu/ece/meng-electrical-computer-engineering-ithaca/admission-requirements-ithaca-campus",
+        "excerpt": "Recommended Minimum GPA 3.5/4.0",
+        "summary": "建议最低GPA为3.5/4.0"
+      },
+      {
+        "url": "https://www.engineering.cornell.edu/ece/meng-electrical-computer-engineering-ithaca/admission-requirements-ithaca-campus",
+        "excerpt": "GRE Not required.",
+        "summary": "GRE成绩不要求提交"
+      },
+      {
+        "url": "https://catalog.cornell.edu/programs/electrical-computer-engineering-meng",
+        "excerpt": "English Language Proficiency Requirement (for international applicants)",
+        "summary": "国际申请人需满足英语语言能力要求"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.duffield.cornell.edu/ece/meng/",
+    "name": "Cornell University · MEng in Electrical and Computer Engineering (Ithaca)",
+    "pages": 6,
+    "candidate": "01-17"
+  },
+  "cornell_me_meng_fall_2027": {
+    "date": "",
+    "annual": "02-01",
+    "source": "https://www.engineering.cornell.edu/mae/meng-admissions-on-campus",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.engineering.cornell.edu/mae/meng-admissions-on-campus",
+        "excerpt": "A typical admit to our program has a GPA 3.6/4.0.",
+        "summary": "典型录取GPA为3.6/4.0；页面未列硬性最低GPA。"
+      },
+      {
+        "url": "https://www.engineering.cornell.edu/mae/meng-admissions-on-campus",
+        "excerpt": "GRE Not required.",
+        "summary": "GRE不要求。"
+      },
+      {
+        "url": "https://www.engineering.cornell.edu/mae/meng-admissions-on-campus",
+        "excerpt": "TOEFL or IELTS exam is required of all international applicants from countries where English is not the official language unless the applicant has studied for at least two years in a country where English is the official language and the la",
+        "summary": "非英语国家国际申请人需TOEFL或IELTS；在英语为官方语言且授课语言为英语的国家学习至少两年可豁免。"
+      },
+      {
+        "url": "https://www.engineering.cornell.edu/mae/meng-admissions-on-campus",
+        "excerpt": "Engineering/STEM degree is required. As an undergraduate, you should have taken at the minimum courses in differential equations, linear algebra, physics sequence.",
+        "summary": "需工程/STEM学位，并至少修过微分方程、线性代数和物理系列课程。"
+      },
+      {
+        "url": "https://www.engineering.cornell.edu/mae/meng-admissions-on-campus",
+        "excerpt": "Three letters of recommendation",
+        "summary": "申请材料包括三封推荐信、Academic Statement of Purpose、Personal Statement、简历/履历及成绩单。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.duffield.cornell.edu/mae/meng/",
+    "name": "Cornell University · MEng in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "02-01"
+  },
+  "umich_bme_fall_2027": {
+    "date": "2027-01-15",
+    "annual": "",
+    "source": "https://bme.umich.edu/academics/graduate/graduate-admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy",
+        "excerpt": "The minimum GPA for consideration in the Master’s program is 3.2 (4.0 scale).",
+        "summary": "硕士申请最低GPA为3.2（4.0制），达到最低标准方可被考虑。"
+      },
+      {
+        "url": "https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy",
+        "excerpt": "Applicants whose native language is not English must demonstrate English proficiency.",
+        "summary": "母语非英语的申请人须证明英语能力，可通过TOEFL iBT总分84、IELTS 6.5或MET 59等认可考试，或符合豁免条件。"
+      },
+      {
+        "url": "https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy",
+        "excerpt": "B.S. in Engineering or the Physical Sciences (Physics, Polymer Science, Applied Math).",
+        "summary": "通常需工程或物理科学（物理、聚合物科学、应用数学）学士学位；密切相关的定量生命科学等学科也会被考虑。"
+      },
+      {
+        "url": "https://bme.umich.edu/academics/graduate/masters/masters-ms-and-mse/graduate-admissions-copy",
+        "excerpt": "Three letters of recommendation from people best qualified to speak to your academic and research skills.",
+        "summary": "需提交三封推荐信，由最能评价申请人学术与研究能力的人撰写。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://bme.umich.edu/academics/graduate/graduate-admissions/",
+    "name": "University of Michigan–Ann Arbor · MS in Biomedical Engineering",
+    "pages": 5,
+    "candidate": "2027-01-15"
+  },
+  "umich_robotics_ms_fall_2027": {
+    "date": "",
+    "annual": "01-15",
+    "source": "https://robotics.umich.edu/academics/graduate/admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://robotics.umich.edu/academics/graduate/admissions",
+        "excerpt": "Master’s | 3.81/4.0",
+        "summary": "MS入学学生平均GPA为3.81/4.0，仅为统计信息而非最低要求。"
+      },
+      {
+        "url": "https://robotics.umich.edu/academics/graduate/admissions",
+        "excerpt": "For applicants to the MS program, submitting GRE scores is optional.",
+        "summary": "MS申请人可选择提交GRE成绩，不提交无惩罚、提交无加分；无具体最低分数要求。"
+      },
+      {
+        "url": "https://robotics.umich.edu/academics/graduate/admissions",
+        "excerpt": "An engineering background is recommended but not required for admission into our program",
+        "summary": "建议但非必须具有工程背景；本科专业可为机械、电气或计算机等，相关背景有利于适应核心课程。"
+      },
+      {
+        "url": "https://robotics.umich.edu/academics/graduate/admissions",
+        "excerpt": "Coursework in linear algebra and differential equations is helpful preparation for our core courses.",
+        "summary": "线性代数和微分方程课程有助于准备核心课程，但未列为强制先修要求。"
+      },
+      {
+        "url": "https://robotics.umich.edu/academics/graduate/admissions/letters-of-recommendation",
+        "excerpt": "Our department requires three letters of recommendation.",
+        "summary": "须提交三封推荐信，来自教授、雇主或其他熟悉申请者的人；在线提交，截止后到达可能延迟审核。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://robotics.umich.edu/academics/graduate/admissions/",
+    "name": "University of Michigan–Ann Arbor · MS in Robotics",
+    "pages": 6,
+    "candidate": "01-15"
+  },
+  "umich_me_ms_fall_2027": {
+    "date": "",
+    "annual": "01-15",
+    "source": "https://me.engin.umich.edu/admissions/graduate",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://me.engin.umich.edu/admissions/graduate/application-requirements",
+        "excerpt": "There are no specific minimums required for GPA.",
+        "summary": "无具体最低 GPA 要求。"
+      },
+      {
+        "url": "https://me.engin.umich.edu/admissions/graduate/application-requirements",
+        "excerpt": "M.S.E. (Fall 2027): The GRE is optional. If submitted, GRE scores will be considered as part of the application review.",
+        "summary": "秋季硕士 GRE 可选；如提交会纳入审核。"
+      },
+      {
+        "url": "https://me.engin.umich.edu/admissions/graduate/application-requirements",
+        "excerpt": "The University of Michigan requires a minimum TOEFL score for admission: 84 for the Internet Based TOEFL.",
+        "summary": "非英语母语者需 TOEFL/IELTS；TOEFL iBT 最低 84，低于 100 通常不具竞争力。"
+      },
+      {
+        "url": "https://me.engin.umich.edu/admissions/graduate/application-requirements",
+        "excerpt": "Applicants should have completed their undergraduate work in an accredited program and earned a B.S.E. or equivalent degree in a field relevant to Mechanical Engineering (e.g. math or fundamental science).",
+        "summary": "需认可院校相关领域 B.S.E. 或同等学位（如数学或基础科学）。"
+      },
+      {
+        "url": "https://me.engin.umich.edu/admissions/graduate/application-requirements",
+        "excerpt": "Master: 2 letters are required (1 must come from an academic professor).",
+        "summary": "硕士申请需 2 封推荐信，其中 1 封须来自学术教授，并提交 SOP、个人陈述、CV 和成绩单。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.me.engin.umich.edu/academics/graduate/handbook/masters/",
+    "name": "University of Michigan–Ann Arbor · MS in Mechanical Engineering",
+    "pages": 5,
+    "candidate": "2027-01-15"
+  },
+  "jhu_bme_fall_2027": {
+    "date": "2027-01-15",
+    "annual": "",
+    "source": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program",
+        "excerpt": "admitted students typically hold a GPA of 3.7 or higher on a 4.0 scale",
+        "summary": "本科成绩通常要求GPA 3.7/4.0以上，属录取参考条件而非硬门槛"
+      },
+      {
+        "url": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program",
+        "excerpt": "Academic Prerequisites - **Degree:** A bachelor’s degree in engineering or a basic science discipline is required.",
+        "summary": "须持有工程或基础科学类学士学位；其他领域优秀申请者也可考虑，但入学后可能需补修课程"
+      },
+      {
+        "url": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program",
+        "excerpt": "**Core Coursework:** Successful applicants generally complete college-level coursework in physics, chemistry, mathematics, and biology.",
+        "summary": "通常需完成物理、化学、数学和生物等大学本科课程"
+      },
+      {
+        "url": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program",
+        "excerpt": "Accepted English Language Proficiency tests include the TOEFL, IELTS, or Cambridge English exam (for foreign students only, official copy)",
+        "summary": "国际学生须提交TOEFL、IELTS或Cambridge English官方成绩"
+      },
+      {
+        "url": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program",
+        "excerpt": "GRE scores are not required. However, optional submissions will be accepted but will not factor into the full review process.",
+        "summary": "GRE非必需，可选提交，但不计入全面审核；申请材料含成绩单、3封推荐信、意向陈述、简历"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.bme.jhu.edu/academics/graduate/masters-programs/masters-program/apply-to-the-masters-program/",
+    "name": "Johns Hopkins University · MSE in Biomedical Engineering",
+    "pages": 5,
+    "candidate": "2027-01-15"
+  },
+  "jhu_ece_mse_fall_2027": {
+    "date": "2027-02-15",
+    "annual": "",
+    "source": "https://engineering.jhu.edu/ece/ece-admissions/graduate-admission-info/",
+    "note": "常规轮",
+    "criteria": [
+      {
+        "url": "https://engineering.jhu.edu/ece/ece-admissions/graduate-admission-info",
+        "excerpt": "Grade point average of at least 3.7.",
+        "summary": "典型录取者GPA至少3.7，但非硬性要求，仅为参考标准。"
+      },
+      {
+        "url": "https://engineering.jhu.edu/ece/ece-admissions/graduate-admission-info",
+        "excerpt": "GRE Scores – Optional for the MSE application.",
+        "summary": "MSE申请GRE成绩可选，非必需。"
+      },
+      {
+        "url": "https://engineering.jhu.edu/ece/ece-admissions/graduate-admission-info",
+        "excerpt": "TOEFL/IELTS scores – Required for international students unless your native language is English, you have graduated with a degree from a university in most English-speaking countries, or your school’s sole/primary language of instruction, w",
+        "summary": "国际学生需提交TOEFL/IELTS成绩，母语为英语或符合英语授课豁免条件者除外。"
+      },
+      {
+        "url": "https://engineering.jhu.edu/ece/ece-admissions/graduate-admission-info",
+        "excerpt": "A TOEFL score of at least 100 (internet-based test) or 600 (paper-based test) and an IELTS Academic Band Score equal to 7",
+        "summary": "典型TOEFL网考至少100（纸考600）或IELTS学术类7.0，仅为参考标准。"
+      },
+      {
+        "url": "https://engineering.jhu.edu/ece/ece-admissions/graduate-admission-info",
+        "excerpt": "Resume * Statement of Purpose + There are no specific formatting requirements; most submissions are two pages in length and use a readable font. * Three (3) Letters of Recommendation * Transcripts.",
+        "summary": "申请材料包括简历、目的陈述（通常两页）、三封推荐信和成绩单。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://engineering.jhu.edu/ece/academics/masters-program/",
+    "name": "Johns Hopkins University · MSE in Electrical and Computer Engineering",
+    "pages": 5,
+    "candidate": ""
+  },
+  "jhu_me_mse_fall_2027": {
+    "date": "2027-01-15",
+    "annual": "",
+    "source": "https://me.jhu.edu/meche-graduate-admissions",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://me.jhu.edu/meche-graduate-admissions",
+        "excerpt": "A statement of purpose - Transcript(s) from previous institutions - 3 letters of recommendation",
+        "summary": "申请材料包括目的陈述、之前院校成绩单和3封推荐信"
+      },
+      {
+        "url": "https://me.jhu.edu/meche-graduate-admissions",
+        "excerpt": "GREs arenot required for any applications and will not be considered as part of the application review process.",
+        "summary": "GRE不要求，且不会作为申请审核的一部分"
+      },
+      {
+        "url": "https://me.jhu.edu/meche-graduate-admissions",
+        "excerpt": "TOEFL or IELTS or Cambridge Assessment English Exam (for most applicants whose native language is not English. Some exceptions apply, which will be explained while creating the application).",
+        "summary": "母语非英语的多数申请人需提交TOEFL、IELTS或剑桥英语考试；部分例外在申请时说明"
+      },
+      {
+        "url": "https://me.jhu.edu/meche-graduate-admissions",
+        "excerpt": "Admission decisions are made upon review of a complete application",
+        "summary": "录取决定在完整申请审核后作出"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://e-catalogue.jhu.edu/engineering/full-time-residential-programs/degree-programs/mechanical-engineering/",
+    "name": "Johns Hopkins University · MSE in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "2027-01-15"
+  },
+  "ucla_ece_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.ee.ucla.edu/graduate-application-requirements",
+        "excerpt": "The University requires that applicants have a minimum cumulative GPA of at least 3.0 on a 4.0 scale for consideration.",
+        "summary": "所有申请人最低累计GPA 3.0（4.0制）；最具竞争力者通常至少3.5。"
+      },
+      {
+        "url": "https://www.ee.ucla.edu/grad-admission-faq",
+        "excerpt": "The GRE will not be required for the 2027-2028 Admissions cycle.",
+        "summary": "2027-2028申请周期不要求GRE；提交GRE也不会获得更高权重。"
+      },
+      {
+        "url": "https://www.ee.ucla.edu/graduate-application-requirements",
+        "excerpt": "TOEFL (Total) minimum: 87 (for exams taken before January 21, 2026) or 4.5 (for exams taken on or after January 21, 2026) IELTS (Total) minimum: 7.0",
+        "summary": "国际申请人须提交英语成绩：2026年1月21日前TOEFL总分87，之后为4.5；或IELTS总分7.0。符合全英文授课学位豁免条件者可免。"
+      },
+      {
+        "url": "https://www.ee.ucla.edu/graduate-application-requirements",
+        "excerpt": "All applicants are required to upload ONE (1) transcript from each post-secondary institution attended.",
+        "summary": "需提交每所就读高等院校成绩单；另有申请表中ECE部分、Statement of Purpose、Resume/CV及3封推荐信；个人陈述可选。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ee.ucla.edu/m-s-program-overview/",
+    "name": "University of California, Los Angeles · MS in Electrical and Computer Engineering",
+    "pages": 6,
+    "candidate": "2026-12-15"
+  },
+  "ucla_me_ms_fall_2027": {
+    "date": "",
+    "annual": "12-01",
+    "source": "https://www.mae.ucla.edu/graduate-admissions/",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.mae.ucla.edu/graduate-admissions/",
+        "excerpt": "applicants have had a mean grade point average of 3.67/4.00",
+        "summary": "录取申请者平均GPA为3.67/4.00"
+      },
+      {
+        "url": "https://www.mae.ucla.edu/graduate-admissions/",
+        "excerpt": "(Note that the GRE is required for the 2027–2028 admissions cycle.)",
+        "summary": "GRE在2027–2028申请周期为必需"
+      },
+      {
+        "url": "https://www.mae.ucla.edu/graduate-admissions/",
+        "excerpt": "TOEFL or IELTS test scores (international students) – electronically from ETS",
+        "summary": "国际学生需通过ETS电子送分提交TOEFL或IELTS成绩"
+      },
+      {
+        "url": "https://www.mae.ucla.edu/graduate-admissions/",
+        "excerpt": "Please decide which of our programs is most appropriate for you prior to submitting an application.",
+        "summary": "每个申请者只能申请一个专业，需提前确定项目"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.mae.ucla.edu/graduate-admissions/",
+    "name": "University of California, Los Angeles · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "MM-DD"
+  },
+  "northwestern_robotics_ms_fall_2027": {
+    "date": "",
+    "annual": "04-30",
+    "source": "https://www.mccormick.northwestern.edu/robotics/admissions/index.html",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.mccormick.northwestern.edu/robotics/admissions/index.html",
+        "excerpt": "Bachelor's degree in robotics-related field (mechanical engineering, electrical engineering, biomedical engineering, computer science, etc.).",
+        "summary": "须持有机器人相关领域学士学位，如机械、电气、生物医学工程、计算机科学等。"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/robotics/admissions/index.html",
+        "excerpt": "We require three letters of recommendation that can attest to the quality of the applicant's previous work and the likelihood of success in the program.",
+        "summary": "需提交三封推荐信，证明过往工作质量及项目成功潜力。"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/robotics/admissions/index.html",
+        "excerpt": "GRE scores are desirable but not required; the majority of MSR applicants choose to submit GRE scores.",
+        "summary": "GRE成绩建议提交但非必需；多数MSR申请者选择提交。"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/robotics/admissions/index.html",
+        "excerpt": "We require a minimum TOEFL score of 100 on the internet-based test and 600 on the paper-based test.",
+        "summary": "国际申请者（除英语授课学位持有者等豁免情况外）需TOEFL iBT最低100分或纸考600分。"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/robotics/admissions/index.html",
+        "excerpt": "You must upload a current resume or CV in the online application.",
+        "summary": "在线申请中须上传最新简历或CV，并提交个人陈述。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.mccormick.northwestern.edu/robotics/overview/",
+    "name": "Northwestern University · MS in Robotics",
+    "pages": 6,
+    "candidate": "02-01"
+  },
+  "northwestern_me_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "返回的是 2028 秋季",
+    "criteria": [
+      {
+        "url": "https://www.mccormick.northwestern.edu/mechanical/academics/graduate/prospective-masters/how-to-apply.html",
+        "excerpt": "TOEFL (minimum of 90 if required) or IELTS (minimum of 7.0 if required)",
+        "summary": "非英语母语申请者需提交TOEFL最低90（网考）或IELTS最低7.0"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/mechanical/academics/graduate/prospective-masters/how-to-apply.html",
+        "excerpt": "GRE is no longer required and will not be used in admission decisions.",
+        "summary": "不要求GRE，且不计入录取决定"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/mechanical/academics/graduate/prospective-masters/faq.html",
+        "excerpt": "The GPAs of admitted students are usually high, but GPAs are evaluated considering the institution where it was earned.",
+        "summary": "无固定GPA最低分，但录取者GPA通常较高并结合院校评估"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/mechanical/academics/graduate/prospective-masters/faq.html",
+        "excerpt": "applicants must have a sufficient math and science background such that they are able to take at least upper division (junior and senior level = Northwestern 300-level courses) engineering courses when they enter",
+        "summary": "非工程本科申请者需具备足够数理背景，能修读西北300级工程课程"
+      },
+      {
+        "url": "https://www.mccormick.northwestern.edu/mechanical/academics/graduate/prospective-masters/how-to-apply.html",
+        "excerpt": "Statement of purpose - Resume or curriculum vitae - Two letters of recommendation",
+        "summary": "需提交目的陈述、简历或CV及两封推荐信"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.mccormick.northwestern.edu/mechanical/academics/graduate/prospective-masters/",
+    "name": "Northwestern University · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": "2027-07-05"
+  },
+  "upenn_robotics_mse_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "排除传播学院日期",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://www.grasp.upenn.edu/academics/masters/",
+    "name": "University of Pennsylvania · MSE in Robotics",
+    "pages": 6,
+    "candidate": "2027-01-05"
+  },
+  "upenn_me_mse_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "排除在线项目",
+    "criteria": [],
+    "checked": "2026-12-22",
+    "program": "https://catalog.upenn.edu/graduate/programs/mechanical-engineering-applied-mechanics-mse/",
+    "name": "University of Pennsylvania · MSE in Mechanical Engineering and Applied Mechanics",
+    "pages": 5,
+    "candidate": ""
+  },
+  "columbia_bme_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "仅学院通用日期",
+    "criteria": [
+      {
+        "url": "https://www.engineering.columbia.edu/biomedical-engineering-ms-online",
+        "excerpt": "Minimum of 3.0",
+        "summary": "GPA最低要求为3.0。"
+      },
+      {
+        "url": "https://www.engineering.columbia.edu/biomedical-engineering-ms-online",
+        "excerpt": "General test optional",
+        "summary": "GRE普通考试为可选，不强制提交。"
+      },
+      {
+        "url": "https://www.engineering.columbia.edu/biomedical-engineering-ms-online",
+        "excerpt": "If you have not earned a degree from an undergraduate or graduate institution in which the instructional language was English, you may be required to take the TOEFL/IELTS.",
+        "summary": "若本科或研究生院校授课语言非英语，可能需要提交TOEFL或IELTS成绩。"
+      },
+      {
+        "url": "https://www.engineering.columbia.edu/biomedical-engineering-ms-online",
+        "excerpt": "Students applying to the MS program in Biomedical Engineering should have taken the following foundation courses: - One year of Calculus - One year of Biology - One year of Chemistry - One year of Physics",
+        "summary": "申请者应完成一年微积分、一年生物学、一年化学和一年物理学基础课程；缺少部分课程者可能获有条件录取并须补修。"
+      },
+      {
+        "url": "https://www.engineering.columbia.edu/biomedical-engineering-ms-online",
+        "excerpt": "Three (3) recommendation letters, transcripts, resume, and a personal-professional statement are required.",
+        "summary": "申请材料包括三封推荐信、成绩单、简历和个人职业陈述。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.engineering.columbia.edu/biomedical-engineering/academics/graduate/ms",
+    "name": "Columbia University · MS in Biomedical Engineering",
+    "pages": 5,
+    "candidate": ""
+  },
+  "columbia_ee_ms_fall_2027": {
+    "date": "",
+    "annual": "02-15",
+    "source": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://bulletin.columbia.edu/columbia-engineering/graduate-studies/graduate-admissions",
+        "excerpt": "The basic requirement for admission as a graduate student is a bachelor’s degree received from an institution of acceptable standing.",
+        "summary": "需获得认可院校的学士学位；通常应主修目标领域，但相关工程或科学背景也可能被接受。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "Optional for the 2027 Admission Cycle",
+        "summary": "2027招生周期GRE为可选，不要求提交。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "International applicants or applicants whose undergraduate degree was received in a country in which English is not the official and widely spoken language must submit the following additional requirements with the application for admission",
+        "summary": "国际申请人或本科来自英语非官方且非广泛使用国家者须提交英语考试成绩，接受TOEFL、IELTS、PTE或DET。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "Three letters of recommendation",
+        "summary": "需提交三封推荐信。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "Personal statement - Resumé or Curriculum Vitae",
+        "summary": "需提交个人陈述和简历或履历。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ee.columbia.edu/about-ms-ee-program",
+    "name": "Columbia University · MS in Electrical Engineering",
+    "pages": 5,
+    "candidate": "MM-DD"
+  },
+  "columbia_me_ms_fall_2027": {
+    "date": "",
+    "annual": "02-15",
+    "source": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "Optional for the 2027 Admission Cycle",
+        "summary": "GRE普通考试成绩在2027申请周期为可选提交。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "International applicants or applicants whose undergraduate degree was received in a country in which English is not the official and widely spoken language must submit the following additional requirements with the application for admission",
+        "summary": "国际申请人或本科所在国家英语非官方且非广泛使用语言的申请人须提交英语语言测试成绩。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "The basic requirement for admission as a graduate student is the bachelor's degree received from an institution of acceptable standing.",
+        "summary": "须持有受认可院校的学士学位。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "Ordinarily, applicants will have majored in the field in which graduate study is intended, but in certain programs preparation in a related field of engineering or science is acceptable.",
+        "summary": "通常须主修目标研究生领域，特定项目可接受相关工程或科学背景。"
+      },
+      {
+        "url": "https://www.gradengineering.columbia.edu/graduate-admissions/application-requirements",
+        "excerpt": "Columbia Engineering requires three letters of recommendation.",
+        "summary": "须提交三封推荐信。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.me.columbia.edu/masters-program",
+    "name": "Columbia University · MS in Mechanical Engineering",
+    "pages": 5,
+    "candidate": "02-15"
+  },
+  "usc_ece_ms_fall_2027": {
+    "date": "",
+    "annual": "01-15",
+    "source": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/electrical-computer-engineering/ms-electrical-and-computer-engineering/",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/electrical-computer-engineering/ms-electrical-and-computer-engineering/",
+        "excerpt": "Applicants without a bachelor's degree in a directly related field may still be considered if they have completed and demonstrated strong proficiency in the following coursework ( or equivalent ): Electrical Engineering Linear Circuits Line",
+        "summary": "非直接相关本科背景者可被考虑，但须已完成并证明在EE、线性电路、线性系统、数学和物理课程（或同等）方面的较强能力。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/electrical-computer-engineering/ms-electrical-and-computer-engineering/",
+        "excerpt": "The GRE is not required for 2027 applications.",
+        "summary": "2027年申请不要求GRE。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/electrical-computer-engineering/ms-electrical-and-computer-engineering/",
+        "excerpt": "Transcripts Resume/CV Personal Statement Letter of Recommendation (Optional)",
+        "summary": "申请材料包括成绩单、简历/CV、个人陈述；推荐信为可选。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/electrical-computer-engineering/ms-electrical-and-computer-engineering/",
+        "excerpt": "Applicants to the Master of Science program in Electrical and Computer Engineering must have a bachelor’s degree or be in the process of completing a bachelor's degree.",
+        "summary": "须已获得学士学位或正在完成学士学位。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/electrical-computer-engineering/ms-electrical-and-computer-engineering/",
+    "name": "University of Southern California · MS in Electrical and Computer Engineering",
+    "pages": 6,
+    "candidate": ""
+  },
+  "usc_me_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/aerospace-mechanical-engineering/ms-mechanical-engineering",
+        "excerpt": "Applicants to the Master of Science program in **Mechanical Engineering** must have a bachelor’s degree or be in the process of completing a bachelor's degree.",
+        "summary": "申请人须已获得或正在完成学士学位。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/aerospace-mechanical-engineering/ms-mechanical-engineering",
+        "excerpt": "Most applicants have degrees in engineering or closely related fields, such as Aerospace, Aeronautics, Mechanical, and Mechatronics.",
+        "summary": "多数申请者拥有工程或密切相关领域学位，如航空航天、航空、机械、机电一体化。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/aerospace-mechanical-engineering/ms-mechanical-engineering",
+        "excerpt": "Applicants without a bachelor's degree in a directly related field may still be considered if they have completed and demonstrated strong proficiency in the following coursework (*or equivalent*):",
+        "summary": "非直接相关专业申请人如完成并熟练掌握计算机、工程、线性系统、编程等课程（或同等课程）仍可考虑。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/aerospace-mechanical-engineering/ms-mechanical-engineering",
+        "excerpt": "The GRE is not required for 2026 applications.",
+        "summary": "2026年申请不要求GRE。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/aerospace-mechanical-engineering/ms-mechanical-engineering",
+        "excerpt": "Transcripts * Resume/CV * Personal Statement * Letter of Recommendation (Optional)",
+        "summary": "申请材料包括成绩单、简历、个人陈述，推荐信可选。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://ame.usc.edu/academics/master-science-mechanical-engineering/",
+    "name": "University of Southern California · MS in Mechanical Engineering",
+    "pages": 5,
+    "candidate": ""
+  },
+  "usc_robotics_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/computer-science/ms-computer-science-intelligent-robotics",
+        "excerpt": "Applicants are expected to have completed or be in process of completing an undergraduate degree in computer science or its equivalent.",
+        "summary": "须完成或正在完成计算机科学或同等本科学位；否则需满足MSCS资格标准。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/computer-science/ms-computer-science-intelligent-robotics",
+        "excerpt": "Transcripts - Resume/CV - Personal Statement - Letter of Recommendation (Optional)",
+        "summary": "申请材料：成绩单、简历、个人陈述；推荐信可选。"
+      },
+      {
+        "url": "https://viterbigradadmission.usc.edu/programs/masters/msprograms/computer-science/ms-computer-science-intelligent-robotics",
+        "excerpt": "The GRE isnot requiredfor 2024 applications.",
+        "summary": "GRE对2024年申请不要求；未提供Fall 2027要求。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.cs.usc.edu/academic-programs/masters/intelligent-robotics/",
+    "name": "University of Southern California · MS in Computer Science — Intelligent Robotics",
+    "pages": 5,
+    "candidate": ""
+  },
+  "duke_bme_fall_2027": {
+    "date": "2027-02-01",
+    "annual": "",
+    "source": "https://masters.pratt.duke.edu/apply/deadlines",
+    "note": "余位轮",
+    "criteria": [
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/",
+        "excerpt": "GPA: Undergraduate GPA calculated on 4.0 scale required",
+        "summary": "需提交按4.0制计算的本科GPA；MS项目要求最低GPA 3.2"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/",
+        "excerpt": "GRE Scores: GRE General (Optional)",
+        "summary": "GRE General为可选，不强制提交"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/",
+        "excerpt": "English Language Exam: TOEFL, IELTS, or Duolingo English Test required* for applicants whose first language is not English",
+        "summary": "母语非英语申请者需提交TOEFL、IELTS或Duolingo英语成绩；MS最低TOEFL 90或IELTS 7.0，部分申请者可能获豁免"
+      },
+      {
+        "url": "https://bme.duke.edu/admissions/masters/faq",
+        "excerpt": "An official transcript that states you hold a BS degree or equivalent in engineering or science.",
+        "summary": "需提交官方成绩单，证明持有工程或科学类学士学位或同等学历；非BME背景需在目的陈述中说明，并修过微积分、物理、化学等课程"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/",
+        "excerpt": "Letters of Recommendation: 3 Required",
+        "summary": "需提交3封推荐信、目的陈述、简历及录制视频答复；本科成绩单申请时提交非官方版，录取后提交官方版"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://gradschool.duke.edu/academics/programs-degrees/biomedical-engineering-ms/",
+    "name": "Duke University · MS in Biomedical Engineering",
+    "pages": 6,
+    "candidate": "2027-02-01"
+  },
+  "duke_ece_ms_fall_2027": {
+    "date": "2027-02-25",
+    "annual": "",
+    "source": "https://masters.pratt.duke.edu/apply/deadlines",
+    "note": "优先 01-16，之后视余位",
+    "criteria": [
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/electrical-and-computer-engineering-ms/",
+        "excerpt": "GPA: Undergraduate GPA calculated on 4.0 scale required",
+        "summary": "需提供按4.0制计算的本科GPA"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/electrical-and-computer-engineering-ms/",
+        "excerpt": "GRE Scores: GRE General (Optional)",
+        "summary": "GRE普通考试为可选，非强制"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/electrical-and-computer-engineering-ms/",
+        "excerpt": "English Language Exam: TOEFL, IELTS, or Duolingo English Test required* for applicants whose first language is not English",
+        "summary": "母语非英语者须提交TOEFL、IELTS或Duolingo英语成绩，部分申请人可获豁免"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/electrical-and-computer-engineering-ms/",
+        "excerpt": "Letters of Recommendation: 3 Required",
+        "summary": "需提交3封推荐信"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/electrical-and-computer-engineering-ms/",
+        "excerpt": "Providing a recorded video response is required.",
+        "summary": "申请中须提交录制视频回答"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://gradschool.duke.edu/academics/programs-degrees/electrical-and-computer-engineering-ms/",
+    "name": "Duke University · MS in Electrical and Computer Engineering",
+    "pages": 6,
+    "candidate": "2027-01-16"
+  },
+  "duke_me_ms_fall_2027": {
+    "date": "2027-01-19",
+    "annual": "",
+    "source": "https://masters.pratt.duke.edu/apply/deadlines",
+    "note": "保证审理日。余位轮学院与研究生院日期冲突",
+    "criteria": [
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/",
+        "excerpt": "GPA: Undergraduate GPA calculated on 4.0 scale required",
+        "summary": "本科GPA须按4.0制计算并提交。"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/",
+        "excerpt": "GRE Scores: GRE General (Optional)",
+        "summary": "GRE普通考试为可选要求。"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/",
+        "excerpt": "TOEFL, IELTS, or Duolingo English Test required* for applicants whose first language is not English",
+        "summary": "第一语言非英语者须提交TOEFL、IELTS或Duolingo英语考试；部分申请人可获豁免。"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/",
+        "excerpt": "Transcripts: Unofficial transcripts required with application submission; official transcripts required upon admission",
+        "summary": "申请时须提交非正式成绩单；录取后须提交正式成绩单。"
+      },
+      {
+        "url": "https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/",
+        "excerpt": "Letters of Recommendation: 3 Required",
+        "summary": "须提交3封推荐信。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://gradschool.duke.edu/academics/programs-degrees/mechanical-engineering-and-materials-science-ms/",
+    "name": "Duke University · MS in Mechanical Engineering and Materials Science",
+    "pages": 6,
+    "candidate": "2027-01-19"
+  },
+  "harvard_cse_sm": {
+    "date": "2026-12-01",
+    "annual": "",
+    "source": "https://seas.harvard.edu/masters-data-science/how-apply",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://seas.harvard.edu/masters-data-science/how-apply",
+        "excerpt": "BA, BS, or equivalent undergraduate degree",
+        "summary": "入学前取得学士或同等学位，需具备英语听说读写能力。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seas.harvard.edu/masters-computational-science-and-engineering",
+    "name": "Harvard University · Computational Science and Engineering · SM",
+    "pages": 4,
+    "candidate": ""
+  },
+  "harvard_cse_me": {
+    "date": "2026-12-01",
+    "annual": "",
+    "source": "https://seas.harvard.edu/masters-data-science/how-apply",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://seas.harvard.edu/masters-data-science/how-apply",
+        "excerpt": "BA, BS, or equivalent undergraduate degree",
+        "summary": "入学前取得学士或同等学位，需具备英语听说读写能力。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seas.harvard.edu/masters-computational-science-and-engineering",
+    "name": "Harvard University · Computational Science and Engineering · ME",
+    "pages": 4,
+    "candidate": ""
+  },
+  "harvard_data_sm": {
+    "date": "2026-12-01",
+    "annual": "",
+    "source": "https://seas.harvard.edu/masters-data-science/how-apply",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://seas.harvard.edu/masters-data-science/how-apply",
+        "excerpt": "BA, BS, or equivalent undergraduate degree",
+        "summary": "入学前取得学士或同等学位，需具备英语听说读写能力。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seas.harvard.edu/masters-data-science",
+    "name": "Harvard University · Data Science",
+    "pages": 4,
+    "candidate": ""
+  },
+  "harvard_design": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/how-apply",
+        "excerpt": "TOEFL or IELTS scores are required for applicants whose native language is other than English and who do not hold a Bachelor degree or its equivalent from an institution at which English is the language of instruction. The score must be val",
+        "summary": "母语非英语且未获得英语授课机构学士学位者须提交有效TOEFL或IELTS成绩；成绩须在入学时有效，英语授课机构硕士学位不满足豁免。"
+      },
+      {
+        "url": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/how-apply",
+        "excerpt": "Three letters of recommendation submitted electronically",
+        "summary": "须提交三封电子推荐信。"
+      },
+      {
+        "url": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/how-apply",
+        "excerpt": "Transcripts; please upload copies of all transcripts to the Academic Background section of the online application; unofficial copies are acceptable.",
+        "summary": "须在在线申请的成绩模块上传所有成绩单副本；非官方副本可接受。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seas.harvard.edu/office-academic-programs/graduate-policies-procedures-and-forms/sm-and-me-degrees",
+    "name": "Harvard University · Design Engineering",
+    "pages": 5,
+    "candidate": ""
+  },
+  "harvard_dual": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/how-apply",
+        "excerpt": "TOEFL or IELTS scores are required for applicants whose native language is other than English and who do not hold a Bachelor degree or its equivalent from an institution at which English is the language of instruction.",
+        "summary": "母语非英语且未获得英语授课学士学位者需提交TOEFL或IELTS成绩。"
+      },
+      {
+        "url": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/how-apply",
+        "excerpt": "We require electronic submission of the entire application, including letters of recommendation and transcripts.",
+        "summary": "需在线提交完整申请，包括推荐信和成绩单。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://seas.harvard.edu/office-academic-programs/graduate-policies-procedures-and-forms/sm-and-me-degrees",
+    "name": "Harvard University · Engineering Sciences",
+    "pages": 5,
+    "candidate": ""
+  },
+  "uw_ece_msee_fall_2027": {
+    "date": "2027-03-05",
+    "annual": "",
+    "source": "https://ee.washington.edu/academics/pmp/admissions/",
+    "note": "PMP 全日制优先 01-05，03-05 余位轮；05-14 仅非全日制或在职人士",
+    "criteria": [
+      {
+        "url": "https://ee.washington.edu/academics/pmp/admissions/",
+        "excerpt": "last 90 graded quarter credits or 60 graded semester credits",
+        "summary": "STEM 学士；末 90 个季度制或 60 个学期制计分学分 GPA 最低 3.0/4.0，低于该线可联系项目。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.ee.washington.edu/academics/pmp/",
+    "name": "University of Washington · MSEE in Electrical Engineering — Professional Master’s Program",
+    "pages": 5,
+    "candidate": ""
+  },
+  "uw_me_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.me.washington.edu/prospective/grad/criteria",
+        "excerpt": "prefers an overall cumulative GPA of at least 3.3 for M.S. applicants",
+        "summary": "MS申请者整体累计GPA建议至少3.3；研究生院还要求最后90个quarter-hour或60个semester-hour graded本科课程GPA至少3.00（4.00制）。"
+      },
+      {
+        "url": "https://www.me.washington.edu/prospective/grad/criteria",
+        "excerpt": "Our department does not require the GRE for admission to our graduate programs. Applicants can leave this portion of the application blank.",
+        "summary": "GRE不要求，申请者可留空；但累计GPA低于3.0的申请者，委员会才会考虑GRE成绩。"
+      },
+      {
+        "url": "https://www.me.washington.edu/prospective/grad/criteria",
+        "excerpt": "Applicants whose native language is not English must demonstrate English language proficiency.",
+        "summary": "母语非英语申请者须证明英语能力；国际申请者如不符合豁免条件，还须提交官方TOEFL成绩。"
+      },
+      {
+        "url": "https://www.me.washington.edu/msme",
+        "excerpt": "Students' undergraduate backgrounds should include mechanical engineering core courses in fluid mechanics, thermodynamics, heat transfer, mechanics of materials, dynamics of mechanical systems, systems analysis, machine design, manufacturin",
+        "summary": "本科背景应包含机械工程核心课程：流体力学、热力学、传热、材料力学、机械系统动力学、系统分析、机器设计、制造与设计；非ME背景需完成推荐数学、自然科学和工程基础先修课。"
+      },
+      {
+        "url": "https://www.me.washington.edu/prospective/grad/criteria",
+        "excerpt": "The Statement of Purpose should be approximately 1 page in length.",
+        "summary": "申请材料包括约1页Statement of Purpose、3封ME相关领域推荐信、成绩单和申请费；国际申请者可能需要官方TOEFL成绩。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.me.washington.edu/msme",
+    "name": "University of Washington · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": ""
+  },
+  "bu_bme_fall_2027": {
+    "date": "2027-03-15",
+    "annual": "",
+    "source": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+        "excerpt": "All Master’s Programs Deadline",
+        "summary": "工程学院硕士统一截止，届时完成申请将自动纳入择优奖学金评审。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.bu.edu/eng/academics/explore-degree-programs/master-of-science-in-biomedical-engineering-2/",
+    "name": "Boston University · MS in Biomedical Engineering",
+    "pages": 6,
+    "candidate": ""
+  },
+  "bu_robotics_ms_fall_2027": {
+    "date": "2027-03-15",
+    "annual": "",
+    "source": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.bu.edu/eng/files/2025/09/RAS-Program-Planning-Sheet-Thesis-Post-Fall-2025.pdf",
+        "excerpt": "a cumulative grade point average of at least 3.0 (B) must be attained",
+        "summary": "累计GPA至少3.0（B）"
+      },
+      {
+        "url": "https://www.bu.edu/eng/files/2025/09/RAS-Program-Planning-Sheet-Thesis-Post-Fall-2025.pdf",
+        "excerpt": "The program requires 32 credit hours at the 500-level or above",
+        "summary": "需完成500级及以上至少32学分"
+      },
+      {
+        "url": "https://www.bu.edu/eng/programs/robotics",
+        "excerpt": "The GRE is not required for applications to the MS in Mechanical Engineering.",
+        "summary": "GRE不要求（原文为ME表述，项目页适用）"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.bu.edu/academics/eng/programs/mechanical-engineering/ms-in-robotics-autonomous-systems/",
+    "name": "Boston University · MS in Robotics and Autonomous Systems",
+    "pages": 6,
+    "candidate": ""
+  },
+  "bu_me_ms_fall_2027": {
+    "date": "2027-03-15",
+    "annual": "",
+    "source": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+        "excerpt": "A completed electronic application",
+        "summary": "必须提交完整的在线申请"
+      },
+      {
+        "url": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+        "excerpt": "Application fee of $95",
+        "summary": "申请费为95美元"
+      },
+      {
+        "url": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+        "excerpt": "Graduate Record Examination (GRE)",
+        "summary": "需要提交GRE成绩（具体豁免条件未列明）"
+      },
+      {
+        "url": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+        "excerpt": "TOEFL or IELTS score report—International Students ONLY (with Non-US Degree)",
+        "summary": "国际学生（非美国学位持有者）必须提交TOEFL或IELTS成绩报告"
+      },
+      {
+        "url": "https://www.bu.edu/eng/admissions/graduate/graduate-admissions/application-deadlines-requirements",
+        "excerpt": "Unofficial Transcripts",
+        "summary": "需提交非正式成绩单"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.bu.edu/academics/eng/programs/mechanical-engineering/ms/",
+    "name": "Boston University · MS in Mechanical Engineering",
+    "pages": 5,
+    "candidate": ""
+  },
+  "northeastern_robotics_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "校区需确认",
+    "criteria": [
+      {
+        "url": "https://coe.northeastern.edu/academics-experiential-learning/graduate-school-of-engineering/graduate-admissions",
+        "excerpt": "undergraduate bachelor’s degree in engineering",
+        "summary": "工程学院通则：已取得或在读工程或相关技术学士，境外同等学位可申请。跨专业需另查。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://coe.northeastern.edu/academic-programs/ms-robo/",
+    "name": "Northeastern University · MS in Robotics",
+    "pages": 6,
+    "candidate": "06-01"
+  },
+  "northeastern_me_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.northeastern.edu/graduate/program/master-of-science-in-mechanical-engineering-5281",
+        "excerpt": "GRE is not required for terms starting during the 2025-2026 academic years",
+        "summary": "2025-2026学年入学学期不要求GRE（针对秋季2027无明确说明）"
+      },
+      {
+        "url": "https://www.northeastern.edu/graduate/program/master-of-science-in-mechanical-engineering-5281",
+        "excerpt": "TOEFL, IELTS, or Duolingo for international applicants unless the waiver requirements are met",
+        "summary": "国际申请者需提交TOEFL、IELTS或Duolingo英语成绩，除非符合豁免要求"
+      },
+      {
+        "url": "https://www.northeastern.edu/graduate/program/master-of-science-in-mechanical-engineering-5281",
+        "excerpt": "Undergraduate degree in engineering or applied physics",
+        "summary": "需具备工程或应用物理本科学位"
+      },
+      {
+        "url": "https://www.northeastern.edu/graduate/program/master-of-science-in-mechanical-engineering-5281",
+        "excerpt": "Two letters of recommendation",
+        "summary": "需提交两封推荐信"
+      },
+      {
+        "url": "https://www.northeastern.edu/graduate/program/master-of-science-in-mechanical-engineering-5281",
+        "excerpt": "Transcripts from all institutions attended",
+        "summary": "需提交所有曾就读院校的成绩单；非美国院校另需FCE评估"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://mie.northeastern.edu/academics/graduate-studies/ms-mece/",
+    "name": "Northeastern University · MS in Mechanical Engineering",
+    "pages": 6,
+    "candidate": ""
+  },
+  "wpi_robotics_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "",
+    "criteria": [
+      {
+        "url": "https://www.wpi.edu/academics/study/robotics-engineering-ms",
+        "excerpt": "English Language Requirements | TOEFL (minimum 90), IELTS (minimum 7.0), or Duolingo (minimum 115)",
+        "summary": "英语要求：TOEFL不低于90，IELTS不低于7.0，或Duolingo不低于115"
+      },
+      {
+        "url": "https://www.wpi.edu/admissions/graduate/how-to-apply?itemId=6341",
+        "excerpt": "Most programs require transcripts, a statement of purpose, a résumé, and 1 letter of reccomendation",
+        "summary": "多数项目申请材料包括成绩单、目的陈述、简历和1封推荐信，具体以项目要求为准"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.wpi.edu/academics/study/robotics-engineering-ms",
+    "name": "Worcester Polytechnic Institute · MS in Robotics Engineering",
+    "pages": 5,
+    "candidate": ""
+  },
+  "wpi_me_ms_fall_2027": {
+    "date": "",
+    "annual": "",
+    "source": "",
+    "note": "校级日期，未确认国际生适用性",
+    "criteria": [
+      {
+        "url": "https://www.wpi.edu/academics/study/mechanical-engineering-ms",
+        "excerpt": "TOEFL (minimum 90), IELTS (minimum 7.0), or Duolingo (minimum 115)",
+        "summary": "国际申请者需提交英语能力证明：TOEFL最低90，IELTS最低7.0，或Duolingo最低115。"
+      },
+      {
+        "url": "https://www.wpi.edu/academics/study/mechanical-engineering-ms",
+        "excerpt": "F-1 visa support available; English proficiency required",
+        "summary": "国际学生可获F-1签证支持，但须满足英语能力要求。"
+      },
+      {
+        "url": "https://www.wpi.edu/admissions/graduate/steps-to-apply",
+        "excerpt": "Transcripts from all post-secondary institutions attended",
+        "summary": "需提交所有曾就读高等教育机构的成绩单；申请时提交非官方版本，录取并入学后需提供官方成绩单，国际学生文件须为英文。"
+      },
+      {
+        "url": "https://www.wpi.edu/admissions/graduate/steps-to-apply",
+        "excerpt": "Letters of Recommendation (usually two to three)",
+        "summary": "通常需提交2至3封推荐信，推荐人应为熟悉申请人学术成就、工作态度及研究生学习潜力的教授、研究导师或相关实习/工作主管。"
+      },
+      {
+        "url": "https://www.wpi.edu/admissions/graduate/steps-to-apply",
+        "excerpt": "Personal Statement/Statement of Purpose",
+        "summary": "需提交个人陈述/目的陈述，说明学术与职业背景、选择WPI及该项目的原因、职业目标，并展示个人经历如何导向这些目标。"
+      }
+    ],
+    "checked": "2026-12-22",
+    "program": "https://www.wpi.edu/academics/study/mechanical-engineering-ms",
+    "name": "Worcester Polytechnic Institute · MS in Mechanical Engineering",
+    "pages": 5,
+    "candidate": "2027-08-06"
+  }
+}

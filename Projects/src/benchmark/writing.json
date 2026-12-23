@@ -1,0 +1,119 @@
+[
+  {
+    "id": "W01",
+    "split": "validation",
+    "kind": "PS",
+    "source": "https://mitcommlab.mit.edu/nse/wp-content/uploads/sites/4/2020/08/GradPersonalStatement_AnnotatedExample.pdf#page=1",
+    "scope": "核能方向",
+    "focus": "研究动机如何关联到明确的研究问题",
+    "draft": "I am interested in nuclear energy because it is important. I want to research everything in this field.",
+    "criteria": [
+      "具体问题",
+      "研究动机"
+    ]
+  },
+  {
+    "id": "W02",
+    "split": "validation",
+    "kind": "PS",
+    "source": "https://mitcommlab.mit.edu/cee/wp-content/uploads/sites/9/2023/10/Perrsonal-Statement-Annotated-example.pdf#page=1",
+    "scope": "土木与管理",
+    "focus": "用一次具体挑战展示行动和成长",
+    "draft": "I dealt with a hard situation in my project. It made me a better leader.",
+    "criteria": [
+      "具体行动",
+      "反思成长"
+    ]
+  },
+  {
+    "id": "W03",
+    "split": "test",
+    "kind": "PS",
+    "source": "https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/EE-grad-school-personal-statement-annotated-example.pdf#page=1",
+    "scope": "EE 博士录取示例，非硕士",
+    "focus": "把研究经历与读研方向串起来",
+    "draft": "I studied circuits, then did an internship. Your famous program is my dream.",
+    "criteria": [
+      "经历衔接",
+      "项目匹配"
+    ]
+  },
+  {
+    "id": "W04",
+    "split": "test",
+    "kind": "PS",
+    "source": "https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/CS-grad-school-personal-statement-annotated-example-2.pdf#page=1",
+    "scope": "CS 博士录取示例，非硕士",
+    "focus": "区分团队工作和个人技术贡献",
+    "draft": "Our group built a vision model. We got excellent results and published the project.",
+    "criteria": [
+      "本人贡献",
+      "评估方法"
+    ]
+  },
+  {
+    "id": "W05",
+    "split": "validation",
+    "kind": "CV",
+    "source": "https://mitcommlab.mit.edu/aeroastro/wp-content/uploads/sites/11/2024/12/Annotated-CV.pdf#page=1",
+    "scope": "教职 CV，仅迁移写作技巧",
+    "focus": "按目标岗位选择与排序成果",
+    "draft": "Research: Did simulations. Other activities: attended a seminar. Skills: programming.",
+    "criteria": [
+      "排序",
+      "工具与方法"
+    ]
+  },
+  {
+    "id": "W06",
+    "split": "validation",
+    "kind": "CV",
+    "source": "https://mitcommlab.mit.edu/be/wp-content/uploads/sites/2/2016/08/BE-CommKit-CV-annotated.pdf#page=1",
+    "scope": "生物工程",
+    "focus": "按受众决定栏目顺序，教授与申请者场景不同",
+    "draft": "Teaching: explained biology. Research: helped in a lab. Courses: biology and math.",
+    "criteria": [
+      "受众",
+      "研究职责"
+    ]
+  },
+  {
+    "id": "W07",
+    "split": "test",
+    "kind": "CV",
+    "source": "https://mitcommlab.mit.edu/eecs/commkit/cvresume/",
+    "scope": "EECS 注释简历入口",
+    "focus": "用具体动作和可核查的结果代替模糊描述",
+    "draft": "Responsible for helping with data and making a medical image project better.",
+    "criteria": [
+      "动作动词",
+      "可核查结果"
+    ]
+  },
+  {
+    "id": "W08",
+    "split": "test",
+    "kind": "CV",
+    "source": "https://github.com/preminstrel/MSApplication/tree/master/CV",
+    "scope": "P14 公开目录，未验证文件内容",
+    "focus": "交代实习中本人负责的任务与可验证产出",
+    "draft": "Internship: Worked on FPGA. Helped the team make the system faster.",
+    "criteria": [
+      "本人贡献",
+      "性能指标"
+    ]
+  },
+  {
+    "id": "W09",
+    "split": "test",
+    "kind": "PS",
+    "source": "https://github.com/preminstrel/MSApplication/tree/master/SoP",
+    "scope": "P14 公开目录，未验证文件内容",
+    "focus": "将研究兴趣、已有经历和未来研究计划连接",
+    "draft": "I like electronics. The lab is well known and I would enjoy graduate school.",
+    "criteria": [
+      "研究计划",
+      "匹配证据"
+    ]
+  }
+]

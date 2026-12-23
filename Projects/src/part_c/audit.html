@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS Compass · DeepSeek 官网核查</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f3;color:#173c37;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#143f3c;color:white}
+header div,main{max-width:1260px;margin:auto;padding:18px 4%}
+header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#e0f5eb}
+h1{margin:8px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+p{margin:6px 0 12px}small,.hint{color:#4d6861}a{color:#126653;text-underline-offset:3px}
+main>p{max-width:65em}
+.layout{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start;margin-top:20px}
+section,form{background:white;padding:20px;border:1px solid #d8e3de;border-radius:16px}
+fieldset{border:0;border-top:1px solid #d8e3de;margin:18px 0 0;padding:12px 0 0;min-width:0}
+legend{font-weight:650;padding:0 8px 0 0}label{display:block;margin:7px 0}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #acc2b8;background:white;border-radius:8px;padding:7px;min-width:0}
+input:not([type=checkbox]),select,textarea{width:100%}
+textarea{resize:vertical}input[type=checkbox]{accent-color:#156b55}
+button{width:100%;padding:11px 12px;background:#146552;color:white;border:0;font-weight:650;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #c8802b;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+details{margin:8px 0}summary{cursor:pointer}
+.result-item{border-top:1px solid #d8e3de;padding:12px 0;overflow-wrap:anywhere}
+.result-title{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.badge{display:inline-block;background:#e8f0ef;color:#38524e;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.badge.pass{background:#dff0e6;color:#125c47}.badge.fail,#status.error{background:#fff0d5;color:#764611}
+#status{margin-top:12px;padding:8px 10px;border-radius:6px;min-height:25px}
+#status:empty{padding:0;min-height:0}
+blockquote{margin:6px 0 12px;padding:0 0 0 12px;border-left:2px solid #d8e3de}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><strong>MS Compass</strong><nav><a href="/">工作台</a>　<a href="/decisions">比较与官网监测</a></nav></div></header>
+<main>
+<h1 id="page-title">项目核查与档案匹配</h1>
+<p class="hint">先保存一次本地申请档案，再切换项目核对。系统会查看项目官网及可确认适用的院系和校级政策。</p>
+<div class="layout">
+<form id="audit-form">
+<div id="project-fields"><h2>目标项目</h2>
+<label>搜索学校或专业<input id="search" type="search" placeholder="例如 杜克、港理工、NUS 或 Biomedical Engineering"></label>
+<label>目标学校及学位项目<select id="program" required><option value="">加载项目目录…</option></select></label>
+<p class="hint" id="program-note"></p>
+<details id="team-review" hidden></details>
+<div class="grid">
+<label>目标入学季<input name="term" required maxlength="60" placeholder="例如 Fall 2027"></label>
+<label>规划日期<input type="date" name="asof"></label>
+<label>拟提交日期<input type="date" name="submission_date"></label>
+</div></div>
+<p id="profile-summary" class="hint" role="status"></p>
+<details id="profile-fields"><summary>查看或编辑本地申请档案</summary>
+<p class="hint">保存后，同一浏览器会自动加载。项目、申请季、规划日期和拟提交日期不写入通用档案。</p>
+<div class="grid">
+<label>本科院校<input name="institution" maxlength="180"></label>
+<label>本科专业<input name="major" maxlength="180" placeholder="可使用官网通用英文专业名"></label>
+<label>本科 GPA<input type="number" name="gpa" min="0" max="100" step="any"></label>
+<label>GPA 满分<input type="number" name="gpa_scale" min=".01" max="100" step="any"></label>
+</div>
+<fieldset>
+<legend>语言成绩</legend>
+<div class="grid">
+<label>英语是第一语言吗？<select name="english_first"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+</div>
+
+<div class="grid">
+<label>TOEFL iBT 总分<input type="number" name="toefl_total" min="0" max="120" step="any"></label>
+<label>TOEFL 量表<select name="toefl_scale"><option value="">未知</option><option value="120">120 分制</option><option value="6">6 分制</option></select></label>
+</div>
+<div class="grid">
+<label>TOEFL 版本<select name="toefl_version"><option value="">未知</option><option value="ibt_center">iBT 考点</option><option value="ibt_home">iBT Home Edition</option><option value="ibt_paper">iBT Paper Edition</option><option value="mybest">MyBest 拼分</option><option value="essentials">TOEFL Essentials</option><option value="other">其他</option></select></label>
+<label>TOEFL 考试日期<input type="date" name="toefl_test_date"></label>
+<label>TOEFL 成绩单日期<input type="date" name="toefl_report_date"></label>
+<label>TOEFL 是否同场成绩<select name="toefl_single_sitting"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+</div>
+<label><input type="checkbox" name="toefl_applicable"> 已自行向校方核实版本和有效期（用于尚未建模的条款）</label>
+<div class="grid" id="toefl-sections"></div>
+<label>学术类 IELTS 总分<input type="number" name="ielts_total" min="0" max="9" step=".5"></label>
+<div class="grid">
+<label>IELTS 版本<select name="ielts_version"><option value="">未知</option><option value="academic_center">Academic 考点</option><option value="academic_online">IELTS Online</option><option value="academic_ukvi">IELTS UKVI Academic</option><option value="general">General Training</option><option value="indicator">IELTS Indicator</option><option value="one_skill_retake">One Skill Retake</option><option value="other">其他</option></select></label>
+<label>IELTS 考试日期<input type="date" name="ielts_test_date"></label>
+<label>IELTS 成绩单日期<input type="date" name="ielts_report_date"></label>
+<label>IELTS 是否同场成绩<select name="ielts_single_sitting"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+</div>
+<label><input type="checkbox" name="ielts_applicable"> 已自行向校方核实版本和有效期（用于尚未建模的条款）</label>
+<div class="grid" id="ielts-sections"></div>
+</fieldset>
+<fieldset>
+<legend>语言豁免资料（可选）</legend>
+<div class="grid">
+<label>已取得的本科学位是否全程以英语授课？<select name="english_degree"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+<label>全日制学习的唯一授课语言是否为英语？<select name="english_only"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+<label>该校所在国家或地区的主要通用语言是否为英语？<select name="english_country"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+<label>是否属于 2+2、3+1、4+0、双学位或中外合作办学？<select name="waiver_excluded_program"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+<label>入学前可完成的相关全日制学习月数<input type="number" name="english_fulltime_months" min="0" max="600" step="any"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>GRE（可选）</legend>
+<div class="grid" id="gre-sections"></div>
+<label><input type="checkbox" name="gre_applicable"> GRE General 成绩有效</label>
+</fieldset>
+<fieldset>
+<legend>课程与经历（可选）</legend>
+<label>本科是否为生物医学工程背景？<select name="bme_degree"><option value="">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+<label>上传成绩单提取已修课 <input type="file" id="transcript-file" accept=".pdf,.docx,.txt,.csv"></label>
+<button type="button" id="transcript-read">提取课程</button>
+<p class="hint" id="transcript-status" role="status">在本机读取文件，确认后才填入课程栏。</p>
+<div id="transcript-courses"></div>
+<label>已修先修课程<textarea name="coursework" rows="2" maxlength="1200" placeholder="每行写一门课，优先使用官网对应的英文课程名"></textarea></label>
+<label>已修课程描述<textarea name="course_descriptions" rows="2" maxlength="6000" placeholder="每行用 课程名称 | 课程描述；供先修课候选匹配"></textarea></label>
+<label>校方已确认等效的课程<textarea name="recognized_courses" rows="2" maxlength="1200" placeholder="每行填写一门已获认可的官网要求课程"></textarea></label>
+<label>校方已确认的 AP 抵免课程<textarea name="recognized_ap" rows="2" maxlength="1200" placeholder="每行填写一门已获认可的官网要求课程"></textarea></label>
+<label><input type="checkbox" name="coursework_complete"> 已完整填写所有相关课程及认可的等效课程或 AP 抵免</label>
+<div class="grid">
+<label>相关科研月数<input type="number" name="research_months" min="0" max="600" step="any"></label>
+<label>相关实习月数<input type="number" name="internships_months" min="0" max="600" step="any"></label>
+</div>
+<label>科研经历<textarea name="research" rows="2" maxlength="1200"></textarea></label>
+<label>实习经历<textarea name="internships" rows="2" maxlength="1200"></textarea></label>
+<p class="hint">只有目标项目和公开官网正文会发送给 DeepSeek。院校背景与成绩用于本机对照，只有找到明确适用的经历门槛时，才比较相关经历月数。</p>
+</fieldset>
+<button id="profile-save" type="button">保存为我的本地档案</button>
+<p class="hint" id="profile-message" role="status"></p>
+</details>
+<button type="submit" id="submit" disabled>读取官网并核查</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<section id="audit-results" aria-labelledby="results-title">
+<h2 id="results-title">核查结果</h2>
+<div id="result"><p class="hint">运行后可查看逐项判断、官网原文和材料数量。</p></div>
+</section>
+</div>
+</main>
+<script>
+const form = document.querySelector('#audit-form');
+const search = document.querySelector('#search');
+const program = document.querySelector('#program');
+const submit = document.querySelector('#submit');
+const status = document.querySelector('#status');
+const result = document.querySelector('#result');
+const note = document.querySelector('#program-note');
+const profileFields = document.querySelector('#profile-fields');
+const profileMessage = document.querySelector('#profile-message');
+const profileSummary = document.querySelector('#profile-summary');
+const sharedKey = 'mscompass___DEVICE_ID__';
+const profileMode = new URLSearchParams(location.search).get('view') === 'profile';
+const examMetrics = {total:'总分', reading:'阅读', listening:'听力', speaking:'口语', writing:'写作', verbal:'语文', quantitative:'数学'};
+const examSections = {
+  toefl:['reading','listening','speaking','writing'],
+  ielts:['reading','listening','speaking','writing'],
+  gre:['total','verbal','quantitative','writing'],
+};
+let records = [];
+let configured = false;
+let pending = false;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+for (const [exam, metrics] of Object.entries(examSections)) {
+  for (const metric of metrics) {
+    const label = element('label', exam.toUpperCase() + ' ' + examMetrics[metric]);
+    const input = element('input');
+    Object.assign(input, {type:'number', name:exam + '_' + metric, min:0, step:'any'});
+    label.append(input);
+    document.querySelector('#' + exam + '-sections').append(label);
+  }
+}
+form.elements.toefl_scale.addEventListener('change', () => {
+  const updated = form.elements.toefl_scale.value === '6';
+  const total = form.elements.toefl_total;
+  total.min = updated ? '1' : '0';
+  total.max = updated ? '6' : '120';
+  total.step = updated ? '0.5' : 'any';
+  for (const metric of examSections.toefl) {
+    const input = form.elements['toefl_' + metric];
+    input.min = updated ? '1' : '0';
+    input.max = updated ? '6' : '30';
+    input.step = updated ? '0.5' : 'any';
+  }
+});
+form.elements.asof.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10);
+
+function updateProject() {
+  const item = records.find(record => record.program_id === program.value);
+  const historical = item?.verification === 'ipeds_completions';
+  note.textContent = historical ? '历史授位记录。2027 年独立招生待核实。'
+    : item?.verification === 'program_listing' ? '官网项目目录。具体要求由官网核查。'
+    : item ? '已整理部分申请资料，可以核查官网。' : '';
+  const review = document.querySelector('#team-review');
+  const hint = item?.team_review;
+  review.hidden = !hint || historical;
+  if (hint && !historical) {
+    review.replaceChildren(element('summary', '组内提供的官网线索 · ' + hint.checked));
+    const date = hint.date || (hint.annual ? '常年参考 ' + hint.annual : '待核实');
+    review.append(element('p', '队友记录的日期节点：' + date + (hint.note ? ' · ' + hint.note : ''), 'hint'));
+    if (hint.date_source) review.append(link(hint.date_source, '日期原页 ↗'));
+    for (const url of hint.source_urls) {
+      const source = element('p');
+      source.append(link(url));
+      review.append(source);
+    }
+  }
+  submit.disabled = !configured || !item || historical || pending || profileMode;
+  if (item && !historical && !program.matches(':focus')) updateProfileSummary();
+
+}
+
+const schoolAliases = {
+  duke:'杜克', polyu:'港理工 香港理工 香港', cuhk:'港中文 香港中文 香港',
+  hkust:'港科大 香港科技 香港', hku:'港大 香港大学 香港', cityu:'港城大 香港城市 香港',
+  nus:'新国大 新加坡国立 新加坡', ntu:'南洋理工 新加坡', sutd:'新加坡科技设计 新加坡',
+};
+function filterProjects() {
+  const previous = program.value;
+  const query = search.value.trim().toLowerCase();
+  const options = records.filter(item => [item.name,item.university,item.field,item.degree,schoolAliases[item.program_id.split('_')[0]]].join(' ').toLowerCase().includes(query))
+    .map(item => new Option(item.name + (item.verification === 'ipeds_completions' ? ' · 历史授位' : ''), item.program_id));
+  program.replaceChildren(new Option(options.length ? '请选择项目' : '未找到项目', ''), ...options);
+  if (options.some(option => option.value === previous)) program.value = previous;
+  updateProject();
+}
+search.addEventListener('input', filterProjects);
+program.addEventListener('change', () => {
+  const item = records.find(record => record.program_id === program.value);
+  if (item?.term) form.elements.term.value = item.term;
+  form.elements.toefl_applicable.checked = false;
+  form.elements.ielts_applicable.checked = false;
+  result.replaceChildren(element('p','已切换项目。档案信息保持不变，点击核查可获取该项目的结果。','hint'));
+  updateProject();
+});
+
+function link(url, name) {
+  const anchor = element('a', name || url);
+  anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  return anchor;
+}
+
+function renderFollowup(trace, findings) {
+  if (!trace || trace.mode === 'not_needed') return;
+  const details = element('details');
+  const methods = trace.mode === 'tavily_and_official_links' ? 'Tavily 与官网链接' : '官网已有链接';
+  details.append(element('summary', '自动补查 · ' + methods + ' · 新增 ' + trace.new_sources.length + ' 个来源'));
+  if (trace.search_failed) details.append(element('p', '部分 Tavily 搜索失败，已尝试官网已有链接。', 'hint'));
+  if (trace.extraction_failed) details.append(element('p', '补查资料读取成功，第二次提取失败，保留首轮结果。', 'hint'));
+  if (trace.queries.length) {
+    details.append(element('p', '检索问题'));
+    for (const query of trace.queries) details.append(element('p', query, 'hint'));
+  }
+  for (const url of trace.new_sources) {
+    const line = element('p');
+    line.append(link(url, '补查来源 ↗'));
+    details.append(line);
+  }
+  const list = element('ul');
+  for (const finding of findings) {
+    const initial = trace.initial_gaps[finding.field];
+    const pending = trace.remaining_gaps[finding.field];
+    if (initial || pending) list.append(element('li', finding.label + ' · ' + (pending || '已补齐明确依据')));
+  }
+  if (list.children.length) details.append(list);
+  const pending = Object.values(trace.remaining_gaps);
+  details.append(element('p', pending.length ? '补查后仍有 ' + pending.length + ' 个字段需核实，详见各项结果。' : '补查后无待查证据字段。', 'hint'));
+  result.append(details);
+}
+
+function renderPlan(preview) {
+  if (!preview) return;
+  const panel = element('div', '', 'result-item');
+  const button = element('button', '加入申请计划');
+  const message = element('p', '', 'hint');
+  message.setAttribute('role', 'status');
+  panel.append(element('p', preview.tasks + ' 项材料 · ' + preview.dates + ' 个明确日期'));
+  if (preview.review_dates) panel.append(element('p', '有待核实或冲突的日期，日历只接收明确日期。', 'hint'));
+  panel.append(button, message);
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/audit-plans', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({preview_id:preview.id}),
+      });
+      const saved = await response.json();
+      if (!response.ok) throw Error(saved.error || '保存失败。');
+      message.replaceChildren('已加入申请计划。　');
+      const desk = element('a', '查看材料待办');
+      desk.href = '/audit-plan';
+      const calendar = element('a', '查看申请日历');
+      calendar.href = '/?section=calendar';
+      message.append(desk, '　', calendar);
+      button.textContent = '已加入申请计划';
+    } catch (error) {
+      message.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+  result.append(panel);
+}
+
+const transcriptButton = document.querySelector('#transcript-read');
+transcriptButton.addEventListener('click', async () => {
+  const file = document.querySelector('#transcript-file').files[0];
+  const box = document.querySelector('#transcript-courses');
+  const message = document.querySelector('#transcript-status');
+  if (!file || file.size > 10*1024*1024) { message.textContent = '请选择不超过 10 MB 的成绩单。'; return; }
+  transcriptButton.disabled = true;
+  box.replaceChildren();
+  message.textContent = '正在本机读取课程…';
+  try {
+    const response = await fetch('/api/transcript',{method:'POST',headers:{
+      'Content-Type':'application/octet-stream','X-Filename':encodeURIComponent(file.name),
+    }, body:file});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error);
+    message.textContent = '识别到 ' + data.courses.length + ' 门候选课程。请核对名称与描述。';
+    if (!data.courses.length) return;
+    const options = [];
+    for (const course of data.courses) {
+      const label = element('label');
+      const check = element('input');
+      check.type = 'checkbox';
+      check.checked = true;
+      options.push({check,course});
+      label.append(check,' ',[course.code,course.title].filter(Boolean).join(' '));
+      box.append(label);
+      if (course.description) box.append(element('p',course.description,'hint'));
+    }
+    const use = element('button','填入勾选课程');
+    use.type = 'button';
+    use.onclick = () => {
+      const chosen = options.filter(item=>item.check.checked).map(item=>item.course);
+      const names = chosen.map(course=>course.title);
+      const existing = form.elements.coursework.value.split('\n').filter(Boolean);
+      const text = [...new Set([...existing,...names])].join('\n');
+      if (text.length > 1200) { message.textContent = '课程栏最多 1200 字，请减少勾选项。'; return; }
+      const descriptions = chosen.filter(course=>course.description).map(course=>course.title+' | '+course.description.replace(/\s+/g,' '));
+      const oldDescriptions = form.elements.course_descriptions.value.split('\n').filter(Boolean);
+      const details = [...new Set([...oldDescriptions,...descriptions])].join('\n');
+      if (details.length > 6000) { message.textContent = '课程描述最多 6000 字，请减少勾选项。'; return; }
+      form.elements.coursework.value = text;
+      form.elements.course_descriptions.value = details;
+      message.textContent = '已填入课程与有文字的描述。等效认定请以校方为准。';
+    };
+    box.append(use);
+  } catch (error) { message.textContent = error.message; }
+  finally { transcriptButton.disabled = false; }
+});
+
+function renderWatch(report) {
+  if (!report.decision_id) return;
+  const panel = element('div','','result-item');
+  const title = element('p','硬性条件汇总：' + (report.decision?.overall || '待确认'));
+  const action = element('button','收藏并开启官网监测');
+  const info = element('p','监测约每 24 小时检查一次，需保持本机服务运行。会用本机保存的成绩判断影响。','hint');
+  info.setAttribute('role','status');
+  action.onclick = async () => {
+    action.disabled = true;
+    try {
+      const response = await fetch('/api/decisions/watch',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:report.decision_id,enabled:true})});
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error);
+      action.textContent = '已开启官网监测';
+      info.textContent = '已保存监测基线，可在「比较与官网监测」查看或关闭。';
+    } catch(error) { info.textContent=error.message;action.disabled=false; }
+  };
+  const compare = element('a','加入比较列表 ↗');
+  compare.href='/decisions';
+  panel.append(title,action,info,compare);
+  result.append(panel);
+}
+
+function renderReport(report) {
+  const target = element('p', report.target.name + ' · ' + report.target.term);
+  target.append('　', link(report.target.url, '项目官网 ↗'));
+  result.replaceChildren(target);
+  renderFollowup(report.followup, report.results);
+  renderPlan(report.plan_preview);
+  renderWatch(report);
+  if (report.unavailable_sources.length) {
+    const details = element('details');
+    details.append(element('summary', report.unavailable_sources.length + ' 个官网页面未能读取'));
+    for (const url of report.unavailable_sources) {
+      const source = element('p');
+      source.append(link(url));
+      details.append(source);
+    }
+    result.append(details);
+  }
+  if (!report.sources.length) result.append(element('p', '没有可读取的官网正文，本次没有调用模型。', 'hint'));
+  if (report.sources.some(source => source.truncated)) result.append(element('p', '部分页面超出正文读取上限，结果可能遗漏条款。', 'hint'));
+  for (const item of (report.decision?.rows || report.results)) {
+    const section = element('div', '', 'result-item');
+    const title = element('div', '', 'result-title');
+    const badge = item.status === '满足' ? 'pass' : item.status === '不满足' ? 'fail' : '';
+    title.append(element('h3', item.label), element('span', item.status, 'badge ' + badge));
+    section.append(title);
+    if (item.evidence_status) section.append(element('p',item.evidence_status,'hint'));
+    section.append(element('p', item.reason, 'hint'));
+    if (item.question) section.append(element('p',item.question));
+    for (const rule of report.requirements[item.field] || []) {
+      const display = [];
+      if (rule.name) display.push(rule.name);
+      if ('count' in rule) display.push(rule.count === null ? '数量未说明' : rule.count + ' 份');
+      if (rule.metric) display.push(examMetrics[rule.metric]);
+      if (rule.conditions?.test_before) display.push(rule.conditions.test_before + ' 之前');
+      if (rule.conditions?.test_from) display.push(rule.conditions.test_from + ' 起');
+      if (rule.conditions?.report_from) display.push('成绩单起点 ' + rule.conditions.report_from);
+      if (rule.conditions?.valid_on) display.push('有效期核查日 ' + rule.conditions.valid_on);
+      if (rule.conditions?.valid_years) display.push('有效期 ' + rule.conditions.valid_years + ' 年');
+      if (rule.min_months != null) display.push('至少 ' + rule.min_months + ' 个月');
+      if (rule.major_condition) display.push((rule.major_condition === 'lacks_major' ? '适用非 ' : '适用 ') + rule.major_name + ' 背景');
+      if (rule.accepts_ap) display.push('可用获认可的 AP 学分');
+      if (rule.minimum != null) display.push('最低 ' + rule.minimum + (rule.scale != null ? ' / ' + rule.scale : ''));
+      if (rule.date) display.push(rule.date, {final:'最终轮', priority:'优先轮', regular:'常规轮', unknown:'轮次待核实'}[rule.kind], rule.round);
+      if (rule.policy !== 'unknown') display.push({required:'必需', optional:'可选', not_required:'无需提交', not_accepted:'不接收'}[rule.policy]);
+      if (!rule.applicable) display.push('适用性待核实');
+      const details = element('details');
+      const quote = element('blockquote', rule.quote);
+      details.append(element('summary', display.filter(Boolean).join(' · ') || '查看官网原文'), quote, link(rule.url, '打开来源 ↗'));
+      for (const evidence of rule.supporting_evidence || []) {
+        const source = element('p');
+        source.append(link(evidence.url, '补充来源 ↗'));
+        details.append(element('blockquote', evidence.quote), source);
+      }
+      section.append(details);
+    }
+    result.append(section);
+  }
+  for (const [field,title] of [['scholarships','奖学金轮次'],['features','匹配用官网信息']]) {
+    const rows=report.requirements[field]||[];
+    if (!rows.length) continue;
+    const section=element('div','','result-item');
+    section.append(element('h3',title));
+    for (const row of rows) {
+      const item = element('p',[row.round,row.date,row.value,row.currency].filter(Boolean).join(' · '));
+      item.append('　',link(row.url,'官网依据 ↗'));
+      section.append(item);
+    }
+    result.append(section);
+  }
+}
+
+function collectProfile(data = new FormData(form)) {
+  const number = name => data.get(name) === '' ? null : Number(data.get(name));
+  const profile = {};
+  const tri = name => data.get(name) === '' ? null : data.get(name) === 'yes';
+  for (const name of ['institution','major','research','internships','coursework','course_descriptions','recognized_courses','recognized_ap','submission_date']) profile[name] = data.get(name);
+  for (const name of ['english_first','english_degree','english_only','english_country','bme_degree','waiver_excluded_program']) profile[name] = tri(name);
+  profile.coursework_complete = data.has('coursework_complete');
+  for (const name of ['gpa','gpa_scale','english_fulltime_months','research_months','internships_months']) profile[name] = number(name);
+  for (const [exam, sections] of Object.entries(examSections)) {
+    const fields = exam === 'gre' ? sections : ['total', ...sections];
+    profile[exam] = {applicable:data.has(exam + '_applicable')};
+    for (const metric of fields) profile[exam][metric] = number(exam + '_' + metric);
+    if (exam !== 'gre') {
+      for (const detail of ['version','test_date','report_date']) profile[exam][detail] = data.get(exam + '_' + detail);
+      profile[exam].single_sitting = tri(exam + '_single_sitting');
+    }
+  }
+  profile.toefl.scale = number('toefl_scale');
+  return profile;
+}
+
+function storedWorkspace() {
+  try { return JSON.parse(localStorage.getItem(sharedKey) || localStorage.getItem('mscompass_v1') || '{}') || {}; }
+  catch { return {}; }
+}
+
+function updateProfileSummary() {
+  const profile = storedWorkspace().profile || {};
+  const label = [profile.college, profile.major, profile.gpa ? 'GPA ' + profile.gpa + (profile.scale ? '/' + profile.scale : '') : ''].filter(Boolean);
+  profileSummary.textContent = label.length ? '使用已保存档案 · ' + label.join(' · ') : '暂无保存的基本档案。展开可填写并保存，下一项目可直接复用。';
+}
+
+function loadProfile() {
+  const saved = storedWorkspace();
+  const legacy = saved.profile || {};
+  const advanced = saved.advancedProfile || {};
+  const legacyNumber = value => /^\d+(?:\.\d+)?$/.test(String(value ?? '').trim()) ? Number(value) : null;
+  const use = (name, value) => {
+    const el = form.elements[name];
+    if (!el || value === undefined) return;
+    if (el.type === 'checkbox') el.checked = value === true;
+    else if (typeof value === 'boolean') el.value = value ? 'yes' : 'no';
+    else el.value = value ?? '';
+  };
+  for (const [key,value] of Object.entries(advanced)) {
+    if (key !== 'submission_date' && !['toefl','ielts','gre'].includes(key)) use(key,value);
+  }
+  const [grade,embeddedScale] = String(legacy.gpa ?? '').split('/');
+  for (const [field,value] of Object.entries({
+    institution:legacy.college,major:legacy.major,gpa:legacy.gpa === undefined ? undefined : legacyNumber(grade),
+    gpa_scale:legacy.scale === undefined && embeddedScale === undefined ? undefined : legacyNumber(legacy.scale || embeddedScale),
+    research:legacy.research,internships:legacy.internships
+  })) use(field,value);
+  for (const exam of Object.keys(examSections)) {
+    const details = advanced[exam] || {};
+    const total = legacy[exam] === undefined ? details.total : legacyNumber(legacy[exam]);
+    const matching = details.total === total;
+    if (matching) {
+      for (const [field,value] of Object.entries(details)) {
+        if (field !== 'applicable') use(exam+'_'+field,value);
+      }
+    }
+    use(exam+'_total',total);
+    use(exam+'_applicable',false);
+  }
+  form.elements.toefl_scale.dispatchEvent(new Event('change'));
+  updateProfileSummary();
+  profileFields.open = profileMode || !saved.advancedProfile;
+}
+
+document.querySelector('#profile-save').onclick = () => {
+  for (const input of profileFields.querySelectorAll('input[type=number]')) {
+    if (!input.checkValidity()) { input.reportValidity(); return; }
+  }
+  const profile = collectProfile();
+  delete profile.submission_date;
+  for (const exam of Object.keys(examSections)) delete profile[exam].applicable;
+  try {
+    const saved = storedWorkspace();
+    saved.profile = {...(saved.profile || {}),college:profile.institution,major:profile.major,
+      gpa:profile.gpa == null ? '' : String(profile.gpa),scale:profile.gpa_scale == null ? '' : String(profile.gpa_scale),
+      research:profile.research,internships:profile.internships};
+    for(const exam of Object.keys(examSections)) {
+      saved.profile[exam] = profile[exam].total == null ? '' : String(profile[exam].total);
+    }
+    saved.advancedProfile = profile;
+    localStorage.setItem(sharedKey,JSON.stringify(saved));
+    updateProfileSummary();
+    profileMessage.textContent = '档案已保存在本浏览器，可直接切换项目。';
+    if (!profileMode) profileFields.open = false;
+  } catch {
+    profileMessage.textContent = '本浏览器未允许保存本地档案。当前页面仍可使用。';
+  }
+};
+
+if (profileMode) {
+  document.querySelector('#page-title').textContent = '我的申请档案';
+  document.querySelector('#project-fields').hidden = true;
+  document.querySelector('#audit-results').hidden = true;
+  submit.hidden = true;
+  form.elements.term.required = false;
+  program.required = false;
+  document.querySelector('.layout').style.gridTemplateColumns = 'minmax(0, 720px)';
+  const back = element('a','档案保存后，去选项目 ↗');
+  back.href = '/audit';
+  form.append(back);
+}
+loadProfile();
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (profileMode) { document.querySelector('#profile-save').click(); return; }
+  if (pending || !configured) return;
+  pending = true;
+  updateProject();
+  status.className = '';
+  status.textContent = '正在读取官网、提取条款并按需补查…';
+  result.replaceChildren(element('p', '正在核查…', 'hint'));
+  const data = new FormData(form);
+  const profile = collectProfile(data);
+  try {
+    const response = await fetch('/api/audit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({program_id:program.value, term:data.get('term'), asof:data.get('asof'), profile}),
+    });
+    const report = await response.json();
+    if (!response.ok) throw Error(report.error);
+    renderReport(report);
+    status.textContent = '核查完成。';
+  } catch (error) {
+    result.replaceChildren(element('p', '本次没有生成核查结果。', 'hint'));
+    status.textContent = error.message;
+    status.className = 'error';
+  } finally {
+    pending = false;
+    updateProject();
+  }
+});
+fetch('/api/audit/catalog').then(response => {
+  if (!response.ok) throw Error('无法读取项目目录。');
+  return response.json();
+}).then(data => {
+  records = data.programs;
+  configured = data.deepseek;
+  filterProjects();
+  const selected = new URLSearchParams(location.search).get('program');
+  if (records.some(item => item.program_id === selected)) {
+    program.value = selected;
+    program.dispatchEvent(new Event('change'));
+  }
+  if (!configured) status.textContent = '服务器尚未配置 DEEPSEEK_API_KEY。你仍可浏览目录和填写表单。';
+}).catch(error => {
+  status.textContent = error.message;
+  status.className = 'error';
+});
+</script>
+</body>
+</html>
+

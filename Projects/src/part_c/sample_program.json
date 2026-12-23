@@ -1,0 +1,12 @@
+{
+  "program_id": "demo_bme",
+  "name": "示例大学 · 生物医学工程硕士（虚构）",
+  "term": "2027 Fall",
+  "deadline": "2027-01-15",
+  "requirements": [
+    {"id": "transcript", "name": "成绩单", "required": true, "required_count": 1, "source_url": ""},
+    {"id": "statement", "name": "个人陈述", "required": true, "required_count": 1, "source_url": ""},
+    {"id": "recommendations", "name": "推荐信", "required": true, "required_count": 3, "source_url": ""},
+    {"id": "resume", "name": "个人简历", "required": true, "required_count": 1, "source_url": ""}
+  ]
+}

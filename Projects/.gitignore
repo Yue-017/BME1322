@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.sqlite3*
+*.db
+*.xml
+.env*
+*.log
+src/part_c/private/
+results/rerun/
+results/cache/

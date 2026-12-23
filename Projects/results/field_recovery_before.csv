@@ -1,0 +1,28 @@
+﻿id,synthetic_excerpt,expected,actual,correct
+R1,Three letters of recommendation are required.,3,3,1
+R2,"Letters of Recommendation
+3 required",3,,0
+R3,Two academic references are required.,2,,0
+R4,Applicants must submit two referee reports.,2,,0
+R5,Number of recommendations required: 3,3,,0
+R6,申請人須提交兩封推薦信。,2,,0
+R7,Letters of recommendation (2 required),2,,0
+R8,Two letters of recommendation are required. GRE is optional.,2,,0
+R9,Up to three letters of recommendation may be submitted.,,,1
+R10,PhD applicants must submit three letters of recommendation.,,3,0
+R11,Two letters of recommendation are optional.,,,1
+R12,"Two letters of recommendation are required.
+Three letters of recommendation are required.",,,1
+D1,"Fall 2027 final application deadline: December 15, 2026",2026-12-15,,0
+D2,"Fall 2027
+Priority application deadline
+January 5, 2027",2027-01-05,,0
+D3,Fall 2027 application deadline: 15 February 2027,2027-02-15,,0
+D4,Fall 2027 application deadline: 2027-03-01,2027-03-01,,0
+D5,2027年秋季申請截止日期：2027年2月25日,2027-02-25,,0
+D6,Fall 2027 application deadline: January 15,,,1
+D7,"Fall 2026 application deadline: January 15, 2026",,,1
+D8,"Fall 2027 scholarship deadline: January 15, 2027",,,1
+D9,"Fall 2027 application deadline: February 30, 2027",,,1
+D10,"Fall 2027 final application deadline: January 5, 2027
+Fall 2027 final application deadline: January 7, 2027",,,1
