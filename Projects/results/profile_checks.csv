@@ -1,9 +1,0 @@
-﻿profile,question,expected,ids
-{'major': '生物医学工程'},,bme,jhu_bme_fall_2027 umich_bme_fall_2027 duke_bme_fall_2027 bu_bme_fall_2027
-"{'major': 'BME', 'goals': '机械工程'}",,_me_,berkeley_me_meng_fall_2027 ucsd_me_ms_fall_2027 jhu_me_mse_fall_2027 duke_me_ms_fall_2027 bu_me_ms_fall_2027
-{'major': '电子工程'},推荐机器人,robotics,gatech_robotics_ms_fall_2027 bu_robotics_ms_fall_2027
-{'research': '医疗器械'},,bme,jhu_bme_fall_2027 umich_bme_fall_2027 duke_bme_fall_2027 bu_bme_fall_2027
-{'internships': 'robotics'},,robotics,gatech_robotics_ms_fall_2027 bu_robotics_ms_fall_2027
-{'major': '机械工程'},推荐 MEng,meng,berkeley_me_meng_fall_2027 uiuc_me_meng_fall_2027
-{'major': 'ECE'},,ece,ucsd_ece_ms_fall_2027 berkeley_eecs_meng_fall_2027 jhu_ece_mse_fall_2027 duke_ece_ms_fall_2027 uw_ece_msee_fall_2027
-{'term': '2028 Fall'},,,

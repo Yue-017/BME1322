@@ -1,6 +1,6 @@
 # 数据与授权说明
 
-2026-12-22 采集。来源链接见 results/reference.csv，逐条预测与引文定位见 results/field_audit.csv。院校网页版权归原站，未确认可再分发授权。仅供课程核验，提交时排除 results/cache、完整接口响应、原始个人材料、密钥、浏览器数据库。历史申请数据见 src/benchmark/README.md，不能当成校方事实真值。文书段落为原创合成练习。
+2026-12-22 采集。来源链接见 results/reference.csv，逐条预测与引文定位见 results/field_audit.csv。院校网页版权归原站，未确认可再分发授权。仅供课程核验，提交时排除 results/cache、完整接口响应、原始个人材料、密钥、浏览器数据库。[文书样本](src/benchmark/writing.json)为合成练习。[文书评分](results/writing_scores.csv)用于解释汇总表中的 CV 和 PS 列，未计入资格与字段指标。
 
 ## 标注
 以下为 AI 辅助核查的参考答案，没有两名独立标注员。数值均为项目最低本科 GPA、是否必交 GRE、推荐人最少数量、秋季最晚受理月日。空白表示采用的证据无足够信息，不能推出没有门槛。按程序选择的校园项目和 2027 秋季处理，未明确年份的月日不补写成确定时刻。
@@ -15,17 +15,17 @@
 - [DeepSeek 价格](https://api-docs.deepseek.com/quick_start/pricing) 采用当次查询的 Flash 峰时标价，每百万命中输入、未命中输入和输出分别按 0.006、0.30 和 1.20 美元计算。非账单，不含 Tavily、重跑、评委及独立复测。
 ## 目录核查与复现
 
-[目录表](results/catalog.csv) 保存 55 条候选的官网、检索日期、首次候选值 candidate、采用的节点 date 及范围说明。完整年份不足时只记录 annual。历史授位方向来自 NCES IPEDS C2024_A，未作为招生证明。25 条有明确节点的记录用于 [日期回放](results/date_replay.csv)，按学校事后划分，Stanford、Georgia Tech、UIUC 为验证组，其余为测试组。无标签项不计入命中率。
+[目录表](results/catalog.csv) 保存 55 条候选的官网、检索日期、首次候选值 candidate、采用的节点 date 及范围说明。完整年份不足时只记录 annual。历史授位方向来自 NCES IPEDS C2024_A，未作为招生证明。25 条有明确节点，16 条仅有可参考的月日，其余 14 条证据不足。
 
 原对照中 Duke MEMS 使用研究生院公布的 3 月 17 日作为余位轮参考。后续[工程学院日期表](https://masters.pratt.duke.edu/apply/deadlines/)给出的余位节点有差异，现行目录只采用一致的 1 月 19 日保证审理节点。原实验保留原口径。
 
-学校页面由公开链接获取，条件摘要和引文仅用于课程分析。可用 study.ps1 catalog 重新检索，输出在 results/cache/schools。publish_catalog.py 中的选择依赖当次页面顺序，新的网页快照须逐条复核后再发布。在线重跑的最新输出不覆盖报告快照。
+学校页面由公开链接获取，条件摘要和引文仅用于课程分析。在线检索的页面可能已更新，历史指标以提交的逐字段记录为准。
 
 ## 港新扩展
 
 两份新增 JSON 沿用原目录格式。[项目记录](src/part_a/programs_hk_sg.json) 采用项目 ID、官网、入学季、核验等级、截止轮次、申请条件、清单和证据字段。[复核旁表](src/part_a/verified_hk_sg.json) 采用 date、annual、source、note、criteria、checked、program、name、pages、candidate 字段。另有同列顺序的 [CSV](results/catalog_hk_sg.csv)。
 
-本批按项目官网和研究生院申请表人工核对，来源均记录在两份 JSON。该批未执行模型首轮搜索回放，candidate 留空。pages 为该记录使用的院校官方页面数。筛选美国编目、模型抓取及人工发布脚本仍使用美国的原始记录和结果，不把本批加入原论文的历史指标。
+本批按项目官网和研究生院申请表人工核对，来源均记录在两份 JSON。该批未执行模型首轮搜索回放，candidate 留空。pages 为该记录使用的院校官方页面数。港新记录仅用于整合版目录，不计入美国项目的历史指标。
 
 本地和非本地截止不一致时，只将共同轮次放入通用项目日期，身份限定的日期写入 note。只确认到月份或仍未确认具体日期时，日期留空。没公布数量的材料保留未知。目录覆盖授课型 BME、机械、电子、机器人、脑机接口、集成电路等 22 个项目，覆盖香港 5 所、新加坡 3 所院校。
 
